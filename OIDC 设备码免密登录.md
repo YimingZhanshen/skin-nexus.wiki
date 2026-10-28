@@ -1,18 +1,18 @@
 # OIDC 设备码免密登录
 
 **本文引用的文件**
-- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/server/cmd/skin-nexus/main.go)
-- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/provider.go)
-- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/client.go)
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
-- [server/server/internal/oidc/jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/jwt.go)
-- [server/server/internal/oidc/keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/keyfile.go)
-- [server/server/internal/oidc/userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/userapi.go)
-- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/config/config.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/audit.go)
-- [server/server/migrations/0003_oidc.sql](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/migrations/0003_oidc.sql)
+- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/main.go)
+- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
+- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/client.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
+- [server/server/internal/oidc/jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/jwt.go)
+- [server/server/internal/oidc/keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/keyfile.go)
+- [server/server/internal/oidc/userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/userapi.go)
+- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/config/config.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/audit.go)
+- [server/server/migrations/0003_oidc.sql](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/migrations/0003_oidc.sql)
 
 ## 目录
 1. [引言](#引言)
@@ -50,22 +50,22 @@ graph TB
 ```
 
 **图示来源**
-- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/server/cmd/skin-nexus/main.go)
-- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/provider.go)
-- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/client.go)
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
-- [server/server/internal/oidc/jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/jwt.go)
-- [server/server/internal/oidc/keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/keyfile.go)
-- [server/server/internal/oidc/userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/userapi.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/audit.go)
+- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/main.go)
+- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
+- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/client.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
+- [server/server/internal/oidc/jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/jwt.go)
+- [server/server/internal/oidc/keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/keyfile.go)
+- [server/server/internal/oidc/userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/userapi.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/audit.go)
 
 **章节来源**
-- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/server/cmd/skin-nexus/main.go)
-- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/provider.go)
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
+- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/main.go)
+- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
 
 ## 核心组件
 - **Provider 层**：基于 zitadel/oidc/v3 的 Provider，注册 OpenID Connect 元数据、端点与 device code flow。
@@ -78,16 +78,16 @@ graph TB
 - **配置层**：`SKIN_OIDC_ENABLED`、issuer、endpoint、Shared Client 种子、密钥文件路径等。
 
 **章节来源**
-- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/provider.go)
-- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/client.go)
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
-- [server/server/internal/oidc/jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/jwt.go)
-- [server/server/internal/oidc/keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/keyfile.go)
-- [server/server/internal/oidc/userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/userapi.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/audit.go)
-- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/config/config.go)
+- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
+- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/client.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
+- [server/server/internal/oidc/jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/jwt.go)
+- [server/server/internal/oidc/keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/keyfile.go)
+- [server/server/internal/oidc/userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/userapi.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/audit.go)
+- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/config/config.go)
 
 ## 架构总览
 整体架构以 zitadel/oidc/v3 为内核，SkinNexus 在其之上实现 Provider、Backend、Storage、Client、JWT/JWK 和 UserAPI，并通过 Store 层落盘 OIDC 状态与审计日志。典型请求流如下：
@@ -131,12 +131,12 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/provider.go)
-- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/client.go)
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/audit.go)
+- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
+- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/client.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/audit.go)
 
 ## 详细组件分析
 
@@ -159,12 +159,12 @@ flowchart TD
 ```
 
 **图示来源**
-- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/provider.go)
-- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/config/config.go)
+- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
+- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/config/config.go)
 
 **章节来源**
-- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/provider.go)
-- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/config/config.go)
+- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
+- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/config/config.go)
 
 ### Client 层：上游 OIDC 客户端
 - 职责：封装对上游 OIDC Provider 的 HTTP 请求，包括：
@@ -191,12 +191,12 @@ classDiagram
 ```
 
 **图示来源**
-- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/client.go)
-- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/config/config.go)
+- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/client.go)
+- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/config/config.go)
 
 **章节来源**
-- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/client.go)
-- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/config/config.go)
+- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/client.go)
+- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/config/config.go)
 
 ### Backend 层：zitadel/oidc/v3 后端实现
 - 职责：实现 zitadel/oidc/v3 的 Backend 接口，承载设备码与刷新令牌的核心业务逻辑。
@@ -223,12 +223,12 @@ classDiagram
 ```
 
 **图示来源**
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
 
 **章节来源**
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
 
 ### Storage 层：OIDC 持久化接口
 - 职责：定义 OIDC 相关数据的增删改查接口，并由 store 包实现。
@@ -270,16 +270,16 @@ erDiagram
 ```
 
 **图示来源**
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/audit.go)
-- [server/server/migrations/0003_oidc.sql](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/migrations/0003_oidc.sql)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/audit.go)
+- [server/server/migrations/0003_oidc.sql](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/migrations/0003_oidc.sql)
 
 **章节来源**
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/audit.go)
-- [server/server/migrations/0003_oidc.sql](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/migrations/0003_oidc.sql)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/audit.go)
+- [server/server/migrations/0003_oidc.sql](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/migrations/0003_oidc.sql)
 
 ### JWT/JWK 层：公钥发现与令牌解析
 - 职责：
@@ -302,12 +302,12 @@ flowchart TD
 ```
 
 **图示来源**
-- [server/server/internal/oidc/jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/jwt.go)
-- [server/server/internal/oidc/keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/keyfile.go)
+- [server/server/internal/oidc/jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/jwt.go)
+- [server/server/internal/oidc/keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/keyfile.go)
 
 **章节来源**
-- [server/server/internal/oidc/jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/jwt.go)
-- [server/server/internal/oidc/keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/keyfile.go)
+- [server/server/internal/oidc/jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/jwt.go)
+- [server/server/internal/oidc/keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/keyfile.go)
 
 ### UserAPI 层：ProfileSource 与玩家信息注入
 - 职责：将 OIDC 认证结果映射为系统内的玩家身份，注入 PlayerBrief。
@@ -329,10 +329,10 @@ classDiagram
 ```
 
 **图示来源**
-- [server/server/internal/oidc/userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/userapi.go)
+- [server/server/internal/oidc/userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/userapi.go)
 
 **章节来源**
-- [server/server/internal/oidc/userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/userapi.go)
+- [server/server/internal/oidc/userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/userapi.go)
 
 ### 启动器与路由
 - 启动器负责：
@@ -358,14 +358,14 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/server/cmd/skin-nexus/main.go)
-- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/provider.go)
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
+- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/main.go)
+- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
 
 **章节来源**
-- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/server/cmd/skin-nexus/main.go)
-- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/config/config.go)
+- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/main.go)
+- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/config/config.go)
 
 ## 依赖关系分析
 - Provider 依赖 Backend、Client、JWT/JWK、UserAPI。
@@ -387,21 +387,21 @@ graph LR
 ```
 
 **图示来源**
-- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/server/cmd/skin-nexus/main.go)
-- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/provider.go)
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/audit.go)
-- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/config/config.go)
+- [server/server/cmd/server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/main.go)
+- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/audit.go)
+- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/config/config.go)
 
 **章节来源**
-- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/provider.go)
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/audit.go)
-- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/config/config.go)
+- [server/server/internal/oidc/provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/audit.go)
+- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/config/config.go)
 
 ## 性能与一致性考虑
 - JWKS 缓存：减少频繁网络请求，提高 JWT 解析性能。
@@ -426,10 +426,10 @@ graph LR
   - 迁移脚本：`server/server/migrations/0003_oidc.sql`
 
 **章节来源**
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/migrations/0003_oidc.sql](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/migrations/0003_oidc.sql)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/migrations/0003_oidc.sql](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/migrations/0003_oidc.sql)
 
 ### refresh 轮换失败
 - 现象：刷新令牌后仍被拒绝或旧令牌仍可复用。
@@ -443,10 +443,10 @@ graph LR
   - 审计日志写入：`server/server/internal/store/audit.go`
 
 **章节来源**
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/storage.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/audit.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/oidc/storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/storage.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/audit.go)
 
 ### JTI 重复
 - 现象：并发刷新或异常重试导致同一刷新请求被多次处理。
@@ -460,9 +460,9 @@ graph LR
   - 审计日志：`server/server/internal/store/audit.go`
 
 **章节来源**
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/oidc.go)
-- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/audit.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/store/oidc.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/oidc.go)
+- [server/server/internal/store/audit.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/audit.go)
 
 ### OIDC 客户端未注册
 - 现象：POST `/token` 时报客户端不存在或无效。
@@ -476,9 +476,9 @@ graph LR
   - 上游客户端调用：`server/server/internal/oidc/client.go`
 
 **章节来源**
-- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/backend.go)
-- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/config/config.go)
-- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/oidc/client.go)
+- [server/server/internal/oidc/backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/backend.go)
+- [server/server/internal/config/config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/config/config.go)
+- [server/server/internal/oidc/client.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/client.go)
 
 ## 结论
 SkinNexus 的 OIDC 设备码免密登录以 zitadel/oidc/v3 为核心，通过 Provider、Backend、Storage、Client、JWT/JWK 与 UserAPI 分层实现，配合 store 层与迁移脚本完成持久化。设备码流程清晰、refresh 轮换与 JTI 去重保障了安全性与一致性，JWT 与 opaque token 的双态解析增强了兼容性。合理配置 `SKIN_OIDC_ENABLED`、issuer、endpoint 与 Shared Client 种子，结合审计日志与错误排查清单，可快速定位常见问题并稳定运行。

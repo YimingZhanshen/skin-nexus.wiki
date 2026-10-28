@@ -1,15 +1,15 @@
 # Yggdrasil 兼容层
 
 **本文引用的文件**
-- [service.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/service.go)
-- [http.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http.go)
-- [signer.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/signer.go)
-- [models.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/models.go)
-- [fallback.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/fallback.go)
-- [clientip_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/clientip_test.go)
-- [ttl_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/ttl_test.go)
-- [accesslog_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/accesslog_test.go)
-- [limiter.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ratelimit/limiter.go)
+- [service.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go)
+- [http.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go)
+- [signer.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go)
+- [models.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/models.go)
+- [fallback.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go)
+- [clientip_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/clientip_test.go)
+- [ttl_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/ttl_test.go)
+- [accesslog_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/accesslog_test.go)
+- [limiter.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ratelimit/limiter.go)
 
 ## 目录
 1. [简介](#简介)
@@ -46,14 +46,14 @@ graph TB
 ```
 
 **图表来源**
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http.go#L1-L120)
-- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/service.go#L1-L120)
-- [signer.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/signer.go#L1-L60)
-- [fallback.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/fallback.go#L1-L60)
+- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
+- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L120)
+- [signer.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go#L1-L60)
+- [fallback.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L1-L60)
 
 **章节来源**
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http.go#L1-L120)
-- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/service.go#L1-L120)
+- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
+- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L120)
 
 ## 核心组件
 - **API（HTTP 路由层）**：注册 `/api/yggdrasil/{authserver,sessionserver,api}` 下的所有端点，负责内容类型校验、元数据响应、CORS、ALI 头、客户端 IP、UA 写入访问日志。
@@ -64,11 +64,11 @@ graph TB
 - **Model（数据模型）**：定义 Profile、Property、texturesJSON、TextureSet 等 DTO，保证 textures 为空时序列化 `{}` 而非 null。
 
 **章节来源**
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http.go#L1-L120)
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/service.go#L1-L200)
-- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/signer.go#L1-L108)
-- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/models.go#L1-L105)
-- [fallback.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/fallback.go#L1-L120)
+- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
+- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
+- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go#L1-L108)
+- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/models.go#L1-L105)
+- [fallback.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L1-L120)
 
 ## 架构总览
 请求链路按“先本地、后兜底”的顺序执行：
@@ -118,9 +118,9 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [http.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http.go#L60-L120)
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/service.go#L1-L200)
-- [fallback.go:60-160](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/fallback.go#L60-L160)
+- [http.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L60-L120)
+- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
+- [fallback.go:60-160](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L60-L160)
 
 ## 详细组件分析
 
@@ -150,8 +150,8 @@ sequenceDiagram
 - UA 与 IP 会写入访问日志，但不会改变业务响应。
 
 **章节来源**
-- [http.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http.go#L1-L200)
-- [clientip_test.go:1-79](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/clientip_test.go#L1-L79)
+- [http.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L200)
+- [clientip_test.go:1-79](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/clientip_test.go#L1-L79)
 
 ### Service：认证、会话与 TTL
 Service 封装了 Yggdrasil 的核心状态机：
@@ -183,12 +183,12 @@ flowchart TD
 ```
 
 **图表来源**
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/service.go#L1-L200)
-- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/ttl_test.go#L1-L200)
+- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
+- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/ttl_test.go#L1-L200)
 
 **章节来源**
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/service.go#L1-L200)
-- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/ttl_test.go#L1-L200)
+- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
+- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/ttl_test.go#L1-L200)
 
 ### LocalSigner：纹理签名
 LocalSigner 的职责：
@@ -217,10 +217,10 @@ classDiagram
 ```
 
 **图表来源**
-- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/signer.go#L1-L108)
+- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go#L1-L108)
 
 **章节来源**
-- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/signer.go#L1-L108)
+- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go#L1-L108)
 
 ### Models：Textures 序列化契约
 Models 保证：
@@ -231,7 +231,7 @@ Models 保证：
 - 同时追加 uploadableTextures 属性，值为 `skin,cape`，与上游一致。
 
 **章节来源**
-- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/models.go#L1-L105)
+- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/models.go#L1-L105)
 
 ### Fallback：Mojang 兜底策略
 Fallback 仅对 profile 与 hasJoined 生效，且仅在本地 MISS 时尝试：
@@ -263,11 +263,11 @@ flowchart TD
 ```
 
 **图表来源**
-- [fallback.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/fallback.go#L1-L200)
+- [fallback.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L1-L200)
 
 **章节来源**
-- [fallback.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/fallback.go#L1-L200)
-- [fallback_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/fallback_test.go#L1-L200)
+- [fallback.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L1-L200)
+- [fallback_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback_test.go#L1-L200)
 
 ### 访问日志集成
 API 层将 authenticate、refresh、validate、join、hasJoined、profile 等请求记录到 accesslog：
@@ -277,8 +277,8 @@ API 层将 authenticate、refresh、validate、join、hasJoined、profile 等请
 - 已知场景如 profile miss、local hit、hasJoined miss、authenticate fail、join invalid_token 都有契约测试覆盖。
 
 **章节来源**
-- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/accesslog_test.go#L1-L127)
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http.go#L1-L120)
+- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/accesslog_test.go#L1-L127)
+- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
 
 ## 依赖关系分析
 
@@ -295,12 +295,12 @@ graph LR
 ```
 
 **图表来源**
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http.go#L1-L120)
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/service.go#L1-L200)
-- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/signer.go#L1-L108)
-- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/models.go#L1-L105)
-- [fallback.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/fallback.go#L1-L120)
-- [limiter.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ratelimit/limiter.go#L1-L120)
+- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
+- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
+- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go#L1-L108)
+- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/models.go#L1-L105)
+- [fallback.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L1-L120)
+- [limiter.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ratelimit/limiter.go#L1-L120)
 
 耦合与内聚特征：
 - HTTP 层只关心协议边界、路由、内容类型、CORS、ALI 头、日志与 fallback 开关。
@@ -313,9 +313,9 @@ graph LR
 - 当前结构以单向依赖为主，未见明显循环导入；Service 依赖 Signer 与 Store 接口，HTTP 层依赖 Service、Fallback 与 Logger。
 
 **章节来源**
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http.go#L1-L120)
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/service.go#L1-L200)
-- [limiter.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ratelimit/limiter.go#L1-L120)
+- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
+- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
+- [limiter.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ratelimit/limiter.go#L1-L120)
 
 ## 性能与容量特性
 - 本地 profile 查询优先命中 store.player_brief，避免额外网络开销。
@@ -370,9 +370,9 @@ graph LR
 - 关注 captive portal、HTML 响应、4xx/5xx、超大响应体，这些都会导致 fallback 静默失败。
 
 **章节来源**
-- [http.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http.go#L60-L120)
-- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/accesslog_test.go#L1-L127)
-- [fallback.go:60-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/fallback.go#L60-L200)
+- [http.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L60-L120)
+- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/accesslog_test.go#L1-L127)
+- [fallback.go:60-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L60-L200)
 
 ## 契约冻结区与兼容性约束
 本兼容层是 authlib-injector 零改接入的关键边界，因此存在明确的契约冻结约束：
@@ -395,11 +395,11 @@ graph LR
 这些约束由 http_test、fallback_test、clientip_test、ttl_test、accesslog_test 共同固化，新增行为应优先补充测试，而不是绕过现有断言。
 
 **章节来源**
-- [http_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/http_test.go#L1-L200)
-- [fallback_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/fallback_test.go#L1-L200)
-- [clientip_test.go:1-79](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/clientip_test.go#L1-L79)
-- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/ttl_test.go#L1-L200)
-- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/internal/ygg/accesslog_test.go#L1-L127)
+- [http_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http_test.go#L1-L200)
+- [fallback_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback_test.go#L1-L200)
+- [clientip_test.go:1-79](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/clientip_test.go#L1-L79)
+- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/ttl_test.go#L1-L200)
+- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/accesslog_test.go#L1-L127)
 
 ## 结论
 SkinNexus 的 Yggdrasil 兼容层是一个面向兼容性的适配层：它以 `/api/yggdrasil/**` 暴露标准端点，用 LocalSigner 完成纹理签名，用 Service 统一认证与会话语义，用 Fallback 兜住 Mojang 正式账户，用 ratelimit 保护认证入口，并用访问日志提供可观测性。

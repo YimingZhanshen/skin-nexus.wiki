@@ -1,17 +1,17 @@
 # Union 联盟模块
 
 **本文引用的文件**
-- [union_boot.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/skin-nexus/union_boot.go)
-- [config.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go)
-- [inbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go)
-- [outbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go)
-- [oauth2grant.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/oauth2grant.go)
-- [signer.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/signer.go)
-- [verify.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go)
-- [union.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/adminapi/union.go)
-- [union_user.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/webapi/union_user.go)
-- [union.go](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go)
-- [UnionView.vue](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/web/web/src/components/admin/UnionView.vue)
+- [union_boot.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/union_boot.go)
+- [config.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go)
+- [inbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go)
+- [outbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go)
+- [oauth2grant.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/oauth2grant.go)
+- [signer.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/signer.go)
+- [verify.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go)
+- [union.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go)
+- [union_user.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/union_user.go)
+- [union.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go)
+- [UnionView.vue](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/web/src/components/admin/UnionView.vue)
 
 ## 目录
 1. [引言](#引言)
@@ -84,21 +84,21 @@ graph TB
 ```
 
 **图表来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
-- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/oauth2grant.go#L1-L200)
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/signer.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/adminapi/union.go#L1-L200)
-- [union_user.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/webapi/union_user.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
-- [UnionView.vue:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/web/web/src/components/admin/UnionView.vue#L1-L200)
+- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/union_boot.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
+- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/oauth2grant.go#L1-L200)
+- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/signer.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go#L1-L200)
+- [union_user.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/union_user.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
+- [UnionView.vue:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/web/src/components/admin/UnionView.vue#L1-L200)
 
 **章节来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
+- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/union_boot.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
 
 ## 核心角色与职责边界
 
@@ -112,9 +112,9 @@ graph TB
 | Member | 上报本地变更、消费远程变更、参与 OAuth2 grant | 不得直接信任未验签消息，不得泄露 member_key |
 
 **章节来源**
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
 
 ### Inbound 与 Outbound
 - **Inbound（入站同步）**：从 Hub 或其他 Member 收到的同步消息，需先验签再落库。失败消息应记录错误并避免污染本地数据。
@@ -132,12 +132,12 @@ flowchart TD
 ```
 
 **图表来源**
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/signer.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
+- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/signer.go#L1-L200)
 
 **章节来源**
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
 
 ### OAuth2 Grant
 OAuth2 grant 扩展用于跨站点授权。典型流程是：用户在一个 Member 站点登录或授权后，Hub 协助完成跨站点令牌签发或会话映射，使其他 Member 可识别该用户的联盟身份。
@@ -160,13 +160,13 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/oauth2grant.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
-- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
+- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/oauth2grant.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
+- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
 
 **章节来源**
-- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/oauth2grant.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
+- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/oauth2grant.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
 
 ### Signer 与 Verify
 - **Signer**：为出站请求生成签名，签名输入通常包含成员标识、时间戳、请求体摘要等，输出签名值。
@@ -198,13 +198,13 @@ classDiagram
 ```
 
 **图表来源**
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/signer.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
-- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
+- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/signer.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
+- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
 
 **章节来源**
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/signer.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
+- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/signer.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
 
 ## 架构总览
 Union 模块采用“启动期热开关 + 运行时入站出站分离”的架构：
@@ -232,16 +232,16 @@ graph LR
 ```
 
 **图表来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
-- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/oauth2grant.go#L1-L200)
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/signer.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/adminapi/union.go#L1-L200)
-- [union_user.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/webapi/union_user.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
+- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/union_boot.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
+- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/oauth2grant.go#L1-L200)
+- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/signer.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go#L1-L200)
+- [union_user.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/union_user.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
 
 ## 关键组件详解
 
@@ -265,12 +265,12 @@ flowchart TD
 ```
 
 **图表来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
+- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/union_boot.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
 
 **章节来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
+- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/union_boot.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
 
 ### Hub 配置：member_key、outbound、inbound 验签
 - **member_key**：当前站点在联盟中的唯一密钥，用于签名与验签。Hub 与 Member 必须协商一致，否则验签失败。
@@ -296,14 +296,14 @@ flowchart TD
 ```
 
 **图表来源**
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
-- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
+- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
 
 **章节来源**
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
 
 ### Wire 契约冻结区
 以下字段与格式属于联盟协议契约，不得随意变更：
@@ -318,10 +318,10 @@ flowchart TD
 4. 在 Hub 与 Member 之间统一发布版本。
 
 **章节来源**
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/signer.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
+- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/signer.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
 
 ### 典型场景
 
@@ -346,13 +346,13 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
-- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
+- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
 
 **章节来源**
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
 
 #### 新成员加入
 - 管理员在 Hub 上添加新成员，分配 member_key。
@@ -373,13 +373,13 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/adminapi/union.go#L1-L200)
-- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go#L1-L200)
+- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
 
 **章节来源**
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/adminapi/union.go#L1-L200)
-- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go#L1-L200)
+- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
 
 #### 同步失败重试
 - outbound 发送失败时，应记录错误并进入重试队列。
@@ -398,11 +398,11 @@ flowchart TD
 ```
 
 **图表来源**
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
-- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
+- [store/union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
 
 **章节来源**
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
 
 ## 依赖关系分析
 Union 模块内部依赖关系如下：
@@ -426,23 +426,23 @@ graph TD
 ```
 
 **图表来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
-- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/oauth2grant.go#L1-L200)
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/signer.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/adminapi/union.go#L1-L200)
-- [union_user.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/webapi/union_user.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
-- [UnionView.vue:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/web/web/src/components/admin/UnionView.vue#L1-L200)
+- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/union_boot.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
+- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/oauth2grant.go#L1-L200)
+- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/signer.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go#L1-L200)
+- [union_user.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/union_user.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
+- [UnionView.vue:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/web/src/components/admin/UnionView.vue#L1-L200)
 
 **章节来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/adminapi/union.go#L1-L200)
-- [union_user.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/webapi/union_user.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
+- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/union_boot.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go#L1-L200)
+- [union_user.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/union_user.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
 
 ## 性能与可靠性考虑
 - **默认关闭**：未启用 Union 时零开销，避免不必要网络调用。
@@ -466,9 +466,9 @@ graph TD
 4. 重新部署后观察验签日志。
 
 **章节来源**
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/adminapi/union.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go#L1-L200)
 
 ### 签名验签失败
 **现象**：入站同步报签名无效，或出站广播无法被 Hub 接受。
@@ -480,8 +480,8 @@ graph TD
 4. 核对 member_key 是否与 Hub 分配一致。
 
 **章节来源**
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/signer.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
+- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/signer.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
 
 ### 网络超时
 **现象**：出站广播延迟高、重试频繁，或 Hub 不可达。
@@ -493,8 +493,8 @@ graph TD
 4. 调整 outbound 超时与重试参数。
 
 **章节来源**
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
 
 ### Hub 不可达
 **现象**：Union 启用后，Member 无法正常同步，管理界面显示异常。
@@ -506,9 +506,9 @@ graph TD
 4. 检查 store 中成员状态。
 
 **章节来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/adminapi/union.go#L1-L200)
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/store/union.go#L1-L200)
+- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/cmd/skin-nexus/union_boot.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go#L1-L200)
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/store/union.go#L1-L200)
 
 ## 结论
 Union 联盟模块以热开关为核心控制点，默认关闭、按需启用；通过 hub/member 角色划分、inbound/outbound 职责分离、OAuth2 grant 扩展以及 signer/verify 安全机制，实现多站点间纹理与玩家信息的可靠同步。运维重点在于 member_key 一致性、签名契约稳定性、网络连通性与重试策略。
@@ -528,7 +528,7 @@ Union 联盟模块以热开关为核心控制点，默认关闭、按需启用�
 | outbound_retry_max | 出站最大重试次数 | 可选 | 防止无限重试 |
 
 **章节来源**
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/config.go#L1-L200)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/config.go#L1-L200)
 
 ### Wire 契约冻结字段
 | 类别 | 冻结字段 | 说明 |
@@ -538,7 +538,7 @@ Union 联盟模块以热开关为核心控制点，默认关闭、按需启用�
 | 签名格式 | 算法、头部、主体、签名值、过期时间 | 不得破坏兼容性 |
 
 **章节来源**
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/inbound.go#L1-L200)
-- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/outbound.go#L1-L200)
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/signer.go#L1-L200)
-- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/0d98bc5/server/server/internal/union/verify.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/inbound.go#L1-L200)
+- [outbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/outbound.go#L1-L200)
+- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/signer.go#L1-L200)
+- [verify.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/union/verify.go#L1-L200)
