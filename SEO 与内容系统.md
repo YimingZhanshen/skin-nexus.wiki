@@ -1,14 +1,14 @@
 # SEO 与内容系统
 
 **本文引用的文件**
-- [server/internal/seo/seo.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go)
-- [server/internal/announce/announce.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/announce/announce.go)
-- [server/internal/store/site_options.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/store/site_options.go)
-- [server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go)
-- [server/cmd/skin-nexus/landing.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/landing.go)
-- [server/cmd/skin-nexus/texturepage.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go)
-- [server/internal/webi18n/webi18n.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go)
-- [README.md](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/README.md)
+- [server/internal/seo/seo.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go)
+- [server/internal/announce/announce.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/announce/announce.go)
+- [server/internal/store/site_options.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/site_options.go)
+- [server/cmd/skin-nexus/main.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go)
+- [server/cmd/skin-nexus/landing.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/landing.go)
+- [server/cmd/skin-nexus/texturepage.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go)
+- [server/internal/webi18n/webi18n.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go)
+- [README.md](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/README.md)
 
 ## 目录
 1. [引言](#引言)
@@ -34,7 +34,7 @@
 该项目 README 明确把“服务端渲染的 SEO 体系、皮肤详情页 URL、sitemap / robots / 逐页 meta·OG·JSON-LD”列为与同类项目的关键差异之一。
 
 **章节来源**
-- [README.md:1-109](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/README.md#L1-L109)
+- [README.md:1-109](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/README.md#L1-L109)
 
 ## 项目结构
 SEO 与内容能力横跨三个层次：
@@ -60,16 +60,16 @@ graph TB
 ```
 
 **图表来源**
-- [server/cmd/skin-nexus/main.go:760-954](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L760-L954)
-- [server/cmd/skin-nexus/landing.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/landing.go#L1-L200)
-- [server/cmd/skin-nexus/texturepage.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L1-L200)
-- [server/internal/seo/seo.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L1-L60)
-- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go#L1-L60)
-- [server/internal/store/site_options.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/store/site_options.go#L1-L40)
+- [server/cmd/skin-nexus/main.go:760-954](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L760-L954)
+- [server/cmd/skin-nexus/landing.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/landing.go#L1-L200)
+- [server/cmd/skin-nexus/texturepage.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L1-L200)
+- [server/internal/seo/seo.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L1-L60)
+- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go#L1-L60)
+- [server/internal/store/site_options.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/site_options.go#L1-L40)
 
 **章节来源**
-- [server/cmd/skin-nexus/main.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L1-L60)
-- [server/cmd/skin-nexus/main.go:760-954](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L760-L954)
+- [server/cmd/skin-nexus/main.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L1-L60)
+- [server/cmd/skin-nexus/main.go:760-954](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L760-L954)
 
 ## 核心组件
 本节列出 SEO 与内容系统的核心类型与职责。
@@ -85,13 +85,13 @@ graph TB
 | 路由装配 | `server/cmd/skin-nexus/main.go` | 启动 SEO 相关 HTTP 端点 | `/sitemap.xml`、`/robots.txt`、`/llms.txt`、`/`、`/skinlib/{tid}` |
 
 **章节来源**
-- [server/internal/seo/seo.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L1-L60)
-- [server/internal/announce/announce.go:1-42](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/announce/announce.go#L1-L42)
-- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go#L1-L60)
-- [server/internal/store/site_options.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/store/site_options.go#L1-L40)
-- [server/cmd/skin-nexus/landing.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/landing.go#L1-L200)
-- [server/cmd/skin-nexus/texturepage.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L1-L200)
-- [server/cmd/skin-nexus/main.go:760-954](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L760-L954)
+- [server/internal/seo/seo.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L1-L60)
+- [server/internal/announce/announce.go:1-42](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/announce/announce.go#L1-L42)
+- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go#L1-L60)
+- [server/internal/store/site_options.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/site_options.go#L1-L40)
+- [server/cmd/skin-nexus/landing.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/landing.go#L1-L200)
+- [server/cmd/skin-nexus/texturepage.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L1-L200)
+- [server/cmd/skin-nexus/main.go:760-954](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L760-L954)
 
 ## 架构总览
 SEO 与内容系统的关键请求流如下：
@@ -125,12 +125,12 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [server/cmd/skin-nexus/main.go:760-954](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L760-L954)
-- [server/cmd/skin-nexus/landing.go:330-377](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/landing.go#L330-L377)
-- [server/cmd/skin-nexus/texturepage.go:420-528](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L420-L528)
-- [server/internal/seo/seo.go:60-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L60-L200)
-- [server/internal/seo/seo.go:201-420](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L201-L420)
-- [server/internal/webi18n/webi18n.go:150-214](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go#L150-L214)
+- [server/cmd/skin-nexus/main.go:760-954](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L760-L954)
+- [server/cmd/skin-nexus/landing.go:330-377](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/landing.go#L330-L377)
+- [server/cmd/skin-nexus/texturepage.go:420-528](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L420-L528)
+- [server/internal/seo/seo.go:60-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L60-L200)
+- [server/internal/seo/seo.go:201-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L201-L420)
+- [server/internal/webi18n/webi18n.go:150-214](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go#L150-L214)
 
 ## 详细组件分析
 
@@ -176,17 +176,17 @@ flowchart TD
 ```
 
 **图表来源**
-- [server/internal/seo/seo.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L120-L200)
-- [server/internal/seo/seo.go:201-420](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L201-L420)
+- [server/internal/seo/seo.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L120-L200)
+- [server/internal/seo/seo.go:201-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L201-L420)
 
 #### 静态资源与 LLM 文档
 - `SitemapXML` 输出静态路由 `/` 与 `/skinlib`，并拼接调用方提供的动态条目。
 - `LLMSTxt` 为 AI 答案引擎提供简洁站点地图，引用当前 canonical、描述、sitemap 地址及 Yggdrasil、Launcher API 入口。
 
 **章节来源**
-- [server/internal/seo/seo.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L1-L60)
-- [server/internal/seo/seo.go:60-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L60-L200)
-- [server/internal/seo/seo.go:201-420](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L201-L420)
+- [server/internal/seo/seo.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L1-L60)
+- [server/internal/seo/seo.go:60-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L60-L200)
+- [server/internal/seo/seo.go:201-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L201-L420)
 
 ### SSR 落地页
 落地页由 Go 模板直接渲染到响应体，无需 JavaScript 即可被搜索引擎阅读。它复用 SEO 注入层与外观层，因此主题 CSS、自定义头尾与 SEO 元数据一致生效。
@@ -202,8 +202,8 @@ flowchart TD
 落地页注入的 SEO 元数据只包含站点级描述；SPA shell 中其他非内容路径统一标记 `noindex`，避免工具页和登录墙被错误收录。
 
 **章节来源**
-- [server/cmd/skin-nexus/landing.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/landing.go#L1-L200)
-- [server/cmd/skin-nexus/landing.go:201-377](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/landing.go#L201-L377)
+- [server/cmd/skin-nexus/landing.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/landing.go#L1-L200)
+- [server/cmd/skin-nexus/landing.go:201-377](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/landing.go#L201-L377)
 
 ### SSR 皮肤单品页
 皮肤单品页 `/skinlib/{tid}` 是搜索引擎的核心内容页。它满足：
@@ -239,21 +239,21 @@ sequenceDiagram
     MD-->>Handler: 安全 HTML
     Handler->>SEO: RenderHeadWith(PageMeta)
     SEO-->>Handler: 注入 OG、JSON-LD、canonical、robots
-    Handler-->>Crawler: text/html#59; charset=utf-8
+    Handler-->>Crawler: text/html#59#59; charset=utf-8
 ```
 
 **图表来源**
-- [server/cmd/skin-nexus/texturepage.go:201-528](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L201-L528)
-- [server/internal/seo/seo.go:201-420](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L201-L420)
+- [server/cmd/skin-nexus/texturepage.go:201-528](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L201-L528)
+- [server/internal/seo/seo.go:201-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L201-L420)
 
 **章节来源**
-- [server/cmd/skin-nexus/texturepage.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L1-L200)
-- [server/cmd/skin-nexus/texturepage.go:201-528](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L201-L528)
+- [server/cmd/skin-nexus/texturepage.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L1-L200)
+- [server/cmd/skin-nexus/texturepage.go:201-528](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L201-L528)
 
 ### 公告系统与双层消毒
 announce 系统负责将站点公告的 Markdown 渲染为前端可展示的 HTML。其安全模型是双层消毒：
 1. **服务端**：goldmark 启用 GFM 扩展，并使用 bluemonday UGCPolicy 白名单消毒。允许链接、图片、基础格式，但剥离脚本、事件处理器、样式、iframe 等危险元素。
-2. **前端**：marked + DOMPurify 再消毒一层后通过 `v-html` 渲染。
+2. **前端**：markdown-it（`html: false`、`linkify: true`）渲染 + DOMPurify 再消毒一层后才通过 `v-html` 输出。
 
 任何一层被绕过，另一层仍应拦截 XSS。渲染失败不会输出原始输入，而是返回空字符串，让前端隐藏公告卡片。
 
@@ -269,10 +269,10 @@ flowchart TD
 ```
 
 **图表来源**
-- [server/internal/announce/announce.go:1-42](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/announce/announce.go#L1-L42)
+- [server/internal/announce/announce.go:1-42](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/announce/announce.go#L1-L42)
 
 **章节来源**
-- [server/internal/announce/announce.go:1-42](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/announce/announce.go#L1-L42)
+- [server/internal/announce/announce.go:1-42](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/announce/announce.go#L1-L42)
 
 ### i18n 中英双语与站点选项联动
 webi18n 包维护两个服务器端语言目录：`en.json` 与 `zh-CN.json`。启动时会检查键一致性，缺失英文对应键会直接 panic，比线上出现裸 key 更早暴露问题。
@@ -303,15 +303,15 @@ flowchart LR
 ```
 
 **图表来源**
-- [server/cmd/skin-nexus/main.go:201-300](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L201-L300)
-- [server/cmd/skin-nexus/main.go:601-680](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L601-L680)
-- [server/internal/webi18n/webi18n.go:150-214](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go#L150-L214)
+- [server/cmd/skin-nexus/main.go:201-300](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L201-L300)
+- [server/cmd/skin-nexus/main.go:601-680](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L601-L680)
+- [server/internal/webi18n/webi18n.go:150-214](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go#L150-L214)
 
 **章节来源**
-- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go#L1-L60)
-- [server/internal/webi18n/webi18n.go:150-214](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go#L150-L214)
-- [server/cmd/skin-nexus/main.go:201-300](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L201-L300)
-- [server/cmd/skin-nexus/main.go:601-680](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L601-L680)
+- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go#L1-L60)
+- [server/internal/webi18n/webi18n.go:150-214](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go#L150-L214)
+- [server/cmd/skin-nexus/main.go:201-300](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L201-L300)
+- [server/cmd/skin-nexus/main.go:601-680](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L601-L680)
 
 ## 依赖关系分析
 SEO 与内容系统的主要依赖如下：
@@ -326,7 +326,7 @@ classDiagram
         +RenderHeadWith(ctx, indexHTML, pm) string
         +LLMSTxt(ctx) string
         +siteJSONLD(s) string
-        +SitemapXML(canonical, baseURL, entries) string
+        +SitemapXML() 为 seo 包级函数
     }
 
     class OptionStore {
@@ -366,19 +366,19 @@ classDiagram
 ```
 
 **图表来源**
-- [server/internal/seo/seo.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L1-L60)
-- [server/internal/seo/seo.go:201-420](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L201-L420)
-- [server/internal/store/site_options.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/store/site_options.go#L1-L40)
-- [server/cmd/skin-nexus/landing.go:330-377](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/landing.go#L330-L377)
-- [server/cmd/skin-nexus/texturepage.go:420-528](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L420-L528)
-- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go#L1-L60)
+- [server/internal/seo/seo.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L1-L60)
+- [server/internal/seo/seo.go:201-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L201-L420)
+- [server/internal/store/site_options.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/site_options.go#L1-L40)
+- [server/cmd/skin-nexus/landing.go:330-377](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/landing.go#L330-L377)
+- [server/cmd/skin-nexus/texturepage.go:420-528](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L420-L528)
+- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go#L1-L60)
 
 **章节来源**
-- [server/internal/seo/seo.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L1-L60)
-- [server/internal/store/site_options.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/store/site_options.go#L1-L40)
-- [server/cmd/skin-nexus/landing.go:330-377](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/landing.go#L330-L377)
-- [server/cmd/skin-nexus/texturepage.go:420-528](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L420-L528)
-- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go#L1-L60)
+- [server/internal/seo/seo.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L1-L60)
+- [server/internal/store/site_options.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/site_options.go#L1-L40)
+- [server/cmd/skin-nexus/landing.go:330-377](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/landing.go#L330-L377)
+- [server/cmd/skin-nexus/texturepage.go:420-528](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L420-L528)
+- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go#L1-L60)
 
 ## 性能特征
 - SEO 配置内存缓存：`Engine.Settings` 对 `seo_*` 选项做约 60 秒缓存，减少每次渲染都查库的压力。
@@ -390,10 +390,10 @@ classDiagram
 这些设计使 SEO 与内容系统在普通 VPS 上也能支撑较高的页面吞吐，同时保证爬虫和 AI 代理获得稳定结构化的站点信息。
 
 **章节来源**
-- [server/internal/seo/seo.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L60-L120)
-- [server/internal/seo/seo.go:380-420](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L380-L420)
-- [server/internal/announce/announce.go:1-42](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/announce/announce.go#L1-L42)
-- [server/cmd/skin-nexus/texturepage.go:480-528](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L480-L528)
+- [server/internal/seo/seo.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L60-L120)
+- [server/internal/seo/seo.go:380-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L380-L420)
+- [server/internal/announce/announce.go:1-42](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/announce/announce.go#L1-L42)
+- [server/cmd/skin-nexus/texturepage.go:480-528](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L480-L528)
 
 ## SEO 最佳实践
 
@@ -406,8 +406,8 @@ classDiagram
 上线前应关闭 noindex，并确保 `site_url` 指向正式域名。
 
 **章节来源**
-- [server/internal/seo/seo.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L120-L200)
-- [server/internal/seo/seo.go:340-380](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L340-L380)
+- [server/internal/seo/seo.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L120-L200)
+- [server/internal/seo/seo.go:340-380](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L340-L380)
 
 ### OG 图片与 Twitter 卡片
 - 若未设置 `seo_og_image`，OG 图片不输出，Twitter 卡片降级为摘要卡片。
@@ -417,8 +417,8 @@ classDiagram
 建议生产环境设置明确的 OG 图片，避免社交分享只显示空白或默认图标。
 
 **章节来源**
-- [server/internal/seo/seo.go:201-340](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L201-L340)
-- [server/cmd/skin-nexus/texturepage.go:480-528](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L480-L528)
+- [server/internal/seo/seo.go:201-340](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L201-L340)
+- [server/cmd/skin-nexus/texturepage.go:480-528](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L480-L528)
 
 ### JSON-LD 结构化数据
 系统自动输出两类 JSON-LD：
@@ -428,19 +428,19 @@ classDiagram
 注入时对 `</` 进行转义，防止用户输入提前结束 script 标签。
 
 **章节来源**
-- [server/internal/seo/seo.go:201-340](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L201-L340)
-- [server/cmd/skin-nexus/texturepage.go:480-528](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L480-L528)
+- [server/internal/seo/seo.go:201-340](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L201-L340)
+- [server/cmd/skin-nexus/texturepage.go:480-528](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L480-L528)
 
 ### sitemap 与 robots 策略
 - 默认启用 sitemap。
 - 静态 sitemap 包含 `/` 与 `/skinlib`。
-- 动态皮肤详情条目由调用方传入，服务端不自行扫描全量皮肤。
+- 公开材质页由 `sitemapHandler` 自行扫描并追加：最多 5000 条 `/skinlib/{tid}`，带 `<lastmod>`（上限写死，防止大库生成爆炸）。
 - robots 默认允许爬取，除非启用 noindex。
 - 若手动填写 `seo_robots`，会覆盖默认生成的 robots 文本。
 
 **章节来源**
-- [server/internal/seo/seo.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L60-L120)
-- [server/internal/seo/seo.go:340-420](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L340-L420)
+- [server/internal/seo/seo.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L60-L120)
+- [server/internal/seo/seo.go:340-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L340-L420)
 
 ## 常见问题排查
 
@@ -458,8 +458,8 @@ classDiagram
 4. 对比 `robots.txt` 中的 Sitemap 地址与实际返回的 `/sitemap.xml`。
 
 **章节来源**
-- [server/internal/seo/seo.go:380-420](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L380-L420)
-- [server/cmd/skin-nexus/main.go:760-954](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L760-L954)
+- [server/internal/seo/seo.go:380-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L380-L420)
+- [server/cmd/skin-nexus/main.go:760-954](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L760-L954)
 
 ### robots 误屏蔽
 **可能原因：**
@@ -475,9 +475,9 @@ classDiagram
 4. 检查具体页面 `<meta name="robots">` 是否为 `noindex, nofollow`。
 
 **章节来源**
-- [server/internal/seo/seo.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L120-L200)
-- [server/internal/seo/seo.go:340-380](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/seo/seo.go#L340-L380)
-- [server/cmd/skin-nexus/texturepage.go:460-528](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L460-L528)
+- [server/internal/seo/seo.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L120-L200)
+- [server/internal/seo/seo.go:340-380](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/seo/seo.go#L340-L380)
+- [server/cmd/skin-nexus/texturepage.go:460-528](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L460-L528)
 
 ### 公告 XSS 过滤异常
 **可能原因：**
@@ -492,8 +492,8 @@ classDiagram
 4. 若渲染失败，服务端会返回空字符串，不应回显用户输入。
 
 **章节来源**
-- [server/internal/announce/announce.go:1-42](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/announce/announce.go#L1-L42)
-- [server/internal/store/site_options.go:10-20](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/store/site_options.go#L10-L20)
+- [server/internal/announce/announce.go:1-42](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/announce/announce.go#L1-L42)
+- [server/internal/store/site_options.go:10-20](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/site_options.go#L10-L20)
 
 ### 语言显示不正确
 **可能原因：**
@@ -508,8 +508,8 @@ classDiagram
 4. 确认 SSR 页面默认回退到 zh-CN。
 
 **章节来源**
-- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go#L1-L60)
-- [server/internal/webi18n/webi18n.go:150-214](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webi18n/webi18n.go#L150-L214)
+- [server/internal/webi18n/webi18n.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go#L1-L60)
+- [server/internal/webi18n/webi18n.go:150-214](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webi18n/webi18n.go#L150-L214)
 
 ### 皮肤详情无索引
 **可能原因：**
@@ -524,7 +524,7 @@ classDiagram
 4. 如需收录，请将皮肤设置为公开。
 
 **章节来源**
-- [server/cmd/skin-nexus/texturepage.go:420-528](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/texturepage.go#L420-L528)
+- [server/cmd/skin-nexus/texturepage.go:420-528](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/texturepage.go#L420-L528)
 
 ## 结论
 SkinNexus 的 SEO 与内容系统以 `seo.Engine` 为核心，围绕站点选项、SSR 页面、双语文案和双层消毒公告形成闭环。它既服务于搜索引擎与 AI 代理，也服务于真实用户：

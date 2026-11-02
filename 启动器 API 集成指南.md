@@ -1,10 +1,10 @@
 # 启动器 API 集成指南
 
 **本文引用的文件**
-- [docs/launcher-api.md](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/docs/launcher-api.md)
-- [server/internal/plugin/host.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/host.go)
-- [server/internal/plugin/contract.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/contract.go)
-- [server/internal/plugin/routes.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go)
+- [docs/launcher-api.md](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/docs/launcher-api.md)
+- [server/internal/plugin/host.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/host.go)
+- [server/internal/plugin/contract.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/contract.go)
+- [server/internal/plugin/routes.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go)
 
 ## 目录
 1. [引言](#引言)
@@ -46,14 +46,14 @@ graph TB
 ```
 
 图示来源
-- [server/internal/plugin/routes.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go#L1-L120)
-- [server/internal/plugin/contract.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/contract.go#L1-L120)
+- [server/internal/plugin/routes.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go#L1-L120)
+- [server/internal/plugin/contract.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/contract.go#L1-L120)
 
 章节来源
-- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/docs/launcher-api.md#L1-L43)
-- [server/internal/plugin/contract.go:1-235](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/contract.go#L1-L235)
-- [server/internal/plugin/routes.go:1-462](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go#L1-L462)
-- [server/internal/plugin/host.go:1-250](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/host.go#L1-L250)
+- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/docs/launcher-api.md#L1-L43)
+- [server/internal/plugin/contract.go:1-235](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/contract.go#L1-L235)
+- [server/internal/plugin/routes.go:1-462](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go#L1-L462)
+- [server/internal/plugin/host.go:1-250](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/host.go#L1-L250)
 
 ## 核心组件
 本节从启动器视角梳理关键概念：
@@ -67,7 +67,7 @@ graph TB
 - **服务端要求**：宿主版本、插件签名、权限声明、账号服务归属等。
 
 章节来源
-- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/docs/launcher-api.md#L1-L43)
+- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/docs/launcher-api.md#L1-L43)
 
 ## 架构总览
 启动器 API 的调用链路可以理解为三层：
@@ -96,8 +96,8 @@ sequenceDiagram
 ```
 
 图示来源
-- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/docs/launcher-api.md#L1-L43)
-- [server/internal/plugin/routes.go:1-180](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go#L1-L180)
+- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/docs/launcher-api.md#L1-L43)
+- [server/internal/plugin/routes.go:1-180](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go#L1-L180)
 
 ## 详细组件分析
 
@@ -113,7 +113,7 @@ sequenceDiagram
 建议启动器在首次连接时先调用 `/meta`，若返回 404，则回退到浏览器流程。
 
 章节来源
-- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/docs/launcher-api.md#L1-L43)
+- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/docs/launcher-api.md#L1-L43)
 
 ### 插件契约与权限模型
 `server/internal/plugin/contract.go` 定义了插件系统与宿主之间的冻结契约：
@@ -166,10 +166,10 @@ classDiagram
 ```
 
 图示来源
-- [server/internal/plugin/contract.go:1-235](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/contract.go#L1-L235)
+- [server/internal/plugin/contract.go:1-235](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/contract.go#L1-L235)
 
 章节来源
-- [server/internal/plugin/contract.go:1-235](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/contract.go#L1-L235)
+- [server/internal/plugin/contract.go:1-235](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/contract.go#L1-L235)
 
 ### 插件路由分发与鉴权
 `server/internal/plugin/routes.go` 实现了插件 HTTP 路由的核心逻辑：
@@ -210,10 +210,10 @@ flowchart TD
 ```
 
 图示来源
-- [server/internal/plugin/routes.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go#L1-L220)
+- [server/internal/plugin/routes.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go#L1-L220)
 
 章节来源
-- [server/internal/plugin/routes.go:1-462](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go#L1-L462)
+- [server/internal/plugin/routes.go:1-462](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go#L1-L462)
 
 ### 插件主机与运行时配置
 `server/internal/plugin/host.go` 管理插件的生命周期与运行时行为：
@@ -232,7 +232,7 @@ flowchart TD
 - 插件只负责映射；账号所有权、角色规则、守卫、事件与审计由宿主账号服务保证。
 
 章节来源
-- [server/internal/plugin/host.go:1-250](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/host.go#L1-L250)
+- [server/internal/plugin/host.go:1-250](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/host.go#L1-L250)
 
 ## 依赖关系分析
 启动器 API 的依赖链如下：
@@ -249,14 +249,14 @@ graph LR
 ```
 
 图示来源
-- [server/internal/plugin/routes.go:1-180](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go#L1-L180)
-- [server/internal/plugin/contract.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/contract.go#L1-L200)
-- [server/internal/plugin/host.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/host.go#L1-L200)
+- [server/internal/plugin/routes.go:1-180](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go#L1-L180)
+- [server/internal/plugin/contract.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/contract.go#L1-L200)
+- [server/internal/plugin/host.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/host.go#L1-L200)
 
 章节来源
-- [server/internal/plugin/routes.go:1-462](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go#L1-L462)
-- [server/internal/plugin/contract.go:1-235](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/contract.go#L1-L235)
-- [server/internal/plugin/host.go:1-250](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/host.go#L1-L250)
+- [server/internal/plugin/routes.go:1-462](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go#L1-L462)
+- [server/internal/plugin/contract.go:1-235](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/contract.go#L1-L235)
+- [server/internal/plugin/host.go:1-250](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/host.go#L1-L250)
 
 ## 性能与安全特性
 从启动器集成角度，需要注意以下宿主提供的约束：
@@ -269,8 +269,8 @@ graph LR
 - **安全身份隔离**：`SessionIdentity` 只暴露 ID、昵称与权限；宿主不会信任客户端传入的 UID。
 
 章节来源
-- [server/internal/plugin/routes.go:1-462](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go#L1-L462)
-- [server/internal/plugin/contract.go:120-235](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/contract.go#L120-L235)
+- [server/internal/plugin/routes.go:1-462](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go#L1-L462)
+- [server/internal/plugin/contract.go:120-235](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/contract.go#L120-L235)
 
 ## 故障排查
 常见问题与定位建议：
@@ -286,8 +286,8 @@ graph LR
 | 公共纹理重复上传返回 409 | 相同 `type+hash` 已存在于公共库 | 按规范复用已有纹理或使用插件定义的幂等流程 |
 
 章节来源
-- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/docs/launcher-api.md#L1-L43)
-- [server/internal/plugin/routes.go:120-462](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go#L120-L462)
+- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/docs/launcher-api.md#L1-L43)
+- [server/internal/plugin/routes.go:120-462](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go#L120-L462)
 
 ## 结论
 启动器 API 的设计将“请求映射”与“业务安全”分离：插件负责暴露稳定的 HTTP 接口，宿主负责鉴权、限流、审计、账号所有权和业务规则。对启动器开发者来说，最关键的实践是：
@@ -321,5 +321,5 @@ sequenceDiagram
 ```
 
 图示来源
-- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/docs/launcher-api.md#L1-L43)
-- [server/internal/plugin/routes.go:1-180](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/plugin/routes.go#L1-L180)
+- [docs/launcher-api.md:1-43](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/docs/launcher-api.md#L1-L43)
+- [server/internal/plugin/routes.go:1-180](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/plugin/routes.go#L1-L180)

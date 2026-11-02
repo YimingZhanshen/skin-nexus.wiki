@@ -1,8 +1,16 @@
 # SkinNexus 肤枢 · 文档索引
 
-自托管 Minecraft 皮肤站：Yggdrasil 外置登录 + OIDC 设备码免密登录 + MUA Union 联盟 + goja 插件宿主 + blessing-skin-server 无损迁移。Go 后端（`server/`）+ Vue 3 SPA（`web/`）+ MySQL 8。
+自托管 Minecraft 皮肤站：Yggdrasil 外置登录 + OIDC 设备码免密登录 + MUA Union 联盟 + goja 插件宿主 + 多引擎数据层（MySQL/MariaDB、PostgreSQL、SQLite）+ blessing-skin-server 无损迁移。Go 后端（`server/`）+ Vue 3 SPA（`web/`）。
 
-本页由仓库内的 Repo Wiki 生成产物同步而来，生成基准 commit `49ae40f`。
+本 wiki 由仓库的 Repo Wiki 生成产物同步而来，基准 commit `42eff15`（源码链接均钉到该提交）。
+
+## 阅读路径
+
+- 只想把站跑起来：[安装与快速开始](安装与快速开始)、[部署与运维](部署与运维)。
+- 要给服务器接启动器/外置登录：[启动器 API 集成指南](启动器-API-集成指南)、[Yggdrasil 兼容层](Yggdrasil-兼容层)、[OIDC 设备码免密登录](OIDC-设备码免密登录)。
+- 要改代码或加插件：[后端架构](后端架构)、[插件系统与扩展机制](插件系统与扩展机制)、[多引擎数据层与方言抽象](多引擎数据层与方言抽象)、[前端架构](前端架构)。
+- 要查具体端点与字段：[API 参考](API-参考)、[附录](附录)。
+- 从 blessing-skin-server 搬站：[数据库设计与迁移](数据库设计与迁移) 与仓库内 `docs/migration.md`。
 
 ## 目录
 
@@ -16,6 +24,7 @@
 * [构建与开发环境](%E6%9E%84%E5%BB%BA%E4%B8%8E%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83)
 * [后端架构](%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84)
   * [插件系统与扩展机制](%E6%8F%92%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E6%89%A9%E5%B1%95%E6%9C%BA%E5%88%B6)
+  * [多引擎数据层与方言抽象](%E5%A4%9A%E5%BC%95%E6%93%8E%E6%95%B0%E6%8D%AE%E5%B1%82%E4%B8%8E%E6%96%B9%E8%A8%80%E6%8A%BD%E8%B1%A1)
 * [认证与账号系统](%E8%AE%A4%E8%AF%81%E4%B8%8E%E8%B4%A6%E5%8F%B7%E7%B3%BB%E7%BB%9F)
   * [站内通知系统](%E7%AB%99%E5%86%85%E9%80%9A%E7%9F%A5%E7%B3%BB%E7%BB%9F)
   * [邮箱验证流程](%E9%82%AE%E7%AE%B1%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B)
