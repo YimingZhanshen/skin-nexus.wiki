@@ -1,860 +1,708 @@
 # API 参考
 
 **本文引用的文件**
-- [README.md](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/README.md)
-- [webapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go)
-- [profile.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/profile.go)
-- [closet.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/closet.go)
-- [skinlib.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/skinlib.go)
-- [union_user.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/union_user.go)
-- [setup.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/setup.go)
-- [password.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/password.go)
-- [adminapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go)
-- [usermgmt.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/usermgmt.go)
-- [playermgmt.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/playermgmt.go)
-- [settings.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/settings.go)
-- [invitation.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/invitation.go)
-- [union.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go)
-- [appearance.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/appearance.go)
-- [publicapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/publicapi/publicapi.go)
-- [provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go)
-- [userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/userapi.go)
-- [service.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go)
-- [http.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go)
-- [limiter.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ratelimit/limiter.go)
+- [main.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go)
+- [webapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/webapi.go)
+- [profile.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/profile.go)
+- [closet.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/closet.go)
+- [skinlib.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/skinlib.go)
+- [union_user.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/union_user.go)
+- [setup.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/setup.go)
+- [password.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/password.go)
+- [adminapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/adminapi.go)
+- [usermgmt.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/usermgmt.go)
+- [playermgmt.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/playermgmt.go)
+- [settings.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/settings.go)
+- [invitation.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/invitation.go)
+- [union.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/union.go)
+- [appearance.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/appearance.go)
+- [publicapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/publicapi/publicapi.go)
+- [service.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go)
+- [http.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go)
+- [provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/oidc/provider.go)
+- [userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/oidc/userapi.go)
+- [limiter.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ratelimit/limiter.go)
+- [README.md](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/README.md)
 
 ## 目录
+1. [引言](#引言)
+2. [项目结构与路由总览](#项目结构与路由总览)
+3. [鉴权与通用约定](#鉴权与通用约定)
+4. [Web API：玩家端 /api/v1/**](#web-api玩家端apiv1)
+5. [管理 API：/api/admin/**](#管理-apia-admin)
+6. [公开 API：/api/public/v1/**、CustomSkinAPI、USM、Legacy PNG](#公开-apia-publicv1customskinapiusmlegacy-png)
+7. [OIDC 端点](#oidc-端点)
+8. [Yggdrasil 兼容接口：/api/yggdrasil/**](#yggdrasil-兼容接口apiggydrasil)
+9. [依赖与版本策略](#依赖与版本策略)
+10. [性能、限流与安全](#性能限流与安全)
+11. [故障排查指南](#故障排查指南)
+12. [结语](#结语)
 
-1. [简介](#简介)
-2. [项目结构](#项目结构)
-3. [核心组件](#核心组件)
-4. [架构总览](#架构总览)
-5. [Web API：玩家端 /api/v1/**](#web-api玩家端apiv1)
-6. [管理 API：/api/admin/**](#管理-apiaadmin)
-7. [公开 API：/api/public/v1/**、CustomSkinAPI、USM、旧版 PNG](#公开-apia-publicv1customskinapiusm旧版-png)
-8. [OIDC 端点](#oidc-端点)
-9. [Yggdrasil：/api/yggdrasil/**](#yggdrasilapiggydrasil)
-10. [鉴权方式与权限模型](#鉴权方式与权限模型)
-11. [限流、封禁与安全防护](#限流封禁与安全防护)
-12. [版本策略与向后兼容承诺](#版本策略与向后兼容承诺)
-13. [性能特性](#性能特性)
-14. [调试指南](#调试指南)
-15. [故障排查](#故障排查)
-16. [结论](#结论)
+## 引言
+SkinNexus 是一个自托管的 Minecraft 皮肤站，提供玩家端 Web API、管理员面板 API、公开只读 API、OIDC 身份提供方以及 Yggdrasil 兼容接口。它面向三类调用方：
+- 浏览器中的玩家前端（Session Cookie）。
+- 启动器与第三方系统（OIDC access token、Yggdrasil token）。
+- 服务器后台集成（X-Admin-Token 或管理员 Session）。
 
-## 简介
-
-SkinNexus（肤枢）是一个自托管的 Minecraft 皮肤站，提供玩家皮肤上传与管理、角色管理、皮肤库、联盟成员站绑定、管理员面板、OIDC 免密登录、Yggdrasil 外置登录兼容以及 CustomSkinAPI / USM / legacy PNG 公开只读接口。其文档和源码将 Web API、管理 API、公开 API、OIDC 端点和 Yggdrasil 端点分别组织在独立包中，并通过 `main` 组装到同一个 HTTP 服务上。
-
-当前仓库 README 显示版本为 v0.1.0，并明确把 `/api/yggdrasil/**`、玩家 UUID 零漂移、持久化数据与 blessing-skin-server 存储约定、Union wire 契约和 Plugin hook 契约列为“不可破坏”的兼容契约。
+本参考文档按 API 族分组，给出每个端点的 HTTP 方法、URL、请求体、响应体、错误码、鉴权方式、示例和注意事项。
 
 **章节来源**
-- [README.md:1-146](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/README.md#L1-L146)
+- [README.md:1-109](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/README.md#L1-L109)
 
-## 项目结构
-
-从 API 视角看，服务端按“功能族 + 访问面”划分：
-
-| 路径前缀 | 包 | 职责 |
-|---|---|---|
-| `/api/v1/**` | `webapi` | 玩家端注册、登录、资料、纹理、衣柜、皮肤库、站点设置入口、Union 用户侧 |
-| `/api/admin/v1/**` | `adminapi` | 站长侧用户、玩家、邀请码、设置、Union、外观与主题、审计、访问日志 |
-| `/api/public/v1/**`、`/{player}.json`、`/usm/`、`/skin/`、`/cape/` | `publicapi` | 公开只读玩家信息、CustomSkinAPI R1、USM、旧版 PNG |
-| `/.well-known/openid-configuration`、`/authorize`、`/oauth/token`、`/device_authorization`、`/userinfo`、`/api/v1/oidc/**` | `oidc` | OIDC 发现、授权、设备码、令牌、用户信息、已授权应用 |
-| `/api/yggdrasil/**` | `ygg` | Yggdrasil 认证、会话、角色查询等完整协议表面 |
+## 项目结构与路由总览
+服务入口在 `server/cmd/skin-nexus/main.go`，注册以下根级路由：
+- `/api/yggdrasil/**`：Yggdrasil 兼容接口。
+- `/api/v1/**`：玩家端 Web API。
+- `/api/admin/**`：管理员 API。
+- `/api/public/v1/**`：公开只读 API。
+- `/textures/{hash}`：纹理文件。
+- `/skin/{player}.png`、`/cape/{player}.png`、`/usm/{player}.json`：旧版兼容。
+- `/*`：SPA 静态资源与页面。
+- OIDC 路径由 OIDC Provider 包装：`/.well-known/openid-configuration`、`/authorize`、`/oauth/token`、`/device_authorization`、`/userinfo`、`/keys`、`/revoke`、`/end_session`、`/api/v1/oidc/**`、`/device.html`。
 
 ```mermaid
 graph TB
-    Client["客户端"] --> Web["Web API<br/>/api/v1/**"]
-    Client --> Admin["管理 API<br/>/api/admin/v1/**"]
-    Client --> Public["公开 API<br/>/api/public/v1/**"]
-    Client --> Legacy["兼容接口<br/>/{player}.json /usm/ /skin/ /cape/"]
-    Client --> OIDC["OIDC 端点"]
-    Launcher["启动器"] --> Ygg["Yggdrasil<br/>/api/yggdrasil/**"]
+    Entry["服务入口<br/>server/cmd/skin-nexus/main.go"]
+    WebAPI["玩家端 Web API<br/>server/internal/webapi"]
+    AdminAPI["管理员 API<br/>server/internal/adminapi"]
+    PublicAPI["公开只读 API<br/>server/internal/publicapi"]
+    OIDC["OIDC 提供方<br/>server/internal/oidc"]
+    Ygg["Yggdrasil 实现<br/>server/internal/ygg"]
 
-    Web --> Store["数据库层 store"]
-    Admin --> Store
-    Public --> Store
-    OIDC --> Store
-    Ygg --> Store
-
-    Web --> Textures["纹理存储"]
-    Public --> Textures
+    Entry --> WebAPI
+    Entry --> AdminAPI
+    Entry --> PublicAPI
+    Entry --> OIDC
+    Entry --> Ygg
 ```
 
-**图示来源**
-- [webapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go#L1-L120)
-- [adminapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go#L1-L120)
-- [publicapi.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/publicapi/publicapi.go#L1-L60)
-- [provider.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go#L1-L120)
-- [http.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L80)
+**图表来源**
+- [main.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L1-L40)
+- [adminapi.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/adminapi.go#L1-L80)
+- [webapi.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/webapi.go#L1-L40)
+- [publicapi.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/publicapi/publicapi.go#L1-L40)
+- [provider.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/oidc/provider.go#L1-L40)
+- [http.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L1-L40)
 
 **章节来源**
-- [webapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go#L1-L120)
-- [adminapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go#L1-L120)
-- [publicapi.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/publicapi/publicapi.go#L1-L60)
-- [provider.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go#L1-L120)
-- [http.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L80)
+- [main.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L1-L40)
 
-## 核心组件
+## 鉴权与通用约定
 
-- **Web API Backend**：挂载所有 `/api/v1/**` 路由，统一使用 JSON 错误体 `{error, message}`，并通过 `currentUser` 解析 Session；请求体被 `maxBody` 限制为 1 MiB。
-- **Admin API Backend**：通过 `auth` 中间件校验管理员身份，支持“管理员 Web Session”或 `X-Admin-Token`；同样限制 1 MiB 请求体。
-- **Public API Backend**：仅公开只读接口，对 `/api/public/v1/**`、CustomSkinAPI、USM、旧版 PNG 开启跨域响应头。
-- **OIDC Provider**：基于 zitadel OIDC 引擎暴露标准端点，同时注入共享客户端、设备码流程和自定义 scope。
-- **Yggdrasil Service + API**：实现认证、刷新、验证、登出、加入服务器、hasJoined、角色批量查询；支持 Mojang 官方兜底、同用户名最小间隔、每用户令牌上限、批量查询上限。
-- **Rate Limiter**：内存滑动窗口 + 失败锁定，键空间由调用方控制；用于登录、认证、找回密码等场景。
+### 鉴权方式
+| 范围 | 鉴权方式 | 说明 |
+|---|---|---|
+| 玩家端 Web API `/api/v1/**` | Session Cookie | Cookie 名为 `skin_session`；未登录返回 401。 |
+| 管理员 API `/api/admin/**` | Session Cookie 或 X-Admin-Token | 具备管理员权限的会话，或 `SKIN_ADMIN_TOKEN` 环境变量对应的机器令牌。 |
+| 公开 API `/api/public/v1/**` | 匿名 | 只读，无鉴权。 |
+| CustomSkinAPI、USM、Legacy PNG | 匿名 | 只读兼容接口。 |
+| OIDC 端点 | OIDC token / Session | `/authorize`、`/device` 走授权流程；`/userinfo`、`/token`、`/revoke` 等由 OIDC 引擎处理；“已授权应用”列表用 Session。 |
+| Yggdrasil `/api/yggdrasil/**` | Yggdrasil Token | 使用 authserver 下发的 opaque token；部分只读端点可接受无 token 的特定行为。 |
+
+### 通用错误格式
+- 玩家端与管理端统一返回 JSON：`{ "error": "...", "message": "...", "code": "..." }`。
+- Yggdrasil 使用历史形状：`{ "error": "...", "errorMessage": "..." }`。
+- 204 No Content 是 Yggdrasil 语义的一部分，不能替换为 4xx/5xx。
+
+### CSRF 与 XSS
+- 玩家端基于站点 Session Cookie，遵循 SameSite=Lax；跨站 POST 会被浏览器阻止。
+- 公开 API 对官网集成开放 CORS，但仅限 GET/OPTIONS。
+- 管理员设置保存时，CSS/JS 与 SEO 内容会经过引擎校验与消毒。
+
+### 通用限制
+- 管理员 JSON 接口请求体上限为 1 MiB。
+- 注册、登录、密码找回、Yggdrasil 认证等受速率限制与失败锁定保护。
 
 **章节来源**
-- [webapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go#L1-L120)
-- [adminapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go#L1-L120)
-- [publicapi.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/publicapi/publicapi.go#L1-L60)
-- [provider.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go#L1-L120)
-- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L120)
-- [limiter.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ratelimit/limiter.go#L1-L60)
-
-## 架构总览
-
-```mermaid
-sequenceDiagram
-    participant Browser as "浏览器"
-    participant WebAPI as "Web API"
-    participant OIDC as "OIDC Provider"
-    participant Ygg as "Yggdrasil API"
-    participant DB as "数据库"
-    participant Textures as "纹理存储"
-
-    Browser->>WebAPI: POST /api/v1/login
-    WebAPI->>DB: 验证账号密码
-    DB-->>WebAPI: 用户状态
-    WebAPI->>OIDC: 可选：撤销旧授权
-    WebAPI-->>Browser: 200 + skin_session Cookie
-
-    Browser->>WebAPI: GET /api/v1/me
-    WebAPI->>DB: 读取用户资料
-    WebAPI-->>Browser: 200 + profile JSON
-
-    Browser->>OIDC: 发起授权或设备码流程
-    OIDC->>DB: 创建/刷新 OIDC 令牌
-    OIDC-->>Browser: access_token / refresh_token
-
-    Launcher->>Ygg: authenticate / hasJoined
-    Ygg->>DB: 查角色、令牌、会话
-    Ygg-->>Launcher: Yggdrasil 协议响应
-```
-
-**图示来源**
-- [webapi.go:20-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go#L20-L120)
-- [provider.go:60-160](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go#L60-L160)
-- [http.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L60-L120)
+- [webapi.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/webapi.go#L1-L40)
+- [adminapi.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/adminapi.go#L1-L80)
+- [provider.go:80-160](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/oidc/provider.go#L80-L160)
+- [http.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L120-L200)
+- [limiter.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ratelimit/limiter.go#L1-L60)
 
 ## Web API：玩家端 /api/v1/**
 
-### 通用说明
+所有玩家端端点默认要求已登录 Session。未登录统一返回 401，错误消息使用英文 code + 本地化 message。
 
-- 除纹理文件下载外，所有响应均为 JSON。
-- 错误体统一为 `{error, message}`，HTTP 状态码反映真实语义（未登录返回 401，冲突返回 409，资源不存在返回 404 等）。
-- 需要登录的端点通过 Session Cookie `skin_session` 鉴权。
-- 所有请求体最大 1 MiB。
-- 安装向导 `/api/v1/setup/**` 只在“数据库为空且未完成初始化”时可用，完成后永久返回 404。
+### 用户资料与账号
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| PUT | `/api/v1/me/profile` | Session | `{ nickname?, email? }` | `{ ok: true }` | 400 无效昵称/邮箱/空字段；409 昵称或邮箱重复；403 插件守卫拒绝 |
+| DELETE | `/api/v1/me` | Session | `{ password }` | `{ ok: true }` | 401 未登录/密码错误；403 管理员不可自删 |
+| PUT | `/api/v1/me/avatar` | Session | `{ textureId }` | `{ ok: true }` | 400 无效 ID；403 不是你的材质；422 只能用 skin |
+| DELETE | `/api/v1/me/avatar` | Session | 无 | `{ ok: true }` | 401 未登录 |
 
-#### 通用错误格式
+- 修改邮箱会把邮箱验证状态重置为未验证。
+- 注销账号会删除会话、令牌、衣柜条目、角色映射；纹理与审计行保留。
 
-| 字段 | 含义 |
-|---|---|
-| `error` | 简短错误标识 |
-| `message` | 面向用户的中文提示 |
-
-#### 通用鉴权
-
-| 端点类别 | 鉴权 |
-|---|---|
-| `/api/v1/register`、`/login`、`/setup/**`、`/site-config`、`/announcement`、`/stats`、`/skinlib` | 匿名或登录均可 |
-| `/api/v1/me/**`、`/api/v1/password/**`、`/api/v1/closet/**` | 必须登录 |
-| `/api/v1/skinlib/**` 修改类操作 | 必须登录 |
-| `/api/v1/union/**` | 必须登录，且 Union 模块启用 |
-
-**章节来源**
-- [webapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go#L1-L120)
-
-### 注册与登录
-
-| 项目 | 说明 |
-|---|---|
-| `POST /api/v1/register` | 注册账号；是否要求邀请码由站点配置和后端默认值决定 |
-| `POST /api/v1/login` | 登录，成功后下发 `skin_session` Cookie |
-| `POST /api/v1/logout` | 注销 Web Session |
-| `GET /api/v1/me` | 获取当前用户资料 |
-| `GET /api/v1/me/textures` | 列出当前用户上传的纹理 |
-| `POST /api/v1/me/textures` | 上传纹理 |
-| `GET /api/v1/me/players` | 列出当前用户角色 |
-| `POST /api/v1/me/players` | 创建角色 |
-| `PUT /api/v1/me/players/{id}/skin` | 设置角色皮肤 |
-| `PUT /api/v1/me/players/{id}/cape` | 设置角色披风 |
-
-- 登录、注册受认证限流保护：IP 滑动窗口 + 同一标识连续失败锁定。
-- 注册时若启用邀请码，会校验并消耗邀请码。
-- 成功登录后的典型 curl 示例：
-
+**curl 示例**
 ```bash
-curl -i --request POST \
-  --url https://你的站点/api/v1/login \
-  --header 'Content-Type: application/json' \
-  --data '{"username":"玩家名","password":"密码"}'
+curl -X PUT https://skin.example.com/api/v1/me/profile \
+  -H "Content-Type: application/json" \
+  --cookie "skin_session=..." \
+  -d '{"nickname":"NewNick"}'
 ```
 
-- JavaScript 示例思路：向 `/api/v1/login` 发送 JSON 请求，处理返回的 `skin_session` Cookie；后续请求自动携带 Cookie。
-
-**章节来源**
-- [webapi.go:20-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go#L20-L120)
-- [limiter.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ratelimit/limiter.go#L1-L60)
-
-### 个人资料与账户
-
-| 项目 | 方法 | URL | 请求体 | 行为 |
-|---|---|---|---|---|
-| 更新资料 | `PUT` | `/api/v1/me/profile` | `{nickname?, email?}` | 昵称需符合 2–24 位字母/数字/下划线/中文规则；邮箱变更会重置邮箱验证状态 |
-| 删除账户 | `DELETE` | `/api/v1/me` | `{password}` | 管理员不可自助删除；成功后清除自身 Cookie |
-| 设置头像 | `PUT` | `/api/v1/me/avatar` | `{textureId}` | 只能设为自己的 skin，不能是 cape |
-| 重置头像 | `DELETE` | `/api/v1/me/avatar` | 无 | 回到默认皮肤 |
-| 重命名角色 | `PUT` | `/api/v1/me/players/{id}/name` | 由业务逻辑定义 | 仅限本人角色 |
-| 删除角色 | `DELETE` | `/api/v1/me/players/{id}` | 由业务逻辑定义 | 仅限本人角色 |
-
-- 资料更新时，昵称或邮箱重复返回 409。
-- 头像只能来自类型为 `skin` 的纹理，否则返回 422。
-- 账户删除会级联删除会话、令牌、衣柜、UUID 映射和角色；纹理和管理审计保留。
-
-**章节来源**
-- [profile.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/profile.go#L1-L120)
-
-### 衣柜
-
-| 项目 | 方法 | URL | 请求体 | 说明 |
-|---|---|---|---|---|
-| 列出衣柜 | `GET` | `/api/v1/me/closet` | 无 | 返回条目 ID、纹理 ID、名称、类型、模型、哈希和预览 URL |
-| 添加收藏 | `POST` | `/api/v1/me/closet` | `{textureId, itemName?}` | 幂等添加 |
-| 重命名条目 | `PUT` | `/api/v1/me/closet/{id}` | `{itemName}` | 仅改别名 |
-| 删除条目 | `DELETE` | `/api/v1/me/closet/{id}` | 无 | 移除收藏 |
-
-- 纹理不存在返回 404。
-- 条目不存在返回 404。
-- 列表中对缺失哈希的行仍返回空 `url`，便于前端清理脏数据。
-
-**章节来源**
-- [closet.go:1-119](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/closet.go#L1-L119)
-
-### 皮肤库
-
-| 项目 | 方法 | URL | 请求体 | 说明 |
-|---|---|---|---|---|
-| 列出皮肤库 | `GET` | `/api/v1/skinlib` | 查询参数：`filter`、`keyword`、`uploader`、`sort`、`page` | 匿名可见公开纹理；管理员可查看更多 |
-| 点赞 | `POST` | `/api/v1/skinlib/{tid}/like` | 无 | 等价于添加到衣柜，幂等 |
-| 取消点赞 | `DELETE` | `/api/v1/skinlib/{tid}/like` | 无 | 从衣柜移除 |
-| 修改皮肤元信息 | `PATCH` | `/api/v1/skinlib/{tid}` | `{name?, public?}` | 上传者或管理员可改；名称最长 50 字符 |
-
-- 列表分页默认每页 20 条。
-- 返回项包含 `previewURL`，其中带有渲染版本号，用于缓存失效。
-- 点赞/取消点赞返回最新点赞数。
-
-**章节来源**
-- [skinlib.go:1-172](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/skinlib.go#L1-L172)
-
-### 站点公告与统计
-
-| 项目 | 方法 | URL | 说明 |
-|---|---|---|---|
-| 公告 | `GET` | `/api/v1/announcement` | 公开只读；返回 Markdown 原文与服务端消毒后的 HTML |
-| 站点统计 | `GET` | `/api/v1/stats` | 站点运行相关统计 |
-| 站点能力配置 | `GET` | `/api/v1/site-config` | 返回注册是否需要邀请码、是否启用邮件找回等部署能力 |
-
-**章节来源**
-- [webapi.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go#L60-L120)
-
-### 安装向导
-
-| 项目 | 方法 | URL | 请求体 | 行为 |
-|---|---|---|---|---|
-| 检查安装状态 | `GET` | `/api/v1/setup/status` | 无 | 返回 `needs_setup` |
-| 完成安装 | `POST` | `/api/v1/setup` | `{site_name, base_url, nickname, email, password, player_limit, skin_domains}` | 一次性初始化，完成后永久 404 |
-
-- 安装时昵称必填，密码至少 8 位。
-- 若未传邮箱，默认写入 `admin@localhost`。
-- 安装会创建管理员账号、写入站点名称、SEO 默认值和 `setup_done`。
-
-**章节来源**
-- [setup.go:1-100](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/setup.go#L1-L100)
-
-### 密码管理与找回密码
-
-| 项目 | 方法 | URL | 请求体 | 说明 |
-|---|---|---|---|---|
-| 修改密码 | `POST` | `/api/v1/me/password` | `{currentPassword, newPassword}` | 新密码至少 8 位，不能与旧密码相同 |
-| 忘记密码 | `POST` | `/api/v1/password/forgot` | `{email}` | 不泄露邮箱是否存在；未配置 SMTP 返回 503 |
-| 重置密码 | `POST` | `/api/v1/password/reset` | 由实现定义 | 使用一次性令牌重置 |
-
-- 修改密码后会：
-  - 使该用户的所有 Yggdrasil 令牌失效。
-  - 触发 OIDC 授权撤销钩子。
-  - 关闭其他 Web Session，但当前会话保留。
-- 找回密码采用防枚举设计：无论邮箱是否存在，都返回相同成功形状；实际区别在于是否发送邮件。
-- 重置令牌为 32 字节随机数 hex 编码，只存 SHA-256，TTL 30 分钟，单次消费。
-
-```mermaid
-flowchart TD
-    Start["收到 forgot 请求"] --> Validate["校验邮箱格式"]
-    Validate --> RateLimit{"限流通过？"}
-    RateLimit -->|否| TooMany["返回 429"]
-    RateLimit -->|是| CheckSMTP{"SMTP 已配置？"}
-    CheckSMTP -->|否| Unavailable["返回 503"]
-    CheckSMTP -->|是| Lookup["查找用户"]
-    Lookup --> Found{"找到用户？"}
-    Found -->|否| OkUnknown["返回 200 {ok:true}"]
-    Found -->|是| CreateToken["生成一次性令牌"]
-    CreateToken --> SendMail{"邮件发送成功？"}
-    SendMail -->|是| OkSent["返回 200 {ok:true}"]
-    SendMail -->|否| OkUnknown
+**JavaScript 示例**
+```javascript
+await fetch("/api/v1/me/profile", {
+  method: "PUT",
+  credentials: "include",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ nickname: "NewNick" })
+});
 ```
 
-**图示来源**
-- [password.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/password.go#L1-L200)
+**章节来源**
+- [profile.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/profile.go#L1-L120)
+
+### 衣柜 closet
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/v1/me/closet` | Session | 查询参数：`q`、`type`、`page`、`limit` | `{ closet: [...], total: number }` | 401 |
+| GET | `/api/v1/me/wearable?type=skin\|cape` | Session | `type` 必须为 skin 或 cape | `{ textures: [...] }` | 400 类型非法；401 |
+| POST | `/api/v1/me/closet` | Session | `{ textureId, itemName? }` | `{ ok: true, created: boolean }` | 400 缺少 textureId；404 材质不存在 |
+| PUT | `/api/v1/me/closet/{id}` | Session | `{ itemName }` | `{ ok: true }` | 400 无效 id；404 衣柜条目不存在 |
+| DELETE | `/api/v1/me/closet/{id}` | Session | 无 | `{ ok: true }` | 400 无效 id；404 衣柜条目不存在 |
+
+- 收藏操作幂等：重复添加不会创建重复项。
+- wearable 列表是“可穿戴”材质的精简视图，用于 UI 选择器。
+
+**curl 示例**
+```bash
+curl "https://skin.example.com/api/v1/me/closet?type=skin&page=1" \
+  --cookie "skin_session=..."
+```
 
 **章节来源**
-- [password.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/password.go#L1-L200)
+- [closet.go:1-169](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/closet.go#L1-L169)
 
-### Union 用户端
+### 皮肤库 skinlib
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/v1/skinlib` | 可选 Session | `filter`、`keyword`、`uploader`、`sort`、`page` | `{ items: [...], total, page, perPage: 20 }` | 内部错误 |
+| POST | `/api/v1/skinlib/{tid}/like` | Session | 无 | `{ ok: true, created, likes }` | 400 无效 tid；404 材质不存在 |
+| DELETE | `/api/v1/skinlib/{tid}/like` | Session | 无 | `{ ok: true, likes }` | 404 未收藏 |
+| PATCH | `/api/v1/skinlib/{tid}` | Session | `{ name?, detail?, source?, sourceUrl?, public?, model? }` | `{ ok: true }` | 400 字段超长/来源非法；403 非拥有者 |
 
-| 项目 | 方法 | URL | 请求体 | 说明 |
-|---|---|---|---|---|
-| 查看成员站列表 | `GET` | `/api/v1/union/servers` | 无 | 返回站列表与版本 |
-| 查看角色详情 | `GET` | `/api/v1/union/detail` | 查询参数 `uuid` | 仅允许查看自己拥有的角色 |
-| 查看待绑定名称 | `GET` | `/api/v1/union/unmapped` | 查询参数 `name` | 用于 bindto 选择 |
-| 绑定本地 UUID | `POST` | `/api/v1/union/bind` | `{uuid}` | 返回 hub 下发的临时 token |
-| 用 token 绑定 | `POST` | `/api/v1/union/bindto` | `{uuid, token}` | 使用 hub 侧生成的绑定码 |
-| 解绑 | `POST` | `/api/v1/union/unbind` | 由实现定义 | 断开本地与 hub 的角色关联 |
-| UUID 重映射 | `POST` | `/api/v1/union/remapuuid` | 由实现定义 | 修复 UUID 不一致问题 |
+- 匿名用户只能看到公开材质；管理员可见更多。
+- like/unlike 实际写入衣柜条目，保持与旧站语义一致。
+- PATCH 支持改名、改描述、标记原创/二创/转载及隐私开关。
 
-- 如果 Union 模块未启用，所有 `/api/v1/union/**` 返回 404。
-- 目标 UUID 必须属于当前登录用户，否则返回 403。
-- hub 侧错误通常映射为 502，表示“联盟服务暂不可用”。
+**curl 示例**
+```bash
+curl -X POST https://skin.example.com/api/v1/skinlib/123/like \
+  --cookie "skin_session=..."
+```
 
 **章节来源**
-- [union_user.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/union_user.go#L1-L200)
+- [skinlib.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/skinlib.go#L1-L200)
+
+### Union 联盟成员端点
+这些端点仅在启用 Union 模块时存在；关闭时返回 404。
+
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/v1/union/servers` | Session | 无 | `{ servers: [...], version }` | 404 模块禁用；502 上游不可用 |
+| GET | `/api/v1/union/detail?uuid=` | Session | 无 | 上游 profile 原始结构 | 400 非法 uuid；403 非拥有者；502 |
+| GET | `/api/v1/union/unmapped?name=` | Session | 无 | `{ profiles: [...] }` | 400 缺少 name；502 |
+| POST | `/api/v1/union/bind` | Session | `{ uuid }` | `{ token }` | 400 请求体非法；403 非拥有者；502 |
+| POST | `/api/v1/union/bindto` | Session | `{ uuid, token }` | 绑定结果 | 400 缺少 token；403 非拥有者；502 |
+| DELETE | `/api/v1/union/unbind` | Session | `{ uuid }` | 解绑结果 | 403 非拥有者；502 |
+| POST | `/api/v1/union/remap` | Session | `{ fromUuid, toUuid }` | 重映射结果 | 403 非拥有者；502 |
+
+- UUID 支持带连字符或不带连字符形式，服务端归一化。
+- 所有变更都校验目标 player 属于当前登录用户。
+
+**curl 示例**
+```bash
+curl -X POST https://skin.example.com/api/v1/union/bind \
+  --cookie "skin_session=..." \
+  -H "Content-Type: application/json" \
+  -d '{"uuid":"a1b2c3d4e5f6..."}'
+```
+
+**章节来源**
+- [union_user.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/union_user.go#L1-L200)
+
+### 初始化向导 setup
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/v1/setup/status` | 匿名 | 无 | `{ needs_setup: boolean }` | 内部错误 |
+| POST | `/api/v1/setup` | 匿名 | `{ site_name, site_url, nickname, email, password, player_limit, skin_domains[] }` | `{ ok: true, uid, site_url, env_base_url, mismatch }` | 404 已完成；400 输入非法；409 昵称或邮箱已存在 |
+
+- 该接口仅在新站未初始化时可用，完成后永久 404。
+- `site_url` 必须是绝对 http(s) URL；未填 email 默认 `admin@localhost`。
+- 成功后写入 `setup_done` 并记录审计日志。
+
+**curl 示例**
+```bash
+curl -X POST https://skin.example.com/api/v1/setup \
+  -H "Content-Type: application/json" \
+  -d '{
+    "site_name":"My Server",
+    "site_url":"https://skin.example.com",
+    "nickname":"Admin",
+    "email":"admin@example.com",
+    "password":"securepass123"
+  }'
+```
+
+**章节来源**
+- [setup.go:1-123](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/setup.go#L1-L123)
+
+### 密码与找回密码
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| POST | `/api/v1/me/password` | Session | `{ currentPassword, newPassword }` | `{ ok: true }` | 400 新密码过短/与旧密码相同；401 旧密码错误 |
+| POST | `/api/v1/password/forgot` | 匿名 | `{ email }` | `{ ok: true }` | 400 邮箱非法；429 频率过高；503 未配置 SMTP |
+| POST | `/api/v1/password/reset` | 匿名 | `{ token, newPassword }` | `{ ok: true }` | 400 令牌无效/过期/已使用；401 未找到账户 |
+
+- 修改密码会吊销所有 Yggdrasil token、OIDC/启动器授权、其他 Web 会话。
+- 找回密码不泄露邮箱是否存在：未知邮箱也返回 `{ ok: true }`。
+- 重置令牌为 32 字节随机数，数据库只存 SHA-256，TTL 30 分钟，一次性消耗。
+
+**curl 示例**
+```bash
+curl -X POST https://skin.example.com/api/v1/password/forgot \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@example.com"}'
+```
+
+**章节来源**
+- [password.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/password.go#L1-L200)
 
 ## 管理 API：/api/admin/**
 
-### 通用说明
+管理员 API 需要以下任一条件：
+- 已登录且账号具有管理员权限。
+- 请求头携带 `X-Admin-Token`，值等于 `SKIN_ADMIN_TOKEN` 环境变量。
 
-- 所有 `/api/admin/v1/**` 端点都需要管理员鉴权。
-- 鉴权方式二选一：
-  - 管理员 Web Session：普通管理员登录后访问管理面板即可。
-  - `X-Admin-Token`：机器/API 回退通道，对应环境变量 `SKIN_ADMIN_TOKEN`。
-- 非管理员 Session 或错误的 Token 返回 403。
-- 所有管理请求体最大 1 MiB。
+所有管理员 JSON 接口请求体上限为 1 MiB。
 
-#### 管理鉴权流程图
+### 概览、状态、诊断、审计
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/admin/v1/overview` | 管理员 | 无 | 站点概览 | 401/403 |
+| GET | `/api/admin/v1/status` | 管理员 | 无 | 运行时快照 | 401/403 |
+| GET | `/api/admin/v1/diagnostics` | 管理员 | 无 | 部署自检六项 | 401/403 |
+| POST | `/api/admin/v1/mail-test` | 管理员（仅 Session） | 无 | 测试邮件发送结果 | 401/403 |
+| GET | `/api/admin/v1/audit` | 管理员 | 分页过滤参数 | `{ entries: [...] }` | 401/403 |
 
-```mermaid
-flowchart TD
-    Req["收到 /api/admin/v1/* 请求"] --> CheckHeader{"存在 X-Admin-Token？"}
-    CheckHeader -->|是| Compare["常量时间比较 SKIN_ADMIN_TOKEN"]
-    Compare --> Match{"匹配？"}
-    Match -->|是| Allow["放行，审计 actor 为系统"]
-    Match -->|否| Forbidden["返回 403"]
-    CheckHeader -->|否| SessionCheck["解析 skin_session 并校验管理员权限"]
-    SessionCheck --> AdminOK{"是管理员？"}
-    AdminOK -->|是| Allow
-    AdminOK -->|否| Forbidden
+**curl 示例**
+```bash
+curl -H "X-Admin-Token: YOUR_ADMIN_TOKEN" \
+  https://skin.example.com/api/admin/v1/status
 ```
 
-**图示来源**
-- [adminapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go#L1-L120)
+**章节来源**
+- [adminapi.go:40-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/adminapi.go#L40-L120)
+
+### 用户管理 usermgmt
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/admin/v1/users` | 管理员 | 分页参数 | `{ users: [...] }` | 401/403 |
+| POST | `/api/admin/v1/users/{id}/password` | 管理员 | `{ password }` | `{ ok: true }` | 400 非法 id/密码过短；404 用户不存在；403 权限不足 |
+| PUT | `/api/admin/v1/users/{id}/email` | 管理员 | `{ email }` | `{ ok: true }` | 409 邮箱重复；403 权限守卫拒绝 |
+| PUT | `/api/admin/v1/users/{id}/nickname` | 管理员 | `{ nickname }` | `{ ok: true }` | 409 昵称重复；403 |
+| PUT | `/api/admin/v1/users/{id}/verification` | 管理员 | `{ verified: boolean }` | `{ ok: true }` | 403 |
+| PUT | `/api/admin/v1/users/{id}/permission` | 管理员 | `{ permission: number }` | `{ ok: true }` | 403；machine fallback 禁止直接调此端点 |
+| DELETE | `/api/admin/v1/users/{id}` | 管理员 | 无 | `{ ok: true }` | 400 超管/引导账号不可删；403 权限守卫 |
+
+- 内联编辑受 blessing 风格守卫：不允许编辑自己，只能操作权限严格更低的目标。
+- 强制改密会吊销目标用户的 Yggdrasil token 与 OIDC 授权。
+- SUPER_ADMIN（permission ≥ 2）不可被删除。
+
+**curl 示例**
+```bash
+curl -X PUT https://skin.example.com/api/admin/v1/users/42/email \
+  -H "X-Admin-Token: YOUR_ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"new@example.com"}'
+```
 
 **章节来源**
-- [adminapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go#L1-L120)
+- [usermgmt.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/usermgmt.go#L1-L200)
 
-### 概览、状态与审计
+### 玩家管理 playermgmt
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/admin/v1/players` | 管理员 | `q`、`uid`、`page` | `{ players: [...], total, page }` | 401/403 |
+| PUT | `/api/admin/v1/players/{pid}/name` | 管理员 | `{ name }` | `{ ok: true, uuid }` | 400 名称规则非法；409 名称重复；500 UUID 漂移守卫失败 |
+| PUT | `/api/admin/v1/players/{pid}/owner` | 管理员 | `{ uid }` | `{ ok: true }` | 404 新用户不存在；500 |
+| PUT | `/api/admin/v1/players/{pid}/textures` | 管理员 | `{ type:"skin"\|"cape", textureId?:number }` | `{ ok: true }` | 400 类型非法/类型与槽位不匹配；404 材质不存在 |
+| DELETE | `/api/admin/v1/players/{pid}` | 管理员 | 无 | `{ ok: true }` | 404 玩家不存在 |
 
-| 项目 | 方法 | URL | 说明 |
-|---|---|---|---|
-| 概览 | `GET` | `/api/admin/v1/overview` | 面板头部统计 |
-| 状态 | `GET` | `/api/admin/v1/status` | 版本、运行时信息 |
-| 审计日志 | `GET` | `/api/admin/v1/audit` | 管理操作审计 |
-| 访问日志 | `GET` | `/api/admin/v1/access-logs` | Web 登录、启动器登录、联盟通信日志 |
+- 改名后服务端执行 UUID 零漂移检查。
+- 转移所有者会吊销原拥有者的 Yggdrasil token。
+
+**curl 示例**
+```bash
+curl -X PUT https://skin.example.com/api/admin/v1/players/100/name \
+  -H "X-Admin-Token: YOUR_ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Steve"}'
+```
 
 **章节来源**
-- [adminapi.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go#L60-L120)
+- [playermgmt.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/playermgmt.go#L1-L200)
 
-### 用户管理
+### 设置 settings
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/admin/v1/settings` | 管理员 | 无 | `{ settings: [{ key, value, default, restart, desc, group, secret, set }] }` | 401/403 |
+| PUT | `/api/admin/v1/settings` | 管理员 | `{ key, value, clear? }` | `{ settings: [...] }` | 400 未知 key/布尔值非法/数值越界/CDN 头名非法/secret 留空 |
 
-| 项目 | 方法 | URL | 请求体 | 说明 |
+- 白名单机制：只有声明的 key 可写。
+- 某些 key 立即生效，某些需要重启。
+- 敏感字段（如 SMTP 密码、Union 密钥）GET 不返回值，PUT 留空表示保持不变。
+
+**curl 示例**
+```bash
+curl -X PUT https://skin.example.com/api/admin/v1/settings \
+  -H "X-Admin-Token: YOUR_ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"key":"require_verification","value":"true"}'
+```
+
+**章节来源**
+- [settings.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/settings.go#L1-L200)
+
+### 邀请码 invitation
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/admin/v1/invitation-codes` | 管理员 | 无 | `{ free: [...], used: [...] }` | 500 |
+| POST | `/api/admin/v1/invitation-codes` | 管理员 | `{ amount, description }` | `{ codes: [...] }` | 400 非法请求体 |
+| PUT | `/api/admin/v1/invitation-codes` | 管理员 | `{ id, description }` | `{ ok: true }` | 400 缺少字段；404 邀请码不存在 |
+
+- `amount` 自动钳制到 1–1000。
+
+**curl 示例**
+```bash
+curl -X POST https://skin.example.com/api/admin/v1/invitation-codes \
+  -H "X-Admin-Token: YOUR_ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"amount":10,"description":"Test batch"}'
+```
+
+**章节来源**
+- [invitation.go:1-79](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/invitation.go#L1-L79)
+
+### Union 管理 union
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/admin/v1/union/status` | 管理员 | 无 | 签名者状态、指纹、版本 | 404 模块禁用 |
+| POST | `/api/admin/v1/union/rotation/resume` | 管理员 | 无 | `{ ok: true }` | 409 冲突 |
+| POST | `/api/admin/v1/union/ops/key-update` | 管理员 | 无 | `{ switched, key_fingerprint, private_key_version }` | 502 |
+| POST | `/api/admin/v1/union/ops/serverlist` | 管理员 | 无 | `{ serverlist }` | 502 |
+| POST | `/api/admin/v1/union/ops/roster-sync` | 管理员 | 无 | `{ profiles: number }` | 502 |
+| POST | `/api/admin/v1/union/ops/diagnose` | 管理员 | 无 | `{ status, data, ... }` | 502 |
+| GET | `/api/admin/v1/union/blacklist?q=&page=` | 管理员 | 透传到上游 | 上游代理状态+body | 502 |
+| POST | `/api/admin/v1/union/blacklist` | 管理员 | `{ email, reason }` | 上游代理状态+body | 400 缺 email；502 |
+| PUT | `/api/admin/v1/union/blacklist/{id}/invalidate` | 管理员 | 无 | 上游代理状态+body | 400 缺 id；502 |
+| DELETE | `/api/admin/v1/union/blacklist/{id}` | 管理员 | 无 | 上游代理状态+body | 502 |
+
+- 模块禁用时整棵子树返回 404。
+- blacklist 查询/增删改以代理方式透传上游 Union 的状态码与响应体。
+
+**curl 示例**
+```bash
+curl -X POST https://skin.example.com/api/admin/v1/union/ops/key-update \
+  -H "X-Admin-Token: YOUR_ADMIN_TOKEN"
+```
+
+**章节来源**
+- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/union.go#L1-L200)
+
+### 外观 appearance、SEO、主题
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| GET | `/api/admin/v1/appearance` | 管理员 | 无 | 外观设置 | 401/403 |
+| POST | `/api/admin/v1/appearance` | 管理员 | 外观 Settings | `{ ok: true }` | 400 校验失败；401/403 |
+| GET | `/api/admin/v1/seo` | 管理员 | 无 | SEO 设置 | 401/403 |
+| POST | `/api/admin/v1/seo` | 管理员 | SEO Settings | `{ ok: true }` | 400；401/403 |
+| POST | `/api/admin/v1/seo/oneclick` | 管理员 | 无 | 填充后的预览 | 401/403 |
+| GET | `/api/admin/v1/themes` | 管理员 | 无 | `{ themes: [...] }` | 401/403 |
+| GET | `/api/admin/v1/themes/market` | 管理员 | 无 | 主题市场目录 | 401/403 |
+| POST | `/api/admin/v1/themes/market/install` | 管理员 | 安装请求 | 安装结果 | 401/403 |
+| DELETE | `/api/admin/v1/themes/market/{id}` | 管理员 | 无 | 卸载结果 | 401/403 |
+| POST | `/api/admin/v1/themes/upload` | 管理员 | 主题包上传 | 上传结果 | 401/403 |
+
+**curl 示例**
+```bash
+curl -X GET https://skin.example.com/api/admin/v1/seo \
+  -H "X-Admin-Token: YOUR_ADMIN_TOKEN"
+```
+
+**章节来源**
+- [appearance.go:1-95](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/appearance.go#L1-L95)
+
+## 公开 API：/api/public/v1/**、CustomSkinAPI、USM、Legacy PNG
+
+公开 API 面向服务器官网、插件和第三方读取皮肤数据。全部只读，无需鉴权，并对官网集成开启 CORS。
+
+### SkinNexus 公开 API
+| 方法 | URL | 鉴权 | 成功响应 | 主要错误 |
 |---|---|---|---|---|
-| 列出用户 | `GET` | `/api/admin/v1/users` | 查询参数由实现定义 | 用户列表 |
-| 强制重置密码 | `POST` | `/api/admin/v1/users/{id}/password` | `{password}` | 密码至少 8 位；触发令牌撤销与 OIDC 撤销 |
-| 设置邮箱 | `PUT` | `/api/admin/v1/users/{id}/email` | `{email}` | 支持清空邮箱 |
-| 设置昵称 | `PUT` | `/api/admin/v1/users/{id}/nickname` | `{nickname}` | 与注册规则一致 |
-| 设置邮箱验证状态 | `PUT` | `/api/admin/v1/users/{id}/verification` | 由实现定义 | 管理邮箱验证标志 |
-| 设置权限 | `PUT` | `/api/admin/v1/users/{id}/permission` | 由实现定义 | 禁止机器 Token 直接修改权限 |
-| 删除用户 | `DELETE` | `/api/admin/v1/users/{id}` | 无 | uid 1 与超级管理员不可删除 |
+| GET | `/api/public/v1/players/byname/{name}` | 匿名 | `{ id, name, skins:{default\|slim}, cape? }` | 404 |
+| GET | `/api/public/v1/players/byuuid/{uuid}` | 匿名 | 同上 | 404 |
 
-- 内联编辑遵循“禁止修改自己、只能操作权限严格低于自己的账号”规则。
-- 机器 Token 作为 operator fallback 可绕过身份守卫，但权限端点拒绝机器 Token。
-- 删除用户会捕获角色 UUID 与名称，用于 Union 生命周期通知。
+响应中 `skins.default` 对应标准模型，`skins.slim` 对应 slim 模型；`cape` 是披风 URL。
 
-**章节来源**
-- [usermgmt.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/usermgmt.go#L1-L200)
-
-### 玩家管理
-
-| 项目 | 方法 | URL | 请求体 | 说明 |
-|---|---|---|---|---|
-| 列出玩家 | `GET` | `/api/admin/v1/players` | 查询参数：`q`、`page`、`uid` | 默认每页 50 |
-| 重命名玩家 | `PUT` | `/api/admin/v1/players/{pid}/name` | `{name}` | 校验规则与用户侧一致 |
-| 转移所有者 | `PUT` | `/api/admin/v1/players/{pid}/owner` | `{uid}` | 原拥有者 Yggdrasil 令牌失效 |
-| 设置材质 | `PUT` | `/api/admin/v1/players/{pid}/textures` | `{type, textureId}` | type 为 `skin` 或 `cape` |
-| 删除玩家 | `DELETE` | `/api/admin/v1/players/{pid}` | 无 | 删除角色及选择记录，纹理保留 |
-
-- 重命名后执行 UUID 零漂移断言：改名前后 UUID 必须一致。
-- 转移所有者会撤销旧拥有者的令牌，因为启动器的角色选择可能指向该角色。
-
-**章节来源**
-- [playermgmt.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/playermgmt.go#L1-L200)
-
-### 设置管理
-
-| 项目 | 方法 | URL | 说明 |
-|---|---|---|---|
-| 获取设置 | `GET` | `/api/admin/v1/settings` | 返回白名单内的设置项，包含 key、value、默认值、是否重启生效、分组与描述 |
-| 修改设置 | `PUT` | `/api/admin/v1/settings` | `{key, value}` | 仅允许白名单中的 key |
-
-关键设置分类：
-
-| 分组 | 代表设置 | 生效方式 |
-|---|---|---|
-| basic | `site_name`、`server_name`、`site_url`、`announcement` | 部分需重启 |
-| register | `invite_required`、`require_verification`、`regs_per_ip` | 立即生效 |
-| mail | `smtp_host`、`smtp_port`、`smtp_user`、`smtp_pass`、`smtp_from` | 立即生效 |
-| security | `rate_limit_auth`、`login_fail_limit` | 重启生效 |
-| ygg | `skin_domains`、`ygg_token_expire_1`、`ygg_token_expire_2`、`ygg_tokens_limit`、`ygg_search_profile_max`、`ygg_rate_limit`、`ygg_mojang_fallback` | 热开关较多 |
-| texture | `max_upload_file_size`、`player_name_rule`、正则与长度限制 | 立即生效 |
-| union | `union_enabled`、`union_api_root`、`union_member_key`、OAuth2 与密钥相关选项 | 热切换或重启 |
-
-**章节来源**
-- [settings.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/settings.go#L1-L200)
-
-### 邀请码管理
-
-| 项目 | 方法 | URL | 请求体 | 说明 |
-|---|---|---|---|---|
-| 列出邀请码 | `GET` | `/api/admin/v1/invitation-codes` | 无 | 返回 free 与 used 列表 |
-| 生成邀请码 | `POST` | `/api/admin/v1/invitation-codes` | `{amount, description}` | amount 1–1000 |
-| 编辑邀请码 | `PUT` | `/api/admin/v1/invitation-codes` | `{id, description}` | 修改描述 |
-
-**章节来源**
-- [invitation.go:1-78](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/invitation.go#L1-L78)
-
-### Union 管理
-
-| 项目 | 方法 | URL | 说明 |
-|---|---|---|---|
-| Union 状态 | `GET` | `/api/admin/v1/union/status` | 签名密钥指纹、版本等 |
-| 恢复轮换 | `POST` | `/api/admin/v1/union/rotation/resume` | 解除每日轮换暂停 |
-| 更新密钥 | `POST` | `/api/admin/v1/union/ops/key-update` | 拉取并切换 hub 密钥 |
-| 更新服务器列表 | `POST` | `/api/admin/v1/union/ops/serverlist` | 拉取成员站点列表 |
-| 同步角色数据 | `POST` | `/api/admin/v1/union/ops/roster-sync` | 推送完整本地角色列表 |
-| 自助诊断 | `POST` | `/api/admin/v1/union/ops/diagnose` | 连通性与版本探测 |
-| 黑名单查询 | `GET` | `/api/admin/v1/union/blacklist` | 透传 hub 查询参数 |
-| 添加黑名单 | `POST` | `/api/admin/v1/union/blacklist` | `{email, reason}` |
-| 释放黑名单 | `PUT` | `/api/admin/v1/union/blacklist/{id}/invalidate` | 释放但不删除记录 |
-| 删除黑名单 | `DELETE` | `/api/admin/v1/union/blacklist/{id}` | 不可逆删除 |
-
-- 如果 Union 依赖未注入或模块关闭，这些路由返回 404。
-- 黑名单 proxy 透传 hub 的状态码与响应体。
-
-**章节来源**
-- [union.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/union.go#L1-L200)
-
-### 外观与 SEO
-
-| 项目 | 方法 | URL | 说明 |
-|---|---|---|---|
-| SEO 设置 | `GET` | `/api/admin/v1/seo` | 读取 SEO 配置 |
-| SEO 一键填充 | `POST` | `/api/admin/v1/seo/oneclick` | 预览默认值，不保存 |
-| 保存 SEO | `POST` | `/api/admin/v1/seo` | 保存 SEO 配置 |
-| 外观设置 | `GET` | `/api/admin/v1/appearance` | 读取自定义 CSS/JS 与主题 |
-| 保存外观 | `POST` | `/api/admin/v1/appearance` | 保存外观配置 |
-| 主题列表 | `GET` | `/api/admin/v1/themes` | 列出可用主题包 |
-
-**章节来源**
-- [appearance.go:1-74](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/appearance.go#L1-L74)
-
-## 公开 API：/api/public/v1/**、CustomSkinAPI、USM、旧版 PNG
-
-### 公开玩家 API
-
-| 项目 | 方法 | URL | 说明 |
-|---|---|---|---|
-| 按名称查询 | `GET` | `/api/public/v1/players/byname/{name}` | 返回公开玩家信息 |
-| 按 UUID 查询 | `GET` | `/api/public/v1/players/byuuid/{uuid}` | 返回公开玩家信息 |
-
-响应体包含 `id`、`name`、`skins.default` 或 `skins.slim`、可选 `cape`。
+**curl 示例**
+```bash
+curl "https://skin.example.com/api/public/v1/players/byname/Steve"
+```
 
 ### CustomSkinAPI R1
+| 方法 | URL | 鉴权 | 成功响应 | 主要错误 |
+|---|---|---|---|---|
+| GET/HEAD | `/{player}.json`（根路径） | 匿名 | `{ username, skins:{default\|slim}, cape:hash }` | 404 |
 
-| 项目 | 方法 | URL | 说明 |
-|---|---|---|---|
-| 根路径兼容 | `GET`、`HEAD` | `/{player}.json` | 返回 `username`、`skins`、可选 `cape` |
+这是旧有外部集成常用形状，返回的是 hash 而非完整 URL。
 
-- 当挂载在站点根路径时，优先匹配 `/{player}.json`，其余交给 SPA。
-- 找不到玩家返回 404。
-- 该接口是公开只读的，适合现有插件和服务官网集成。
+**curl 示例**
+```bash
+curl "https://skin.example.com/Steve.json"
+```
 
-### USM 与旧版 PNG
+### USM 兼容
+| 方法 | URL | 鉴权 | 成功响应 | 主要错误 |
+|---|---|---|---|---|
+| GET | `/usm/{player}.json` | 匿名 | USM 风格 profile | 404 |
 
-| 项目 | 方法 | URL | 说明 |
-|---|---|---|---|
-| USM | `GET` | `/usm/{player}.json` | 兼容 USM 客户端 |
-| 皮肤 PNG | `GET` | `/skin/{player}.png` | 输出原始皮肤 PNG |
-| 披风 PNG | `GET` | `/cape/{player}.png` | 输出原始披风 PNG |
-
-- 公开接口统一设置 `Access-Control-Allow-Origin: *`。
-- `OPTIONS` 请求返回 204。
+### Legacy PNG
+| 方法 | URL | 鉴权 | 成功响应 | 主要错误 |
+|---|---|---|---|---|
+| GET | `/skin/{player}.png` | 匿名 | 原始 PNG | 404 |
+| GET | `/cape/{player}.png` | 匿名 | 原始 PNG | 404 |
 
 **章节来源**
-- [publicapi.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/publicapi/publicapi.go#L1-L200)
+- [publicapi.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/publicapi/publicapi.go#L1-L200)
 
 ## OIDC 端点
 
-### 支持的端点
+SkinNexus 使用 zitadel/oidc 作为 OpenID Connect 提供方，支持的 scope 包括：
+- `openid`、`profile`、`email`、`offline_access`
+- `Yggdrasil.PlayerProfiles.Read`
+- `Yggdrasil.PlayerProfiles.Select`
+- `Yggdrasil.Server.Join`
 
-| 端点 | 方法 | 用途 | 鉴权 |
+### Discovery 与公共元数据
+| 方法 | URL | 鉴权 | 说明 |
 |---|---|---|---|
-| `/.well-known/openid-configuration` | `GET` | OIDC 发现文档 | 匿名 |
-| `/authorize` | `GET`、`POST` | 授权请求 | 匿名用户 |
-| `/oauth/token` | `POST` | 获取/刷新令牌 | 客户端凭证或 none |
-| `/oauth/introspect` | `POST` | 令牌检视 | 客户端凭证 |
-| `/authorize/callback` | `GET` | 授权回调 | 匿名用户 |
-| `/revoke` | `POST` | 撤销令牌 | 客户端凭证 |
-| `/end_session` | `GET`、`POST` | 结束会话 | 匿名用户 |
-| `/keys` | `GET` | JWK 公钥 | 匿名 |
-| `/device_authorization` | `POST` | 设备码流程 | 匿名 |
-| `/userinfo` | `GET` | 用户信息 | Bearer token |
-| `/yggc/userinfo` | `GET` | 兼容 userinfo | Bearer token |
-| `/device.html` | `GET` | 设备码确认页面 | 匿名 |
-| `/api/v1/oidc/tokens` | `GET` | 查看已授权应用 | 已登录用户 |
-| `/api/v1/oidc/tokens/revoke` | `POST` | 撤销授权 | 已登录用户 |
+| GET | `/.well-known/openid-configuration` | 匿名 | 发现文档，包含 shared_client_id、scopes、claims、device authorization 等 |
+| GET | `/keys` | 匿名 | JWK 公钥集合 |
 
-### Discovery 文档
-
-Discovery 文档注入以下额外字段：
-
-| 字段 | 含义 |
-|---|---|
-| `shared_client_id` | 启动器共享客户端 ID |
-| `id_token_signing_alg_values_supported` | 支持 RS256 |
-| `scopes_supported` | 包含 `openid`、`profile`、`email`、`offline_access`、`Yggdrasil.PlayerProfiles.Read`、`Yggdrasil.PlayerProfiles.Select`、`Yggdrasil.Server.Join` |
-| `claims_supported` | 包含 `sub`、`iss`、`aud`、`exp`、`iat`、`auth_time`、`sid`、`email`、`email_verified`、`nickname`、`picture`、`selectedProfile`、`availableProfiles` |
-| `authorization_response_iss_parameter_supported` | true |
-| `token_endpoint_auth_methods_supported` | `client_secret_post`、`none` |
-| `response_modes_supported` | `form_post`、`fragment`、`query` |
-
-### 设备码流程
-
-设备码流程用于启动器免密登录：
-
-1. 客户端调用 `/device_authorization` 获取 `device_code`、`user_code`、`verification_uri`、`interval`。
-2. 用户在 `/device.html` 上确认授权。
-3. 客户端轮询 `/oauth/token` 获取 access_token 和 refresh_token。
-4. 用户可在 `/api/v1/oidc/tokens/revoke` 撤销单个或全部授权。
-
-```mermaid
-sequenceDiagram
-    participant Launcher as "启动器"
-    participant OIDC as "OIDC Provider"
-    participant User as "浏览器用户"
-    participant Store as "数据库"
-
-    Launcher->>OIDC: POST /device_authorization
-    OIDC-->>Launcher: device_code, user_code, verification_uri
-    User->>OIDC: GET /device.html 确认授权
-    Launcher->>OIDC: POST /oauth/token (device_code)
-    OIDC->>Store: 写入/刷新令牌
-    OIDC-->>Launcher: access_token, refresh_token
-    Launcher->>OIDC: GET /userinfo (Bearer)
-    OIDC-->>Launcher: 用户信息
+**curl 示例**
+```bash
+curl https://skin.example.com/.well-known/openid-configuration
 ```
 
-**图示来源**
-- [provider.go:1-160](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go#L1-L160)
-- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/userapi.go#L1-L110)
+### 授权与令牌
+| 方法 | URL | 鉴权 | 说明 |
+|---|---|---|---|
+| GET | `/authorize` | 用户 Session | 授权请求，跳转到设备确认页或 SPA |
+| POST | `/oauth/token` | client_secret_post 或 none | 换取 access token、refresh token |
+| POST | `/device_authorization` | 匿名 | 获取 device code + user_code |
+| POST | `/api/v1/oidc/tokens` | Session | 查看当前用户的访问令牌清单 |
+| POST | `/api/v1/oidc/tokens/revoke` | Session | 撤销单个 jti 或全部授权 |
 
-### 已授权应用管理
+- `/device` 和设备确认流程通过 `/device.html` 暴露最小可用表单。
+- “已授权应用”列表位于 `/api/v1/oidc/tokens`，撤销支持 `{ jti }` 或 `{ all: true }`。
 
-| 项目 | 方法 | URL | 请求体 | 说明 |
-|---|---|---|---|---|
-| 列出令牌 | `GET` | `/api/v1/oidc/tokens` | 无 | 返回活跃的非过期 access_token 条目 |
-| 撤销授权 | `POST` | `/api/v1/oidc/tokens/revoke` | `{jti}` 或 `{all: true}` | 撤销指定 jti 或全部授权 |
+**curl 示例：获取设备码**
+```bash
+curl -X POST https://skin.example.com/device_authorization \
+  -H "Content-Type: application/json" \
+  -d '{"client_id":"YOUR_CLIENT_ID"}'
+```
 
-- 撤销单个 jti 会同时撤销该 client 的 refresh token。
-- 撤销全部会尝试撤销 access_token 和 refresh_token。
-- 撤销操作会记录审计事件。
+**curl 示例：刷新令牌**
+```bash
+curl -X POST https://skin.example.com/oauth/token \
+  -H "Content-Type: application/json" \
+  -d '{"grant_type":"refresh_token","refresh_token":"...","client_id":"..."}'
+```
+
+**curl 示例：查看已授权应用**
+```bash
+curl https://skin.example.com/api/v1/oidc/tokens \
+  --cookie "skin_session=..."
+```
 
 **章节来源**
-- [provider.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/provider.go#L1-L200)
-- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/oidc/userapi.go#L1-L110)
+- [provider.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/oidc/provider.go#L1-L200)
+- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/oidc/userapi.go#L1-L110)
 
-## Yggdrasil：/api/yggdrasil/**
+## Yggdrasil 兼容接口：/api/yggdrasil/**
 
-### 端点清单
-
-| 方法 | URL | 说明 |
-|---|---|---|
-| `GET` | `/api/yggdrasil` | 元数据 |
-| `POST` | `/api/yggdrasil/authserver/authenticate` | 认证 |
-| `POST` | `/api/yggdrasil/authserver/refresh` | 刷新令牌 |
-| `POST` | `/api/yggdrasil/authserver/validate` | 验证令牌 |
-| `POST` | `/api/yggdrasil/authserver/invalidate` | 使令牌失效 |
-| `POST` | `/api/yggdrasil/authserver/signout` | 登出 |
-| `POST` | `/api/yggdrasil/sessionserver/session/minecraft/join` | 加入服务器 |
-| `GET` | `/api/yggdrasil/sessionserver/session/minecraft/hasJoined` | 查询是否已加入 |
-| `GET` | `/api/yggdrasil/sessionserver/session/minecraft/profile/{uuid}` | 查询角色 |
-| `POST` | `/api/yggdrasil/api/profiles/minecraft` | 批量角色查询 |
-| `GET` | `/api/yggdrasil/api/users/profiles/minecraft/{name}` | 按名称查询角色 |
+Yggdrasil 接口用于启动器免密登录和服务器加入校验，完全兼容 legacy 行为。
 
 ### 元数据
+| 方法 | URL | 鉴权 | 成功响应 |
+|---|---|---|---|
+| GET | `/api/yggdrasil` | 匿名 | `{ meta, skinDomains, signaturePublickey }` |
 
-- 元数据返回 `meta.serverName`、`implementationName`、`implementationVersion`、`links.homepage`、`links.register`。
-- 特征包含 `feature.non_email_login`，并在启用 OIDC 时包含 `feature.openid_configuration_url`。
-- 返回 `signaturePublickey`，格式为 PEM。
-- 返回 `skinDomains`，包括配置域名、Union 成员主机、站点地址主机和请求主机。
-- 响应头包含 `X-Authlib-Injector-API-Location` 和跨域头。
+响应包含 `meta.serverName`、`implementationName`、`implementationVersion`、`links`、`feature.non_email_login`，以及皮肤域名白名单与 PEM 签名公钥。同时返回 `X-Authlib-Injector-API-Location` 和 CORS 头。
 
-### 认证流程
+**curl 示例**
+```bash
+curl https://skin.example.com/api/yggdrasil
+```
+
+### 认证与会话
+| 方法 | URL | 鉴权 | 请求体 | 成功响应 | 主要错误 |
+|---|---|---|---|---|---|
+| POST | `/api/yggdrasil/authserver/authenticate` | Yggdrasil 凭据 | `{ username, password, clientId? }` | 下发 access token、client token | 403 凭据错误；429 限流 |
+| POST | `/api/yggdrasil/authserver/refresh` | Yggdrasil token | `{ accessToken }` | 刷新 token | 403 无效 token |
+| POST | `/api/yggdrasil/authserver/validate` | Yggdrasil token | `{ accessToken, serverId }` | 204 或 200 | 204 找不到 session |
+| POST | `/api/yggdrasil/authserver/invalidate` | Yggdrasil token | `{ accessToken }` | 204 | 204 找不到 session |
+| POST | `/api/yggdrasil/authserver/signout` | Yggdrasil token | `{ accessToken }` | 204 | 204 |
+| POST | `/api/yggdrasil/sessionserver/session/minecraft/join` | Yggdrasil token | `{ accessToken, profileId, serverId }` | 204 成功 | 403 权限错误；204 未找到 |
+| GET | `/api/yggdrasil/sessionserver/session/minecraft/hasJoined` | 服务器 | `?serverId&username&uuid` | 200 或 204 | 204 未加入 |
+| GET | `/api/yggdrasil/sessionserver/session/minecraft/profile/{uuid}` | 匿名 | 无 | 签名 profile | 204 未找到 |
+| POST | `/api/yggdrasil/api/profiles/minecraft` | 匿名 | 批量 UUID 数组 | 批量 profile | 超限 429 |
+| GET | `/api/yggdrasil/api/users/profiles/minecraft/{name}` | 匿名 | 无 | 按名称查找 | 204 |
+
+- validate/hasJoined 的“未找到”返回 204，而不是 404，因为客户端把 4xx/5xx 视为网络错误。
+- 批量 profile 查询默认上限为 5，可通过设置调整，最大 100。
+- Mojang 兜底可通过设置热开关控制：本地未命中时回源官方 sessionserver。
+
+**curl 示例：批量查角色**
+```bash
+curl -X POST https://skin.example.com/api/yggdrasil/api/profiles/minecraft \
+  -H "Content-Type: application/json" \
+  -d '["a1b2c3d4...","e5f6g7h8..."]'
+```
+
+**curl 示例：服务器加入校验**
+```bash
+curl "https://skin.example.com/api/yggdrasil/sessionserver/session/minecraft/hasJoined?serverId=SERVER_ID&username=Steve&uuid=UUID"
+```
+
+**章节来源**
+- [http.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L1-L200)
+- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L1-L120)
+
+## 依赖与版本策略
+
+### 版本标识
+服务内置版本号来自构建信息，默认值为 `0.5.0`，可通过 ldflags 覆盖。
+
+### 向后兼容承诺
+仓库明确列出不可破坏的契约：
+1. `/api/yggdrasil/**` 的原语义：204 行为、错误体形状、毫秒时间戳、PEM 签名格式。
+2. 玩家 UUID 零漂移：改名不重新计算 UUID。
+3. 持久化数据与 blessing-skin-server 存储约定同构，可直迁。
+4. `internal/union` 的 wire 契约与 `internal/plugin` 的 hook 合约冻结。
+
+此外：
+- Yggdrasil 的错误体和 204 语义是“冻结”的。
+- 公开 API 的 CustomSkinAPI、USM、legacy PNG 是现有调用方使用的兼容面。
+- 管理员设置采用白名单，新增 key 不会破坏已有行为。
+- Union 模块关闭时，相关路由整体消失，避免暴露不稳定实现。
+
+**章节来源**
+- [main.go:40-80](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L40-L80)
+- [README.md:80-109](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/README.md#L80-L109)
+- [http.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L120-L200)
+- [publicapi.go:1-40](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/publicapi/publicapi.go#L1-L40)
+
+## 性能、限流与安全
+
+### 限流机制
+内置内存限速器提供两层保护：
+- 滑动窗口：按 IP 限制单位时间内的请求数。
+- 失败锁定：按 identifier 统计连续失败次数，达到阈值后锁定一段时间。
+
+适用场景：
+- 注册、登录、Yggdrasil authenticate/refresh。
+- 密码找回按 IP 和邮箱双键限流。
+- Yggdrasil 同名认证间隔可通过设置调整。
 
 ```mermaid
 flowchart TD
-    Start["authenticate 请求"] --> CheckJSON{"Content-Type 是 JSON？"}
-    CheckJSON -->|否| Unsupported["200 + UnsupportedMediaType"]
-    CheckJSON -->|是| Limit["检查认证限流"]
-    Limit --> Allowed{"允许？"}
-    Allowed -->|否| Throttled["429 或锁定"]
-    Allowed -->|是| Verify["验证用户名/密码"]
-    Verify --> Valid{"有效？"}
-    Valid -->|否| BadCredentials["403 invalid credentials"]
-    Valid -->|是| Issue["签发 access_token / client_token"]
-    Issue --> Done["返回 Yggdrasil 令牌对象"]
+    Start["进入认证端点"] --> CheckWindow["检查 IP 滑动窗口"]
+    CheckWindow --> WindowOK{"允许?"}
+    WindowOK -->|否| RateLimit["返回 429 频率过高"]
+    WindowOK -->|是| CheckFail["检查失败锁定"]
+    CheckFail --> Locked{"已锁定?"}
+    Locked -->|是| RetryAfter["返回 429 含重试时间"]
+    Locked -->|否| HandleAuth["执行业务认证"]
+    HandleAuth --> Success{"认证成功?"}
+    Success -->|是| ClearFail["清除失败计数"]
+    Success -->|否| RecordFail["记录失败并可能锁定"]
+    ClearFail --> End["结束"]
+    RecordFail --> End
+    RateLimit --> End
+    RetryAfter --> End
 ```
 
-**图示来源**
-- [http.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L120-L200)
-- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L120)
+**图表来源**
+- [limiter.go:1-187](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ratelimit/limiter.go#L1-L187)
 
-### 重要行为
+### 封禁与门禁
+- 认证端点支持每 IP 请求上限和同账号连续失败锁定。
+- Yggdrasil 支持同名认证最小间隔、每用户 token 数量上限、批量 profile 查询上限。
+- 邮箱验证门控可通过设置开启，并可设置宽限期。
+- Union 黑名单通过管理端代理上游黑名单接口。
 
-- 认证失败返回 403，而不是 200。
-- 非 JSON 请求体会得到 200 + 错误体，以兼容旧客户端。
-- join/hasJoined 的会话 TTL 为 120 秒，遵循历史部署行为。
-- 同名认证有最小间隔保护。
-- 每用户令牌数量可配置，超限淘汰最旧令牌。
-- 批量角色查询默认最多 5，可通过设置调整到 1–100。
-- 如果启用 Mojang 官方兜底，本地未命中时会先查询官方 sessionserver。
-
-**章节来源**
-- [http.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L200)
-- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L120)
-
-## 鉴权方式与权限模型
-
-### 鉴权矩阵
-
-| 访问面 | 鉴权方式 | 适用场景 |
-|---|---|---|
-| Web API `/api/v1/**` | Session Cookie `skin_session` | 玩家端操作 |
-| 管理 API `/api/admin/v1/**` | 管理员 Session 或 `X-Admin-Token` | 站长管理 |
-| 公开 API `/api/public/v1/**`、CustomSkinAPI、USM、PNG | 匿名 | 公开只读 |
-| OIDC 端点 | 匿名、Bearer token、客户端凭证 | 启动器与第三方应用 |
-| Yggdrasil `/api/yggdrasil/**` | 用户名+密码、access_token | Minecraft 启动器 |
-
-### 权限层次
-
-| 权限 | 含义 |
-|---|---|
-| 普通用户 | 管理自己的角色、纹理、衣柜、皮肤库、资料 |
-| 管理员 | 通过 Web Session 访问管理面板 |
-| 超级管理员 | permission ≥ 2，不可被删除 |
-| UID 1 | 迁移兼容保护，不可删除 |
-| 机器 Token | 通过 `X-Admin-Token` 进入，审计 actor 为 0 |
+### XSS 与注入防护
+- 管理员设置保存时对 CSS/JS 进行校验，异常返回 400。
+- CDN 真实 IP 头白名单禁止将 `Authorization`、`Cookie`、`Host`、`Content-Length`、`Content-Type` 作为 IP 来源。
+- 文本字段普遍做 trim 和长度限制。
 
 **章节来源**
-- [adminapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go#L1-L120)
-- [usermgmt.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/usermgmt.go#L1-L200)
+- [limiter.go:1-187](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ratelimit/limiter.go#L1-L187)
+- [settings.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/settings.go#L120-L220)
+- [service.go:100-180](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L100-L180)
 
-## 限流、封禁与安全防护
-
-### 限流机制
-
-- 登录、注册、认证、找回密码等端点使用滑动窗口 + 失败锁定。
-- IP 维度限制请求频率。
-- 账号维度限制连续失败次数。
-- 失败不会锁定 IP，避免共享 NAT 误伤。
-- 解锁时间由 `Retry-After` 相关逻辑驱动。
-
-| 层 | 作用 | 键空间 |
-|---|---|---|
-| 滑动窗口 | 防止资源滥用 | `ip:<IP>` |
-| 失败锁定 | 防止密码猜测 | `identifier:<用户名或邮箱>` |
-| 找回密码 | 双维度限流 | `pwf-ip:<IP>`、`pwf-mail:<邮箱>` |
-| Yggdrasil | 同用户名最小间隔 | 用户名 |
-
-**章节来源**
-- [limiter.go:1-187](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ratelimit/limiter.go#L1-L187)
-- [password.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/password.go#L1-L200)
-- [service.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L120-L200)
-
-### 封禁
-
-根据 README，封禁执行面包括三层：
-
-| 层级 | 说明 |
-|---|---|
-| 登录封禁 | 阻止登录流程 |
-| 认证封禁 | 阻止 Yggdrasil 认证 |
-| hasJoined 封禁 | 阻止加入服务器 |
-
-具体实现位于认证与会话相关路径，但 API 文档应关注：异常封禁场景下客户端应看到明确的错误状态，而不是静默失败。
-
-**章节来源**
-- [README.md:1-146](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/README.md#L1-L146)
-
-### CSRF 与 XSS 防护
-
-- Web API 使用 Session Cookie，建议部署在 HTTPS 并通过反向代理透传 `X-Forwarded-Proto`。
-- 管理 API 支持机器 Token，应避免将 `X-Admin-Token` 暴露给浏览器脚本。
-- 公告支持 Markdown 源文本，服务端进行双层消毒；前端渲染也应有 DOMPurify 等防护。
-- 公开接口开启跨域，但仅限 GET/OPTIONS，写操作仍在鉴权路径之后。
-
-**章节来源**
-- [webapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go#L1-L120)
-- [adminapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go#L1-L120)
-- [publicapi.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/publicapi/publicapi.go#L1-L120)
-
-## 版本策略与向后兼容承诺
-
-### 版本策略
-
-- 当前发布版本为 v0.1.0。
-- Web API 使用 `/api/v1/**` 前缀，体现显式版本。
-- 公开兼容接口如 CustomSkinAPI、USM、legacy PNG 不以 `/api/v1` 形式出现，而是为了兼容既有客户端。
-- OIDC 端点使用标准 OIDC 路径，并由 discovery 文档描述能力。
-- Yggdrasil 端点保持协议级别兼容，不允许随意改变 wire 格式。
-
-### 向后兼容承诺
-
-仓库明确声明以下改动前必须保证契约不变：
-
-1. `/api/yggdrasil/**` 全路径原语义：204 清单、错误体 `{error, errorMessage}`、毫秒时间戳、PEM 严格格式。
-2. 玩家 UUID 零漂移：OfflinePlayer md5 变体，改名不重算。
-3. 持久化数据与 blessing-skin-server 存储约定同构可直迁。
-4. `internal/union` wire 契约与 `internal/plugin` hook 合约冻结。
-
-此外，Yggdrasil 错误体与普通 Web API 错误体不同：前者是 legacy shape，后者是 `{error, message}`。这种差异是有意保留的兼容性边界。
-
-**章节来源**
-- [README.md:100-146](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/README.md#L100-L146)
-- [webapi.go:1-20](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go#L1-L20)
-- [http.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L120-L200)
-
-## 性能特性
-
-根据 README 的生产实测：
-
-- 落地页约 600 RPS。
-- 纹理分发约 5182 RPS。
-- Yggdrasil 元数据约 2365 RPS。
-- 全程零错误。
-
-服务端还实现多项优化：
-
-- Union 服务器列表 60 秒缓存。
-- 纹理预览 URL 附带渲染版本号，支持一年缓存。
-- Yggdrasil 同用户名认证最小间隔。
-- 每用户令牌上限与批量查询上限。
-- 请求体统一限制为 1 MiB。
-
-**章节来源**
-- [README.md:60-100](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/README.md#L60-L100)
-- [union_user.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/union_user.go#L1-L80)
-- [skinlib.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/skinlib.go#L1-L120)
-- [service.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L120-L200)
-
-## 调试指南
+## 故障排查指南
 
 ### 浏览器开发者工具
+- 打开 Network 面板，查看 `/api/v1/me`、`/api/admin/v1/status`、`/api/yggdrasil` 的请求头与响应体。
+- 确认 `skin_session` Cookie 是否随请求发送。
+- 如果是跨域官网集成，检查 `/api/public/v1/**` 是否返回 `Access-Control-Allow-Origin: *`。
 
-- 打开 Network 面板，过滤 `/api/v1`、`/api/admin`、`/api/public`、`/api/yggdrasil`、`/authorize`、`/oauth/token`。
-- 检查请求头中的 `Content-Type`、`Cookie`、`Authorization`、`X-Admin-Token`。
-- 检查响应状态码和 JSON 响应体。
-- 对于 Yggdrasil 请求，注意 204 是正常“未找到/已完成”信号，不是网络错误。
-
-### curl 抓包
-
-常用示例：
-
-```bash
-# 查看站点能力
-curl -i https://你的站点/api/v1/site-config
-
-# 查看管理员设置
-curl -i -H 'X-Admin-Token: 你的管理令牌' \
-  https://你的站点/api/admin/v1/settings
-
-# 查看 Yggdrasil 元数据
-curl -i https://你的站点/api/yggdrasil
-
-# 查看 OIDC 发现
-curl -i https://你的站点/.well-known/openid-configuration
-```
+### curl 抓包建议
+- 玩家端：
+  ```bash
+  curl -v -X GET https://skin.example.com/api/v1/me/closet --cookie "skin_session=..."
+  ```
+- 管理员端：
+  ```bash
+  curl -v -H "X-Admin-Token: YOUR_ADMIN_TOKEN" \
+    https://skin.example.com/api/admin/v1/status
+  ```
+- Yggdrasil：
+  ```bash
+  curl -v -X POST https://skin.example.com/api/yggdrasil/authserver/authenticate \
+    -H "Content-Type: application/json" \
+    -d '{"username":"Player","password":"Secret"}'
+  ```
+- OIDC discovery：
+  ```bash
+  curl -v https://skin.example.com/.well-known/openid-configuration
+  ```
 
 ### 日志关联
-
-- 管理面板可查看访问日志、通信日志和操作审计。
-- Web 登录、注册、Union 入站流量会写入访问日志。
-- Yggdrasil authenticate、refresh、validate、join、hasJoined、profile 等流量也会记录。
-- 日志中通常包含 IP、User-Agent、请求路径、状态码和处理结果。
-- 排查问题时，优先关联用户 UID、角色 UUID、Session、access_token 和 admin actor。
+- 管理员面板提供访问日志、通信日志和操作审计，可用于关联一次失败的登录或权限变更。
+- 密码找回、Union 上游失败、OIDC 撤销等操作会记录审计行。
+- Yggdrasil 流量可选择接入访问日志侧车，不影响协议响应。
 
 **章节来源**
-- [adminapi.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go#L60-L120)
-- [webapi.go:20-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/webapi.go#L20-L120)
-- [http.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L60-L120)
+- [adminapi.go:40-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/adminapi.go#L40-L120)
+- [password.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/webapi/password.go#L120-L200)
+- [union.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/adminapi/union.go#L120-L200)
+- [http.go:40-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L40-L120)
 
-## 故障排查
+## 结语
+SkinNexus 的 API 体系分为五层：玩家端 Web API、管理员 API、公开只读 API、OIDC 端点和 Yggdrasil 兼容接口。设计重点在于：
+- 玩家端和管理端使用统一的 JSON 错误契约。
+- Yggdrasil 保留历史语义，确保启动器和服务器无缝切换。
+- OIDC 提供完整的设备码授权、refresh 轮换和授权撤销能力。
+- 管理员 API 提供白名单式设置、Union 管理、外观 SEO 和审计观测。
+- 限流、失败锁定、CSRF、XSS 防护贯穿认证、注册、密码找回和管理设置。
 
-| 现象 | 可能原因 | 排查建议 |
-|---|---|---|
-| 管理 API 返回 403 | `X-Admin-Token` 错误或没有管理员 Session | 检查环境变量、请求头、管理员权限 |
-| 找回密码返回 503 | SMTP 未配置或发件人缺失 | 检查 `smtp_host`、`smtp_user` 或 `smtp_from` |
-| Union 端点返回 404 | Union 模块未启用 | 检查 `union_enabled` 和依赖注入 |
-| Yggdrasil 返回 204 | 角色或会话不存在，属于预期行为 | 不要把它当作网络错误 |
-| 认证频繁 429 | 触发滑动窗口或失败锁定 | 检查 IP、用户名限流设置 |
-| 皮肤预览缓存旧图 | 渲染版本未变化 | 确保渲染器版本或 URL 变更 |
-| 管理员无法删除账号 | 目标是 uid 1、超级管理员或权限不低于操作者 | 检查权限和目标用户 |
-| 角色改名后 UUID 变化 | 触发零漂移保护 | 这是严重回归，不应发生 |
-
-**章节来源**
-- [adminapi.go:100-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/adminapi.go#L100-L200)
-- [password.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/password.go#L1-L200)
-- [union_user.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/webapi/union_user.go#L1-L120)
-- [http.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L120-L200)
-- [playermgmt.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/adminapi/playermgmt.go#L1-L120)
-
-## 结论
-
-SkinNexus 的 API 体系按访问面清晰分层：玩家端 Web API、管理 API、公开只读 API、OIDC 端点和 Yggdrasil 协议端点各自负责不同的使用者群体。它既提供现代化的 OAuth/OIDC 免密登录和站点管理能力，又严格保持 Yggdrasil、blessing-skin-server 数据和 Union wire 契约的向后兼容。
-
-对客户端开发者而言，最重要的实践是：
-
-- 区分 Session、OIDC Bearer、`X-Admin-Token` 和匿名访问。
-- 正确处理 204、401、403、404、409、422、429、502、503。
-- 尊重 Yggdrasil 的错误体和语义。
-- 使用管理 API 前确认反向代理安全地传递了 `X-Forwarded-Proto` 与 `X-Forwarded-For`。
-- 在生产环境保护签名密钥和管理令牌，并开启审计与访问日志以便排错。
+在实际集成前，请先确认部署的反向代理是否正确传递 `X-Forwarded-Proto` 与 `X-Forwarded-For`，并备份签名密钥。若你是自动化调用方，建议优先使用管理员 token 或 OIDC token，而不是复制浏览器 Cookie。

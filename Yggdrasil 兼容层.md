@@ -1,414 +1,570 @@
 # Yggdrasil 兼容层
 
 **本文引用的文件**
-- [service.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go)
-- [http.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go)
-- [signer.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go)
-- [models.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/models.go)
-- [fallback.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go)
-- [clientip_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/clientip_test.go)
-- [ttl_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/ttl_test.go)
-- [accesslog_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/accesslog_test.go)
-- [limiter.go](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ratelimit/limiter.go)
+- [main.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go)
+- [service.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go)
+- [http.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go)
+- [models.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/models.go)
+- [signer.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/signer.go)
+- [fallback.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go)
+- [clientip_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/clientip_test.go)
+- [ttl_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/ttl_test.go)
+- [accesslog_test.go](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/accesslog_test.go)
+- [acceptance-yggc.ps1](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/scripts/acceptance-yggc.ps1)
 
 ## 目录
-1. [简介](#简介)
+1. [引言](#引言)
 2. [项目结构](#项目结构)
 3. [核心组件](#核心组件)
 4. [架构总览](#架构总览)
 5. [详细组件分析](#详细组件分析)
 6. [依赖关系分析](#依赖关系分析)
-7. [性能与容量特性](#性能与容量特性)
-8. [调试与故障排查](#调试与故障排查)
-9. [契约冻结区与兼容性约束](#契约冻结区与兼容性约束)
-10. [结论](#结论)
+7. [性能与契约约束](#性能与契约约束)
+8. [调试与排障指南](#调试与排障指南)
+9. [结论](#结论)
 
-## 简介
-SkinNexus 的 Yggdrasil 兼容层是 Minecraft 外置登录适配器，把 SkinNexus 的用户、玩家、令牌与会话能力暴露为标准的 Yggdrasil API。部署方只需让 authlib-injector 指向 `https://你的域名/api/yggdrasil`，客户端和服务器端插件无需修改即可接入。
+## 引言
+SkinNexus 的 Yggdrasil 兼容层实现 Minecraft 外置登录适配器的最小可用面：暴露 `/api/yggdrasil/**`，让使用 authlib-injector 的服务端无需修改客户端即可接入本地认证、纹理签名与加入校验。该兼容层的核心职责是“冻结协议”——响应字段、状态码和语义必须与历史实现一致；鉴权失败返回 403，找不到会话或资料返回 204，而不是把兼容性接口变成通用业务错误入口。
 
-该兼容层提供三类能力：
-- 认证与会话：authenticate、refresh、validate、invalidate、signout；joinServer、hasJoined、profile。
-- 纹理签名：LocalSigner 生成 textures 属性的 Base64 + SHA1withRSA 签名，并通过 metadata 暴露公钥。
-- 兼容兜底：当本地无法找到玩家或会话时，可选择向 Mojang 官方 sessionserver 发起 fallback 请求，避免正式账户被踢出。
+它同时提供以下扩展能力：
+- LocalSigner 对 textures 属性做 SHA1withRSA 签名，并把公钥通过元数据文档公开。
+- Mojang fallback：当本地没有 hasJoined 记录或 profile 时，在安全边界内回退到官方 sessionserver。
+- TTL 双窗口：soft/hard 两种过期策略，validate/join 与 refresh 行为不同。
+- 客户端 IP 处理：支持 CDN/反向代理头，按信任边界解析真实来源。
+- 访问日志：authenticate、refresh、validate、join、hasJoined、profile 等流量旁路落库，不影响协议响应。
 
 ## 项目结构
-Yggdrasil 兼容层位于 Go 模块 `server/internal/ygg`，由 HTTP 路由层、业务 Service、纹理签名器、Mojang fallback、数据模型以及一系列契约测试组成。外部通过 `/api/yggdrasil/**` 路由挂载到 `API.Handler()`。
+Yggdrasil 相关代码集中在 `server/internal/ygg`，由 `server/cmd/skin-nexus/main.go` 组装服务、监听路由并注入配置。关键文件分工如下：
+
+| 文件 | 职责 |
+| --- | --- |
+| `server/cmd/skin-nexus/main.go` | 启动程序；加载配置；构建 LocalSigner、ygg.Service、ygg.API、Mojang Fallback、访问日志与限流器；注册 `/api/yggdrasil/*` 路由。 |
+| `server/internal/ygg/http.go` | HTTP 路由表、请求解析、鉴权/刷新/验证/注销、join/hasJoined/profile、批量查找、元数据文档、CORS、X-Authlib-Injector-API-Location、访问日志写入。 |
+| `server/internal/ygg/service.go` | 业务逻辑：Authenticate、Refresh、Validate、Invalidate、SignOut、Join、HasJoined、Profile、TTL 双窗口、同用户名间隔限制、邮箱验证门控、玩家归属检查。 |
+| `server/internal/ygg/models.go` | DTO：Property、Profile、TextureSet、AssembleTextures；保证空 textures 序列化为 `{}`，时间戳毫秒，UUID 小写 32 位十六进制。 |
+| `server/internal/ygg/signer.go` | Signer 接口与 LocalSigner：从 PKCS#8 PEM 加载或生成 RSA 私钥，对 Base64 textures 值做 SHA1withRSA 签名，并输出 SubjectPublicKeyInfo PEM。 |
+| `server/internal/ygg/fallback.go` | Mojang 官方 sessionserver 回退：仅对 profile/uuid 与 hasJoined 生效，严格白名单拨号、禁止重定向、4 秒超时、1 MiB 上限、JSON 合理性校验。 |
+| `server/internal/ygg/clientip_test.go` | 客户端 IP 解析测试：CDN 头、XFF 最后一段、不可信直连丢弃伪造头。 |
+| `server/internal/ygg/ttl_test.go` | 双 TTL 窗口、软/硬过期、refresh 恢复、零 CreatedAt 关闭模式、同用户名 gap 测试。 |
+| `server/internal/ygg/accesslog_test.go` | 访问日志观测面测试：不改变 wire 响应，只检查 kind/outcome/detail。 |
+| `scripts/acceptance-yggc.ps1` | yggc/OIDC 免密登录验收脚本，覆盖 X-Authlib-Injector-API-Location、discover、device_authorization、token、userinfo、validate 贯通等基线。 |
 
 ```mermaid
 graph TB
-    Client["Minecraft 客户端<br/>或 authlib-injector"] --> ALI["authlib-injector<br/>发现 /api/yggdrasil"]
-    ALI --> Router["HTTP 路由层<br/>API.Handler()"]
-    Router --> Service["ygg.Service<br/>认证/会话/TTL/限流"]
-    Service --> Store["存储接口<br/>用户/玩家/令牌/Join"]
-    Service --> Signer["Signer 接口<br/>LocalSigner"]
-    Router --> Fallback["Fallback<br/>Mojang sessionserver"]
-    Router --> AccessLog["访问日志<br/>accesslog.Logger"]
+    Client["Minecraft 客户端<br/>或服务端"] --> ALI["authlib-injector"]
+    ALI --> API["ygg.API<br/>/api/yggdrasil/*"]
+    API --> Service["ygg.Service<br/>鉴权/TTL/加入/资料"]
+    Service --> Store["store.Store<br/>用户/玩家/令牌/加入会话"]
+    Service --> Texture["texture.Store<br/>纹理存储"]
+    API --> Fallback["Mojang Fallback<br/>sessionserver.mojang.com"]
+    API --> AccessLog["accesslog.Logger<br/>访问日志"]
 ```
 
 **图表来源**
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
-- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L120)
-- [signer.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go#L1-L60)
-- [fallback.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L1-L60)
+- [http.go:45-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L45-L120)
+- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L1-L120)
+- [fallback.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L1-L60)
+- [main.go:430-573](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L430-L573)
 
 **章节来源**
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
-- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L120)
+- [main.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L1-L120)
+- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L1-L120)
 
 ## 核心组件
-- **API（HTTP 路由层）**：注册 `/api/yggdrasil/{authserver,sessionserver,api}` 下的所有端点，负责内容类型校验、元数据响应、CORS、ALI 头、客户端 IP、UA 写入访问日志。
-- **Service（业务层）**：实现 authenticate、refresh、validate、invalidate、signout、join、hasJoined、profile、bulk profile lookup，并处理双 TTL 窗口、same-username gap、token 上限、搜索上限等兼容语义。
-- **Signer（纹理签名接口）**：对外暴露 `SignValue`、`PublicKeyPEM`、`KeyFingerprint`；默认实现为 `LocalSigner`。
-- **LocalSigner（本地签名器）**：加载或生成 RSA 私钥，对 textures 值做 SHA1withRSA 签名，并向 metadata 返回 X.509 SubjectPublicKeyInfo PEM。
-- **Fallback（Mojang 兜底）**：在 profile 与 hasJoined 本地 MISS 时，可选地向 `https://sessionserver.mojang.com` 发起受限请求，失败则回退到空响应。
-- **Model（数据模型）**：定义 Profile、Property、texturesJSON、TextureSet 等 DTO，保证 textures 为空时序列化 `{}` 而非 null。
+
+### HTTP 层：ygg.API
+API 负责把 /api/yggdrasil 前缀映射到具体处理器，并统一处理：
+- 内容类型检查：非 application/json POST 返回 200 + UnsupportedMediaType，保持旧客户端兼容。
+- 无内容响应：204 表示“未找到/完成”，绝不升级为 4xx/5xx。
+- 元数据文档：返回 serverName、implementationName=SkinNexus、signaturePublickey、skinDomains、feature.non_email_login，以及可选的 openid_configuration_url。
+- CORS：GET 元数据允许跨域，方便联盟站点互相读取显示名。
+- X-Authlib-Injector-API-Location：根据当前请求 Host 与协议推导。
+- 访问日志：每个处理器调用 accessLog，附带 Kind、Outcome、Who、IP、UA、Detail。
+
+主要端点：
+
+| 路径 | 方法 | 用途 | 成功响应 | 失败行为 |
+| --- | --- | --- | --- | --- |
+| GET `/api/yggdrasil/` | GET | 元数据发现 | JSON meta + signaturePublickey + skinDomains | 正常 200 |
+| POST `/api/yggdrasil/authserver/authenticate` | POST | 用户名+密码换取 token | accessToken + clientToken + availableProfiles | 403 ForbiddenOperationException、429 TooManyRequests、400 IllegalArgumentException |
+| POST `/api/yggdrasil/authserver/refresh` | POST | 刷新 accessToken | 新 token + selectedProfile | 403 Invalid token、429 |
+| POST `/api/yggdrasil/authserver/validate` | POST | 校验 token 是否有效 | 204 No Content | 403 Invalid token |
+| POST `/api/yggdrasil/authserver/invalidate` | POST | 失效单个 token | 204 | 忽略解析错误，仍返回 204 |
+| POST `/api/yggdrasil/authserver/signout` | POST | 登出并失效用户所有 token | 204 | 即使被同用户名 gap 限流也返回 204 |
+| POST `/api/yggdrasil/sessionserver/session/minecraft/join` | POST | 记录加入会话 | 204 | 403 非法 token、邮件未验证、玩家不匹配、插件守卫拒绝 |
+| GET `/api/yggdrasil/sessionserver/session/minecraft/hasJoined` | GET | 查询玩家是否已加入服务器 | 200 Profile 或 204 | 204 表示未找到/过期/不匹配 |
+| GET `/api/yggdrasil/sessionserver/session/minecraft/profile/{uuid}` | GET | 获取玩家资料与纹理属性 | 200 Profile 或 204 | 204 表示未知 UUID |
+| POST `/api/yggdrasil/api/profiles/minecraft` | POST | 批量名称查 UUID | JSON 数组 | 超过搜索上限返回 403 |
+| GET `/api/yggdrasil/api/users/profiles/minecraft/{name}` | GET | 单名称查 UUID | JSON id/name 或 204 | 204 |
 
 **章节来源**
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
-- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go#L1-L108)
-- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/models.go#L1-L105)
-- [fallback.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L1-L120)
+- [http.go:45-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L45-L120)
+- [http.go:220-598](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L220-L598)
+
+### 业务层：ygg.Service
+Service 封装 Yggdrasil 协议的业务规则，包括：
+- 身份鉴别：支持 email/nickname 或 legacy player name 自动绑定。
+- 双 TTL 令牌窗口：soft（默认 3 天）用于 validate/join，hard（默认 7 天）用于 refresh 恢复。
+- 同用户名间隔限制：默认 1 秒，防止同一用户名暴力猜测。
+- 邮箱验证门控：可配置 require_verification 与 email_verify_grace_days。
+- 加入校验：校验 token、玩家归属、selectedProfile、CanJoinServer、email verification。
+- 资料组装：调用 texture.Store 后，用 AssembleTextures 生成 Base64 textures 属性，并按需签名。
+
+**章节来源**
+- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L1-L120)
+- [service.go:201-627](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L201-L627)
+
+### 数据模型：ygg.models
+- Property：name/value/signature，signature 仅在需要时序列化。
+- Profile：id/name/properties，用于 hasJoined 与 profile/{uuid}。
+- texturesJSON：强制空 textures 序列化为 `{}`，避免客户端把 null 当成畸形属性。
+- AssembleTextures：按 SKIN/CAPE 构造 textures 值，Base64 编码，按需签名，并追加 uploadableTextures=simple,cape 兼容语义。
+
+**章节来源**
+- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/models.go#L1-L105)
+
+### 纹理签名：LocalSigner
+- 首次运行若密钥文件不存在，则生成 4096 位 RSA 私钥并以 PKCS#8 PEM 形式持久化，权限 0600。
+- PublicKeyPEM 返回 SubjectPublicKeyInfo，格式必须严格，否则 authlib-injector 会直接报错。
+- SignValue 对 Base64 textures value 做 SHA1withRSA，返回 Base64 签名。
+- KeyFingerprint 以 SHA-256 前缀展示活跃密钥指纹，便于管理面板与审计。
+
+**章节来源**
+- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/signer.go#L1-L108)
+
+### Mojang 回退：Fallback
+Fallback 仅在以下场景启用：
+- 本地没有找到 hasJoined 记录。
+- 本地没有找到 profile/{uuid}。
+
+它的目标是“宁可 204，不要错误数据”。所有外部失败都折叠为 miss：
+- BaseURL 固定为 https://sessionserver.mojang.com。
+- 禁用重定向，CheckRedirect 返回 ErrUseLastResponse。
+- DialContext 仅允许公网可达地址，拒绝环回、RFC1918、CGNAT、 unspecified。
+- 单次响应最大 1 MiB。
+- 响应必须能解析为带 id 和 name 的 JSON 对象。
+- hasJoined 只对符合 Mojang 字符集的玩家名发起，避免把中文站名发到上游。
+- unsigned=false 时带上签名，unsigned=true 时传 ?unsigned=true。
+
+**章节来源**
+- [fallback.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L1-L200)
 
 ## 架构总览
-请求链路按“先本地、后兜底”的顺序执行：
 
 ```mermaid
 sequenceDiagram
-    participant C as "客户端"
-    participant R as "API 路由层"
-    participant L as "ratelimit.Limiter"
-    participant S as "ygg.Service"
-    participant ST as "Store(用户/玩家/令牌)"
-    participant T as "texture.Store"
-    participant M as "Mojang Fallback"
+    participant MC as "Minecraft 客户端"
+    participant S as "游戏服务器"
+    participant ALI as "authlib-injector"
+    participant API as "ygg.API"
+    participant SVC as "ygg.Service"
+    participant STORE as "store.Store"
+    participant TEX as "texture.Store"
+    participant MOJ as "Mojang sessionserver"
+    participant LOG as "accesslog.Logger"
 
-    C->>R: POST /api/yggdrasil/authserver/authenticate
-    R->>L: Allow(IP)
-    alt 超出速率限制
-        L-->>R: 拒绝
-        R-->>C: 429/403
-    else 允许
-        R->>S: Authenticate(用户名/密码)
-        S->>ST: 查用户/校验密码
-        ST-->>S: User/错误
-        S->>T: 组装 textures 属性
-        T-->>S: Property[]
-        S-->>R: Token/Player
-        R-->>C: 200 JSON
-    end
+    MC->>S: "连接受保护服务器"
+    S->>ALI: "需要外置登录"
+    ALI->>API: "POST /api/yggdrasil/authserver/authenticate"
+    API->>LOG: "记录 authenticate 流量"
+    API->>SVC: "Authenticate(username,password)"
+    SVC->>STORE: "UserByIdentifier / VerifyPassword"
+    SVC->>STORE: "PlayersByUID"
+    SVC->>STORE: "SaveToken"
+    SVC-->>API: "Token + Players"
+    API-->>ALI: "accessToken + availableProfiles"
 
-    C->>R: GET /api/yggdrasil/sessionserver/session/minecraft/profile/{uuid}
-    R->>S: Profile(uuid)
-    S->>ST: player_brief
-    ST-->>S: Player?
-    alt 本地命中
-        S-->>R: Profile + textures
-        R-->>C: 200 JSON
-    else 本地未命中
-        R->>M: profile(uuid)
-        alt Mojang 成功
-            M-->>R: 原始 JSON
-            R-->>C: 200 JSON
-        else Mojang 失败
-            M-->>R: 不触发
-            R-->>C: 204
+    ALI->>API: "POST /api/yggdrasil/sessionserver/session/minecraft/join"
+    API->>SVC: "Join(accessToken, uuid, serverId, ip)"
+    SVC->>STORE: "PlayerByUUID / SaveJoin(TTL 120s)"
+    API-->>ALI: "204"
+
+    S->>API: "GET /api/yggdrasil/sessionserver/session/minecraft/hasJoined?username&serverId"
+    API->>SVC: "HasJoined"
+    SVC->>STORE: "findLiveJoin"
+    alt "本地有记录"
+        SVC-->>API: "Profile"
+        API-->>S: "200 Profile"
+    else "本地无记录且启用回退"
+        API->>MOJ: "GET /session/minecraft/hasJoined"
+        alt "Mojang 确认"
+            MOJ-->>API: "Profile"
+            API-->>S: "200 Profile"
+        else "Mojang 也未确认"
+            API-->>S: "204"
         end
     end
 ```
 
 **图表来源**
-- [http.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L60-L120)
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
-- [fallback.go:60-160](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L60-L160)
+- [http.go:220-598](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L220-L598)
+- [service.go:420-627](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L420-L627)
+- [fallback.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L120-L200)
 
 ## 详细组件分析
 
-### HTTP 路由与端点
-`API.Handler()` 注册以下端点：
-- `GET /api/yggdrasil/`：metadata，包含 serverName、implementationName、implementationVersion、links、skinDomains、signaturePublickey、feature.non_email_login，以及可选的 OIDC discovery feature。
-- `POST /api/yggdrasil/authserver/authenticate`：登录，返回 access_token、client_token、selected_profile、expires_at 等字段。
-- `POST /api/yggdrasil/authserver/refresh`：刷新 token，受双 TTL 窗口控制。
-- `POST /api/yggdrasil/authserver/validate`：校验 access_token + client_token。
-- `POST /api/yggdrasil/authserver/invalidate`：使令失效。
-- `POST /api/yggdrasil/authserver/signout`：登出。
-- `POST /api/yggdrasil/sessionserver/session/minecraft/join`：加入服务器。
-- `GET /api/yggdrasil/sessionserver/session/minecraft/hasJoined`：验证是否已加入。
-- `GET /api/yggdrasil/sessionserver/session/minecraft/profile/{uuid}`：获取玩家资料。
-- `POST /api/yggdrasil/api/profiles/minecraft`：批量查询玩家资料。
-- `GET /api/yggdrasil/api/users/profiles/minecraft/{name}`：按名称查询。
+### 鉴权链路：authenticate → join → hasJoined
+```mermaid
+flowchart TD
+    Start(["请求进入 /api/yggdrasil"]) --> CheckCT["检查 Content-Type"]
+    CheckCT -->|非 JSON| Error400["返回 400 IllegalArgumentException"]
+    CheckCT -->|JSON| Route{"路由"}
+    Route -->|authenticate| AuthRate["同用户名间隔 + IP 限流"]
+    AuthRate --> AuthSvc["Service.Authenticate"]
+    AuthSvc --> AuthOK["返回 accessToken + profiles"]
+    Route -->|join| JoinParse["解析 selectedProfile"]
+    JoinParse --> JoinSvc["Service.Join"]
+    JoinSvc --> JoinOK["返回 204"]
+    Route -->|hasJoined| HasJoinedSvc["Service.HasJoined"]
+    HasJoinedSvc --> LocalHit{"本地命中?"}
+    LocalHit -->|是| ReturnProfile["返回 200 Profile"]
+    LocalHit -->|否| Fallback["Mojang Fallback.hasJoined"]
+    Fallback --> MojangHit{"Mojang 确认?"}
+    MojangHit -->|是| ReturnOfficial["返回官方 Profile"]
+    MojangHit -->|否| Return204["返回 204"]
+```
 
-鉴权行为：
-- 非 JSON POST 返回 200 + error 体，保持 yggdrasil-connect 语义。
-- 未知资源使用 204 No Content，而不是 404/4xx。
-- authenticate/refresh 可接入 `ratelimit.Limiter`，防止凭证猜测。
-- authenticate 还受 same-username gap 保护，同一用户名两次调用之间需间隔配置毫秒数。
+**图表来源**
+- [http.go:220-598](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L220-L598)
+- [service.go:420-627](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L420-L627)
+- [fallback.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L120-L200)
 
-客户端 IP 行为：
-- 可信代理下取 XFF 最后一个 IP；直连公网时丢弃伪造 XFF。
-- IPv4 去除端口，IPv6 保留方括号形式。
-- UA 与 IP 会写入访问日志，但不会改变业务响应。
+#### authenticate 端点
+- 先检查 Content-Type，非 JSON 直接返回 200 + UnsupportedMediaType。
+- 解析 username、password、clientToken、requestUser。
+- 同用户名间隔：默认 1 秒，超限时返回 403 ForbiddenOperationException，并带 Retry-After。
+- 全局限流器：按 identifier 失败锁定与按 IP 滑动窗口，失败时返回 429 TooManyRequests。
+- 成功后写入 accesslog OutcomeOK，失败写 OutcomeFail invalid_credentials。
+- 如果 requestUser=true，返回 user.id 为 uuid5(NAMESPACE_DNS, uid)，properties 为空数组。
 
 **章节来源**
-- [http.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L200)
-- [clientip_test.go:1-79](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/clientip_test.go#L1-L79)
+- [http.go:220-320](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L220-L320)
+- [service.go:300-420](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L300-L420)
 
-### Service：认证、会话与 TTL
-Service 封装了 Yggdrasil 的核心状态机：
-- 错误映射：invalid credentials、invalid token、profile not found、session not found、email unverified、player mismatch 对应 legacy 语义。
-- Store 接口：User、Player、Token、JoinSession 的读写。
-- 双 TTL 窗口：
-  - `<3天`：validate/join/refresh 均通过。
-  - `3–7天`：validate/join 拒绝，refresh 仍可发放替换 token。
-  - `>7天`：全部拒绝，必须重新登录。
-- refresh 新 token 的软过期从“当前时间”开始计算，而不是沿用旧 token issue 时间。
-- 被 invalidate 的 token 始终死亡。
-- CreatedAt 为零且已软过期时，refresh 关闭失败。
-- 可通过 `SetTokenWindowsResolver` 注入运行时窗口。
-- same-username gap：基于用户名滑动窗口，共享 NAT 不影响不同用户名。
-- token 上限：全局并发 token 数量上限。
-- 搜索上限：批量 profile 查询最多返回固定匹配数，超过直接拒绝，不做截断。
+#### refresh 端点
+- 同样要求 application/json。
+- 接受 SelectedProfile 的裸 UUID 或 {"id":"..."} 两种形态。
+- 对 selectedProfile 做所属校验，防止持有任意 token 的用户绑定他人角色。
+- refresh 会使旧 token 失效，并签发新 token。
+- 失败返回 403 Invalid token。
+
+**章节来源**
+- [http.go:320-400](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L320-L400)
+- [service.go:420-520](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L420-L520)
+
+#### validate 端点
+- 校验 accessToken，可选 clientToken。
+- 成功返回 204，失败返回 403。
+- 支持 dual-state：既接受 opaque token，也接受 OIDC JWT（由 main 注入的 resolver 决定）。
+
+**章节来源**
+- [http.go:400-440](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L400-L440)
+- [service.go:520-560](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L520-L560)
+
+#### signout 端点
+- 始终返回 204。
+- 如果触发了同用户名 gap 限流，直接跳过密码校验，仍返回 204，以保持“防暴力破解但不断言协议”的行为。
+
+**章节来源**
+- [http.go:440-480](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L440-L480)
+- [service.go:560-600](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L560-L600)
+
+#### join 端点
+- 解析 selectedProfile，接受裸字符串或 {"id":"..."}。
+- 调用 Service.Join：校验 token、玩家归属、selectedProfile、CanJoinServer、邮箱验证、插件 JoinGuard。
+- 成功记录加入会话，TTL 120 秒；失败返回 403，包含 email_unverified、player_mismatch、plugin_guard、invalid_token。
+
+**章节来源**
+- [http.go:480-560](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L480-L560)
+- [service.go:600-627](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L600-L627)
+
+#### hasJoined 端点
+- 若本地 store.PlayerByName 或 findLiveJoin 失败，则尝试 Fallback.hasJoined。
+- 官方确认后原样返回其 JSON 体；否则返回 204。
+- 访问日志区分 src=local、src=official、src=none。
+
+**章节来源**
+- [http.go:560-620](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L560-L620)
+- [fallback.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L120-L200)
+
+#### profile/{uuid} 端点
+- 若本地无结果，尝试 Fallback.profile(uuid, withSig)。
+- unsigned=false 时保留签名；unsigned=true 时移除 properties.signature。
+- 访问日志区分 src=local、src=official、src=none。
+
+**章节来源**
+- [http.go:620-711](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L620-L711)
+- [fallback.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L60-L120)
+
+### TTL 与令牌窗口
+- soft 窗口：默认 3 天，写入 ExpiresAt。soft 过期后，validate/join 拒绝，但 refresh 仍可签发替换 token。
+- hard 窗口：默认 7 天，基于 CreatedAt + Hard 计算。超过 hard 后 refresh 也拒绝，必须重新登录。
+- 零 CreatedAt 且 soft 过期：fail closed，不允许恢复。
+- 可通过选项 ygg_token_expire_1 与 ygg_token_expire_2 热更新窗口。
 
 ```mermaid
 flowchart TD
-    Start(["进入 Validate/Refresh"]) --> CheckInvalid["检查 Invalidate"]
-    CheckInvalid -->|已失效| Dead["直接拒绝"]
-    CheckInvalid -->|未失效| CheckCreated["检查 CreatedAt"]
-    CheckCreated -->|为零且已过软窗口| Closed["关闭失败"]
-    CheckCreated -->|有效| Windows["读取双 TTL 窗口"]
-    Windows --> Age{"年龄判断"}
-    Age -->|< 软窗口| Pass["通过"]
-    Age -->|软窗口内但硬窗口外| SoftReject["validate/join 拒绝<br/>refresh 可换发"]
-    Age -->|> 硬窗口| HardDead["完全失效"]
+    Issue["签发令牌<br/>ExpiresAt = now + Soft"] --> Now{"当前时间"}
+    Now -->|<= ExpiresAt| Valid["soft 未过期<br/>validate/join/refresh 均通过"]
+    Now -->|> ExpiresAt| SoftExpired["soft 已过期"]
+    SoftExpired --> Refreshable{"<= CreatedAt + Hard?"}
+    Refreshable -->|是| RefreshOnly["refresh 可恢复<br/>validate/join 拒绝"]
+    Refreshable -->|否| Dead["完全过期<br/>必须重新登录"]
 ```
 
 **图表来源**
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
-- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/ttl_test.go#L1-L200)
+- [service.go:280-360](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L280-L360)
+- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/ttl_test.go#L1-L200)
 
 **章节来源**
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
-- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/ttl_test.go#L1-L200)
+- [service.go:260-360](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L260-L360)
+- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/ttl_test.go#L1-L200)
 
-### LocalSigner：纹理签名
-LocalSigner 的职责：
-- 从 PKCS#8 PEM 路径加载私钥；若不存在则生成 4096 位 RSA 私钥并以 0600 权限持久化。
-- 对 textures 值的 Base64 字符串进行 SHA1withRSA 签名。
-- 暴露 SubjectPublicKeyInfo 格式的公钥 PEM，供 metadata 的 signaturePublickey 使用。
-- 生成公钥指纹 SHA256 前缀，用于管理界面与审计。
-
-```mermaid
-classDiagram
-    class Signer {
-        +SignValue(value string) string
-        +PublicKeyPEM() string
-        +KeyFingerprint() string
-    }
-    class LocalSigner {
-        -key *rsa.PrivateKey
-        -publicPEM string
-        -fp string
-        +NewLocalSigner(path string) LocalSigner
-        +SignValue(value string) string
-        +PublicKeyPEM() string
-        +KeyFingerprint() string
-    }
-    Signer <|.. LocalSigner : "实现"
-```
-
-**图表来源**
-- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go#L1-L108)
+### 客户端 IP 处理
+- 可信代理（loopback/RFC1918）：取 X-Forwarded-For 最后一段，因为 nginx 会把真实 IP 追加到最后。
+- 不可信直连：丢弃客户端提供的 X-Forwarded-For，只用 RemoteAddr。
+- CDN 模式：优先 CF-Connecting-IP、Ali-CDN-Real-IP，再回退 X-Forwarded-For，最终回退 peer。
+- 端口拆分：IPv4 去掉端口，IPv6 保留方括号形式。
 
 **章节来源**
-- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go#L1-L108)
-
-### Models：Textures 序列化契约
-Models 保证：
-- textures 属性为空时必须序列化为 `{}`，不能是 null 或数组。
-- timestamp 单位为毫秒。
-- UUID 为 32 位小写十六进制，不含连字符。
-- AssembleTextures 根据 SkinURL、SkinModel、CapeURL 构造 textures JSON，并在需要时附加 signature。
-- 同时追加 uploadableTextures 属性，值为 `skin,cape`，与上游一致。
-
-**章节来源**
-- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/models.go#L1-L105)
-
-### Fallback：Mojang 兜底策略
-Fallback 仅对 profile 与 hasJoined 生效，且仅在本地 MISS 时尝试：
-- 基础 URL 固定为 `https://sessionserver.mojang.com`。
-- 最大响应体 1 MiB。
-- 超时 4 秒。
-- 禁止跟随重定向。
-- 出站 dialer 只允许全局单播地址，拒绝环回、RFC1918、CGNAT、链路本地、 unspecified。
-- 响应必须先解析为包含 id 与 name 的 JSON 对象，否则视为失败。
-- hasJoined 仅转发合法 ASCII Minecraft 用户名、serverId 与可解析 IP。
-- 所有失败都折叠为“不触发 fallback”，即继续走 204 空响应。
-
-```mermaid
-flowchart TD
-    Enter(["本地 MISS"]) --> Enabled{"Fallback 启用?"}
-    Enabled -->|否| Miss["返回 204"]
-    Enabled -->|是| ProfileOrJoin{"profile 还是 hasJoined?"}
-    ProfileOrJoin --> Profile["profile(uuid)"]
-    ProfileOrJoin --> Join["hasJoined(username, serverId, ip)"]
-    Profile --> ValidateUUID["校验 32 位小写十六进制"]
-    Join --> ValidateName["校验 Mojang 用户名字符集"]
-    ValidateUUID -->|非法| Miss
-    ValidateName -->|非法| Miss
-    ValidateUUID --> Fetch["受限 HTTP 请求"]
-    ValidateName --> Fetch
-    Fetch --> BodyCheck{"200 + <1MiB + JSON(id,name)?"}
-    BodyCheck -->|是| Passthrough["透传原始 JSON"]
-    BodyCheck -->|否| Miss
-```
-
-**图表来源**
-- [fallback.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L1-L200)
-
-**章节来源**
-- [fallback.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L1-L200)
-- [fallback_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback_test.go#L1-L200)
+- [clientip_test.go:1-112](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/clientip_test.go#L1-L112)
+- [main.go:201-230](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L201-L230)
 
 ### 访问日志集成
-API 层将 authenticate、refresh、validate、join、hasJoined、profile 等请求记录到 accesslog：
-- 记录 kind、outcome、who、detail、IP、UA。
-- 未安装 logger 时行为完全 nil-safe，不影响任何 wire 响应。
-- 400 解析失败的 authenticate 请求不产生流量行。
-- 已知场景如 profile miss、local hit、hasJoined miss、authenticate fail、join invalid_token 都有契约测试覆盖。
+- API.SetAccess(accesslog.Logger) 后，authenticate、refresh、validate、invalidate、signout、join、hasJoined、profile 都会写入 access_logs。
+- 每条记录包含 Kind、Outcome、Who、IP、UA、Detail。
+- nil-safe：未安装 logger 时不会 panic。
+- 主程序每 6 小时清理 90 天前的访问日志。
 
 **章节来源**
-- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/accesslog_test.go#L1-L127)
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
+- [http.go:1-44](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L1-L44)
+- [http.go:220-711](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L220-L711)
+- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/accesslog_test.go#L1-L127)
+- [main.go:520-573](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L520-L573)
+
+### 纹理签名与资料装配
+- AssembleTextures 按 SKIN/CAPE 构造 texturesJSON，时间戳为毫秒，isPublic=true。
+- 需要签名时，调用 Signer.SignValue(value)，并把 Signature 放入 property。
+- 不需要签名时，HTTP 层在返回前清空 properties.signature。
+- 空 textures 强制序列化为 {}，避免客户端报 malformed textures property。
+
+**章节来源**
+- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/models.go#L1-L105)
+- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/signer.go#L1-L108)
+- [http.go:620-711](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L620-L711)
 
 ## 依赖关系分析
 
 ```mermaid
-graph LR
-    API["API(http.go)"] --> Service["Service(service.go)"]
-    API --> Fallback["Fallback(fallback.go)"]
-    API --> AccessLog["accesslog.Logger"]
-    Service --> Store["Store 接口"]
-    Service --> Signer["Signer 接口"]
-    Signer --> LocalSigner["LocalSigner(signer.go)"]
-    API --> RateLimit["ratelimit.Limiter(limiter.go)"]
-    Service --> Model["models.go"]
+classDiagram
+    class API {
+        +Handler() http.Handler
+        +SetFallback(f)
+        +SetAccess(l)
+        -handleAuthenticate(w,r)
+        -handleRefresh(w,r)
+        -handleValidate(w,r)
+        -handleInvalidate(w,r)
+        -handleSignout(w,r)
+        -handleJoin(w,r)
+        -handleHasJoined(w,r)
+        -handleProfile(w,r)
+        -handleLookupBulk(w,r)
+        -handleLookupName(w,r)
+        -handleMetadata(w,r)
+    }
+
+    class Service {
+        +Authenticate(ctx,u,p,ct,wp) (Token,[]Player,error)
+        +Refresh(ctx,at,ct,pid) (Token,[]Player,error)
+        +Validate(ctx,at,ct) error
+        +Invalidate(ctx,at)
+        +SignOut(ctx,u,p)
+        +Join(ctx,at,uuid,sid,sip) error
+        +HasJoined(ctx,name,sid,sip) (Profile,error)
+        +SearchProfileMax(ctx) int
+        +AuthGapAllow(ctx,user) (bool,time.Duration)
+    }
+
+    class Signer {
+        <<interface>>
+        +SignValue(value) string
+        +PublicKeyPEM() string
+        +KeyFingerprint() string
+    }
+
+    class LocalSigner {
+        +NewLocalSigner(path)
+        +SignValue(value) string
+        +PublicKeyPEM() string
+        +KeyFingerprint() string
+    }
+
+    class Fallback {
+        +NewFallback(enabled)
+        +profile(ctx,uuid,withSig) ([]byte,bool)
+        +hasJoined(ctx,username,sid,ip) ([]byte,bool)
+    }
+
+    class Store {
+        <<interface>>
+        +UserByID(ctx,id) (User,error)
+        +UserByIdentifier(ctx,ident) (User,error)
+        +VerifyPassword(ctx,uid,pass) (bool,error)
+        +PlayersByUID(ctx,uid) ([]Player,error)
+        +PlayerByUUID(ctx,uuid) (Player,error)
+        +PlayerByName(ctx,name) (Player,error)
+        +SaveToken(ctx,t) error
+        +TokenByAccess(ctx,access) (Token,error)
+        +InvalidateToken(ctx,access) error
+        +SaveJoin(ctx,j) error
+        +JoinByTokenServer(ctx,access,sid) (JoinSession,error)
+    }
+
+    API --> Service : "调用"
+    Service --> Store : "依赖"
+    Service --> Signer : "纹理签名"
+    LocalSigner ..|> Signer
+    API --> Fallback : "可选回退"
 ```
 
 **图表来源**
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
-- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/signer.go#L1-L108)
-- [models.go:1-105](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/models.go#L1-L105)
-- [fallback.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L1-L120)
-- [limiter.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ratelimit/limiter.go#L1-L120)
-
-耦合与内聚特征：
-- HTTP 层只关心协议边界、路由、内容类型、CORS、ALI 头、日志与 fallback 开关。
-- Service 集中处理认证、会话、TTL、限流门控与文本纹理组装。
-- Signer 与 Store 是抽象接口，便于 phase 2 引入 UnionSigner 和真实数据库实现。
-- Fallback 独立于业务逻辑，只在特定 MISS 路径被调用。
-- ratelimit 包提供进程内滑动窗口与失败锁死，无外部依赖。
-
-潜在循环依赖：
-- 当前结构以单向依赖为主，未见明显循环导入；Service 依赖 Signer 与 Store 接口，HTTP 层依赖 Service、Fallback 与 Logger。
+- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L1-L120)
+- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L1-L120)
+- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/signer.go#L1-L108)
+- [fallback.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L1-L60)
 
 **章节来源**
-- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L1-L120)
-- [service.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/service.go#L1-L200)
-- [limiter.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ratelimit/limiter.go#L1-L120)
+- [http.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L1-L120)
+- [service.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L1-L120)
+- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/signer.go#L1-L108)
+- [fallback.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L1-L60)
 
-## 性能与容量特性
-- 本地 profile 查询优先命中 store.player_brief，避免额外网络开销。
-- textures 属性在内存中组装，按需签名；未签名请求跳过 RSA 运算。
-- Fallback 请求有 4 秒硬超时、1 MiB 体大小限制、禁止重定向、只拨号公网地址，避免雪崩与 SSRF。
-- ratelimit 使用内存映射加后台清扫，支持滑动窗口与失败锁定，适合单机部署。
-- same-username gap 只按用户名隔离，不惩罚共享 NAT 下的其他用户。
-- 批量 profile 查询有上限，超过上限直接拒绝，避免大集合放大。
+## 性能与契约约束
 
-[本节为通用性能说明，不直接分析具体代码片段]
+### 契约冻结区
+- 不能破坏响应字段与语义：204 表示未找到或完成，不是网络错误；403 表示认证失败；400 表示参数或 JSON 格式问题。
+- textures 属性中空 textures 必须序列化为 `{}`，不能为 null。
+- UUID 使用 32 位小写十六进制，不带短横线。
+- 时间戳使用毫秒。
+- must pass yggdrasil-connect 基线测试，并通过 acceptance-yggc.ps1 的 OIDC 辅助检查项，尤其是 X-Authlib-Injector-API-Location。
 
-## 调试与故障排查
+**章节来源**
+- [models.go:1-20](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/models.go#L1-L20)
+- [http.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L120-L200)
+- [acceptance-yggc.ps1:1-209](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/scripts/acceptance-yggc.ps1#L1-L209)
 
-### 常用 curl 示例
-- 查看 metadata：
-  ```bash
-  curl -s https://你的域名/api/yggdrasil/ | jq .
-  ```
-- 测试 authenticate：
-  ```bash
-  curl -s -X POST https://你的域名/api/yggdrasil/authserver/authenticate \
-    -H "Content-Type: application/json" \
-    -d '{"username":"steve","password":"pw-ok","clientToken":"ct-1"}'
-  ```
-- 查询玩家资料：
-  ```bash
-  curl -s "https://你的域名/api/yggdrasil/sessionserver/session/minecraft/profile/069a79f444e94726a5befca90e38aaf5"
-  ```
-- 验证 join：
-  ```bash
-  curl -s "https://你的域名/api/yggdrasil/sessionserver/session/minecraft/hasJoined?username=Steve&serverId=srv-1"
-  ```
-- 批量查询：
-  ```bash
-  curl -s -X POST https://你的域名/api/yggdrasil/api/profiles/minecraft \
-    -H "Content-Type: application/json" \
-    -d '["Steve","Notch"]'
-  ```
+### 限流行为
+- 同用户名间隔：默认 1000ms，由 ygg_rate_limit 控制，按 username 维度隔离，共享 NAT 不受影响。
+- 全局限流器：按 IP 滑动窗口与 identifier 失败锁定，由 rate_limit_auth、login_fail_limit 控制。
+- 批量 profile 查询：默认最多 5 个，超过返回 403，不做静默截断。
+- 令牌数量上限：默认 10，LRU 驱逐，best-effort，失败不阻塞登录。
+
+**章节来源**
+- [service.go:201-260](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/service.go#L201-L260)
+- [http.go:220-320](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L220-L320)
+- [http.go:520-598](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L520-L598)
+
+### Mojang fallback 性能与安全
+- 每次 fallback 最多 4 秒超时，1 MiB 响应体。
+- 不跟随重定向，避免边缘劫持。
+- 仅拨公网地址，避免 SSRF。
+- 失败一律视为 miss，不污染本地协议。
+
+**章节来源**
+- [fallback.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L1-L60)
+- [fallback.go:60-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L60-L200)
+
+## 调试与排障指南
+
+### curl 示例
+以下为典型交互顺序，请替换 BaseURL、用户名、密码、serverId 与实际 UUID。
+
+1. 查看元数据与签名公钥：
+   ```
+   curl -s "$BaseURL/api/yggdrasil/" | jq .
+   ```
+
+2. 登录获取 token：
+   ```
+   curl -s -X POST "$BaseURL/api/yggdrasil/authserver/authenticate" \
+     -H "Content-Type: application/json" \
+     -d '{"username":"玩家名","password":"密码","clientToken":"自定义客户端令牌"}' | jq .
+   ```
+
+3. 校验 token：
+   ```
+   curl -s -X POST "$BaseURL/api/yggdrasil/authserver/validate" \
+     -H "Content-Type: application/json" \
+     -d '{"accessToken":"上一步返回的accessToken"}'
+   ```
+   成功应为 204 No Content。
+
+4. 模拟加入服务器：
+   ```
+   curl -s -X POST "$BaseURL/api/yggdrasil/sessionserver/session/minecraft/join" \
+     -H "Content-Type: application/json" \
+     -d '{"accessToken":"accessToken","selectedProfile":"玩家UUID","serverId":"随机serverId"}'
+   ```
+   成功应为 204。
+
+5. 查询是否加入：
+   ```
+   curl -s "$BaseURL/api/yggdrasil/sessionserver/session/minecraft/hasJoined?username=玩家名&serverId=随机serverId"
+   ```
+   本地存在会话返回 200 Profile；不存在时可能回退到 Mojang，再不存在返回 204。
+
+6. 查询玩家资料：
+   ```
+   curl -s "$BaseURL/api/yggdrasil/sessionserver/session/minecraft/profile/$UUID"
+   ```
+   加上 `?unsigned=true` 可去掉 textures.signature。
 
 ### 日志查看
-- 若启用了访问日志，重点观察 ygg 相关条目中的 kind、outcome、who、detail、IP、UA。
-- authenticate 失败应出现 invalid_credentials，且 who 为尝试登录的用户名。
-- join 失败可能显示 invalid_token，并附带 serverId。
-- profile miss 应为 OutcomeMiss 且 detail 包含 src=none；local hit 为 OutcomeOK 且 src=local。
-
-### Fallback 失败排查
-- 确认面板开关 `ygg_mojang_fallback` 已启用。
-- 检查是否为本地玩家：本地命中不会触发 fallback。
-- 检查 UUID 是否为 32 位小写十六进制；含连字符会被规范化，但仍需合法 hex。
-- 检查 Mojang 是否可达：fallback 禁用重定向、只接受 200 + JSON(id,name)。
-- 若返回 204，可能是本地 MISS 且 fallback 未成功，也可能是请求参数被提前拒绝。
-- 关注 captive portal、HTML 响应、4xx/5xx、超大响应体，这些都会导致 fallback 静默失败。
+- 访问日志通过 adminapi 暴露，可在管理面板筛选 Yggdrasil 流量。
+- 关注 Kind 为 YggAuthenticate、YggJoin、YggHasJoined、YggProfile 的记录。
+- Outcome 常见值：OK、Fail、Denied、Miss。
+- Detail 常包含 serverId、uuid、src=local/src=official/src=none 等上下文。
+- 主程序还会定期清理 90 天前的日志行。
 
 **章节来源**
-- [http.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http.go#L60-L120)
-- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/accesslog_test.go#L1-L127)
-- [fallback.go:60-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback.go#L60-L200)
+- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/accesslog_test.go#L1-L127)
+- [main.go:520-573](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/cmd/skin-nexus/main.go#L520-L573)
 
-## 契约冻结区与兼容性约束
-本兼容层是 authlib-injector 零改接入的关键边界，因此存在明确的契约冻结约束：
+### fallback 失败排查
+常见问题与定位方式：
 
-- 不得破坏响应字段与语义：
-  - metadata 必须包含 serverName、implementationName、implementationVersion、links、skinDomains、signaturePublickey。
-  - 未知资源返回 204，而不是 4xx/5xx。
-  - 非 JSON POST 返回 200 + error 体。
-  - textures 属性为空时必须序列化 `{}`。
-  - timestamps 为毫秒，UUID 为 32 位小写十六进制。
-- 必须通过 yggdrasil-connect 基线测试：
-  - 认证、刷新、校验、登出、加入、hasJoined、profile、批量 profile 的行为需与上游或 yggc 期望一致。
-  - 访问日志必须是 best-effort，不能改变 wire 响应。
-- 安全与稳定性约束：
-  - Fallback 必须禁止重定向、限制响应大小、拒绝私有地址。
-  - ClientIP 必须正确处理可信代理、伪造 XFF、IPv4/IPv6。
-  - TTL 必须遵循双窗口语义，refresh 可恢复 soft-expired 但不可恢复 fully-expired。
-  - authenticate 必须受速率限制与 same-username gap 保护。
-
-这些约束由 http_test、fallback_test、clientip_test、ttl_test、accesslog_test 共同固化，新增行为应优先补充测试，而不是绕过现有断言。
+| 现象 | 可能原因 | 排查步骤 |
+| --- | --- | --- |
+| hasJoined 一直返回 204 | 本地无会话，且 ygg_mojang_fallback 关闭 | 检查选项 ygg_mojang_fallback 是否为 1 或 true；查看 accesslog 中 src=none。 |
+| hasJoined 返回 200 但头像异常 | 官方返回了旧资料或缓存 | 对比官方 sessionserver 返回值；确认 signed textures 是否与本地一致。 |
+| profile/{uuid} 全部 fallback | 本地数据库缺少该玩家 | 检查 store.PlayerByUUID；确认是否导入过该玩家。 |
+| fallback 永远 miss | 网络不可达、DNS 污染、或上游返回非 200 | 检查出站网络、防火墙、Mojang 可达性；注意 fallback 不跟随重定向。 |
+| 中文用户名 never fallback | officialNameRe 过滤 | 这是预期行为：只有符合 Mojang 字符集的名字才发 upstream。 |
+| 管理员面板看不到访问日志 | accesslog 未启用或已清理 | 检查 access_logs 表；确认定时清理任务是否运行。 |
 
 **章节来源**
-- [http_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/http_test.go#L1-L200)
-- [fallback_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/fallback_test.go#L1-L200)
-- [clientip_test.go:1-79](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/clientip_test.go#L1-L79)
-- [ttl_test.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/ttl_test.go#L1-L200)
-- [accesslog_test.go:1-127](https://github.com/YimingZhanshen/skin-nexus/blob/642c82f/server/internal/ygg/accesslog_test.go#L1-L127)
+- [fallback.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/fallback.go#L1-L200)
+- [http.go:560-711](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/http.go#L560-L711)
+
+### 其他调试技巧
+- 检查 X-Authlib-Injector-API-Location：元数据 GET 应返回该头部，acceptance-yggc.ps1 会作为第 ⑩ 项检查。
+- 检查 signaturePublickey：必须是合法 PEM；LocalSigner 启动时会打印 KeyFingerprint。
+- 检查客户端 IP：若 behind nginx/宝塔/CDN，确保 X-Forwarded-For 或 CDN 头正确配置，否则限流会误伤整段网段。
+- 检查双 TTL：若出现“登录成功但 join 失败”，可能是 soft 过期；refresh 后应恢复。
+- 使用 acceptance-yggc.ps1 做端到端辅助验收，尤其验证 device_authorization、id_token、userinfo、validate 贯通。
+
+**章节来源**
+- [acceptance-yggc.ps1:1-209](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/scripts/acceptance-yggc.ps1#L1-L209)
+- [clientip_test.go:1-112](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/clientip_test.go#L1-L112)
+- [signer.go:1-108](https://github.com/YimingZhanshen/skin-nexus/blob/49ae40f/server/internal/ygg/signer.go#L1-L108)
 
 ## 结论
-SkinNexus 的 Yggdrasil 兼容层是一个面向兼容性的适配层：它以 `/api/yggdrasil/**` 暴露标准端点，用 LocalSigner 完成纹理签名，用 Service 统一认证与会话语义，用 Fallback 兜住 Mojang 正式账户，用 ratelimit 保护认证入口，并用访问日志提供可观测性。
+SkinNexus 的 Yggdrasil 兼容层以 `/api/yggdrasil/**` 暴露最小、稳定、可审计的外置登录面：authenticate/refresh/validate/signout 提供认证生命周期，join/hasJoined 提供加入校验，profile 与 textures-property 提供皮肤签名与可视化数据。它在冻结协议的前提下，通过 LocalSigner、双 TTL、客户端 IP 解析、访问日志与 Mojang fallback 补齐现代部署所需的安全性与可用性。
 
-对运维者而言，关键配置项包括：
-- metadata 中的 serverName、homepage、register、skinDomains。
-- LocalSigner 私钥路径。
-- ygg_rate_limit、ygg_tokens_limit、ygg_search_profile_max。
-- ygg_mojang_fallback 开关。
-- 访问日志输出目标。
+维护该模块时必须遵守三条铁律：
+1. 不得改变冻结响应字段与语义。
+2. 不得让访问日志、限流、插件钩子改变 wire 响应。
+3. 不得破坏 yggdrasil-connect 与 acceptance-yggc 基线测试。
 
-对开发者而言，改动任何端点行为、响应字段、错误码、TTL 语义、ClientIP 行为或 fallback 策略时，都必须以 yggdrasil-connect 基线测试与现有契约测试为最终依据，确保 authlib-injector 与 Minecraft 客户端的兼容面不被破坏。
+只要遵循这些约束，SkinNexus 就能作为 authlib-injector 的零改后端，继续承载 Minecraft 服务器的外置登录、皮肤与加入流程。
