@@ -239,7 +239,7 @@ sequenceDiagram
     MD-->>Handler: 安全 HTML
     Handler->>SEO: RenderHeadWith(PageMeta)
     SEO-->>Handler: 注入 OG、JSON-LD、canonical、robots
-    Handler-->>Crawler: text/html; charset=utf-8
+    Handler-->>Crawler: text/html#59; charset=utf-8
 ```
 
 **图表来源**
