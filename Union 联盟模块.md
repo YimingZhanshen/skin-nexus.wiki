@@ -1,16 +1,16 @@
 # Union 联盟模块
 
 **本文引用的文件**
-- [union_boot.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/union_boot.go)
-- [config.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/config.go)
-- [inbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go)
-- [outbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/outbound.go)
-- [oauth2grant.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/oauth2grant.go)
-- [signer.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/signer.go)
-- [verify.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/verify.go)
-- [adminapi_union.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/adminapi/union.go)
-- [webapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webapi/webapi.go)
-- [store_union.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/union.go)
+- [union_boot.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go)
+- [config.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go)
+- [inbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go)
+- [outbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go)
+- [oauth2grant.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go)
+- [signer.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go)
+- [verify.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go)
+- [adminapi_union.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go)
+- [webapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/webapi/webapi.go)
+- [store_union.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/store/union.go)
 
 ## 目录
 1. [简介](#简介)
@@ -64,20 +64,20 @@ graph TB
 ```
 
 **图表来源**
-- [union_boot.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/union_boot.go#L1-L120)
-- [config.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/config.go#L1-L120)
-- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go#L1-L120)
-- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/outbound.go#L1-L120)
-- [oauth2grant.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/oauth2grant.go#L1-L80)
-- [signer.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/signer.go#L1-L80)
-- [verify.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/verify.go#L1-L80)
-- [adminapi_union.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/adminapi/union.go#L1-L80)
-- [webapi.go:100-160](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webapi/webapi.go#L100-L160)
-- [store_union.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/union.go#L1-L60)
+- [union_boot.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L1-L120)
+- [config.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L1-L120)
+- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L1-L120)
+- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L120)
+- [oauth2grant.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go#L1-L80)
+- [signer.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go#L1-L80)
+- [verify.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L1-L80)
+- [adminapi_union.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L1-L80)
+- [webapi.go:100-160](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/webapi/webapi.go#L100-L160)
+- [store_union.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/store/union.go#L1-L60)
 
 **章节来源**
-- [union_boot.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/union_boot.go#L1-L120)
-- [config.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/config.go#L1-L120)
+- [union_boot.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L1-L120)
+- [config.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L1-L120)
 
 ## 核心组件与职责边界
 
@@ -92,13 +92,13 @@ graph TB
 | `unionStack` | 启动期装配对象，并提供 `Enabled`、`gate`、`setMemberKey`、`setAPIRoot` 等热更新能力 | store、全局 config、fallback signer | 进程内活对象、审计入口 | 是，热开关控制全部 Union 行为 |
 
 **章节来源**
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/config.go#L1-L200)
-- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/outbound.go#L1-L120)
-- [signer.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/signer.go#L1-L120)
-- [verify.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/verify.go#L1-L120)
-- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go#L1-L120)
-- [oauth2grant.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/oauth2grant.go#L1-L120)
-- [union_boot.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/union_boot.go#L1-L120)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L1-L200)
+- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L120)
+- [signer.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go#L1-L120)
+- [verify.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L1-L120)
+- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L1-L120)
+- [oauth2grant.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go#L1-L120)
+- [union_boot.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L1-L120)
 
 ## 系统架构总览
 
@@ -129,10 +129,10 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [outbound.go:120-240](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/outbound.go#L120-L240)
-- [signer.go:80-180](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/signer.go#L80-L180)
-- [inbound.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go#L120-L200)
-- [store_union.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/union.go#L1-L80)
+- [outbound.go:120-240](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L120-L240)
+- [signer.go:80-180](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go#L80-L180)
+- [inbound.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L120-L200)
+- [store_union.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/store/union.go#L1-L80)
 
 ## 详细组件分析
 
@@ -147,9 +147,9 @@ sequenceDiagram
 - 出站：member → hub，必须携带 `X-Union-Member-Key`，由 Outbound 统一附加。
 
 **章节来源**
-- [config.go:20-80](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/config.go#L20-L80)
-- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go#L1-120)
-- [outbound.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/outbound.go#L1-L80)
+- [config.go:20-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L20-L80)
+- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L1-120)
+- [outbound.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L80)
 
 ### 入站同步 inbound
 
@@ -183,11 +183,11 @@ flowchart TD
 ```
 
 **图表来源**
-- [inbound.go:60-140](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go#L60-L140)
-- [verify.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/verify.go#L120-L220)
+- [inbound.go:60-140](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L60-L140)
+- [verify.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L120-L220)
 
 **章节来源**
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go#L1-L200)
+- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L1-L200)
 
 ### 出站广播 outbound
 
@@ -245,10 +245,10 @@ classDiagram
 ```
 
 **图表来源**
-- [outbound.go:1-240](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/outbound.go#L1-L240)
+- [outbound.go:1-240](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L240)
 
 **章节来源**
-- [outbound.go:1-240](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/outbound.go#L1-L240)
+- [outbound.go:1-240](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L240)
 
 ### OAuth2 grant
 
@@ -277,11 +277,11 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/oauth2grant.go#L1-L200)
-- [outbound.go:240-360](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/outbound.go#L240-L360)
+- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go#L1-L200)
+- [outbound.go:240-360](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L240-L360)
 
 **章节来源**
-- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/oauth2grant.go#L1-L200)
+- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go#L1-L200)
 
 ### 签名与验签 signer/verify
 
@@ -321,11 +321,11 @@ flowchart TD
 ```
 
 **图表来源**
-- [verify.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/verify.go#L1-L220)
+- [verify.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L1-L220)
 
 **章节来源**
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/signer.go#L1-L200)
-- [verify.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/verify.go#L1-L220)
+- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go#L1-L200)
+- [verify.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L1-L220)
 
 ## 依赖关系分析
 
@@ -353,15 +353,15 @@ graph LR
 ```
 
 **图表来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [adminapi_union.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/adminapi/union.go#L1-L120)
-- [webapi.go:100-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webapi/webapi.go#L100-L200)
-- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go#L1-L120)
+- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L1-L200)
+- [adminapi_union.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L1-L120)
+- [webapi.go:100-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/webapi/webapi.go#L100-L200)
+- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L1-L120)
 
 **章节来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [adminapi_union.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/adminapi/union.go#L1-L120)
-- [webapi.go:100-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webapi/webapi.go#L100-L200)
+- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L1-L200)
+- [adminapi_union.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L1-L120)
+- [webapi.go:100-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/webapi/webapi.go#L100-L200)
 
 ## 热开关机制与配置
 
@@ -391,7 +391,7 @@ stateDiagram-v2
 ```
 
 **图表来源**
-- [union_boot.go:40-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/union_boot.go#L40-L120)
+- [union_boot.go:40-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L40-L120)
 
 ### 关键配置项
 
@@ -409,8 +409,8 @@ stateDiagram-v2
 | `RequestTimeout` | 单个 hub 调用超时 | 5 秒 | 诊断逻辑可能用 10 秒 |
 
 **章节来源**
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/config.go#L1-L200)
-- [union_boot.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/union_boot.go#L120-L220)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L1-L200)
+- [union_boot.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L120-L220)
 
 ## 典型使用场景
 
@@ -436,9 +436,9 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [inbound.go:140-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go#L140-L200)
-- [signer.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/signer.go#L120-L220)
-- [webapi.go:160-220](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/webapi/webapi.go#L160-L220)
+- [inbound.go:140-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L140-L200)
+- [signer.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go#L120-L220)
+- [webapi.go:160-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/webapi/webapi.go#L160-L220)
 
 ### 新成员加入
 
@@ -448,8 +448,8 @@ sequenceDiagram
 4. 列表变更会影响黑名单、成员可见性等上层逻辑。
 
 **章节来源**
-- [inbound.go:120-160](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go#L120-L160)
-- [adminapi_union.go:80-160](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/adminapi/union.go#L80-L160)
+- [inbound.go:120-160](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L120-L160)
+- [adminapi_union.go:80-160](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L80-L160)
 
 ### 同步失败重试
 
@@ -476,10 +476,10 @@ flowchart TD
 ```
 
 **图表来源**
-- [store_union.go:40-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/union.go#L40-L120)
+- [store_union.go:40-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/store/union.go#L40-L120)
 
 **章节来源**
-- [store_union.go:1-161](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/store/union.go#L1-L161)
+- [store_union.go:1-161](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/store/union.go#L1-L161)
 
 ## 常见问题排查
 
@@ -503,9 +503,9 @@ flowchart TD
 4. 通过 admin 面板的“更新密钥对”或“自助诊断”观察 hub 连通状态。
 
 **章节来源**
-- [config.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/config.go#L60-L120)
-- [inbound.go:160-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/inbound.go#L160-L200)
-- [oauth2grant.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/oauth2grant.go#L120-L200)
+- [config.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L60-L120)
+- [inbound.go:160-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L160-L200)
+- [oauth2grant.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go#L120-L200)
 
 ### 签名验签失败
 
@@ -528,8 +528,8 @@ flowchart TD
 4. 不要手动修改消息体、header 名称或拼接顺序。
 
 **章节来源**
-- [verify.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/verify.go#L1-L220)
-- [config.go:20-80](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/config.go#L20-L80)
+- [verify.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L1-L220)
+- [config.go:20-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L20-L80)
 
 ### 网络超时
 
@@ -551,8 +551,8 @@ flowchart TD
 4. 关注 access log 中的 union_out outcome：ok、error、fail。
 
 **章节来源**
-- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/outbound.go#L1-L120)
-- [adminapi_union.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/adminapi/union.go#L120-L200)
+- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L120)
+- [adminapi_union.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L120-L200)
 
 ### hub 不可达
 
@@ -575,8 +575,8 @@ flowchart TD
 4. 检查 audit 与访问日志，区分“网络错误”和“hub 非 2xx”。
 
 **章节来源**
-- [config.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/union/config.go#L120-L200)
-- [adminapi_union.go:100-180](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/adminapi/union.go#L100-L180)
+- [config.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L120-L200)
+- [adminapi_union.go:100-180](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L100-L180)
 
 ## 结论
 

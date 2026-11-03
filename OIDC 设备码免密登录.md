@@ -1,15 +1,15 @@
 # OIDC 设备码免密登录
 
 **本文引用的文件**
-- [provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go)
-- [client.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/client.go)
-- [backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/backend.go)
-- [storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go)
-- [jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go)
-- [keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/keyfile.go)
-- [userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/userapi.go)
-- [config.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/config/config.go)
-- [main.go](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go)
+- [provider.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go)
+- [client.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/client.go)
+- [backend.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/backend.go)
+- [storage.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go)
+- [jwt.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go)
+- [keyfile.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/keyfile.go)
+- [userapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/userapi.go)
+- [config.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/config/config.go)
+- [main.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go)
 
 ## 目录
 1. [简介](#简介)
@@ -52,25 +52,25 @@ graph TB
 ```
 
 **图示来源**
-- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L344-L393)
-- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/config/config.go#L157-L164)
-- [provider.go:55-148](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L55-L148)
-- [storage.go:41-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L41-L120)
-- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/client.go#L1-L101)
-- [backend.go:1-152](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/backend.go#L1-L152)
-- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L1-L154)
-- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/userapi.go#L1-L110)
+- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L344-L393)
+- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/config/config.go#L157-L164)
+- [provider.go:55-148](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L55-L148)
+- [storage.go:41-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L41-L120)
+- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/client.go#L1-L101)
+- [backend.go:1-152](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/backend.go#L1-L152)
+- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L1-L154)
+- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/userapi.go#L1-L110)
 
 **章节来源**
-- [provider.go:1-544](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L1-L544)
-- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/client.go#L1-L101)
-- [backend.go:1-152](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/backend.go#L1-L152)
-- [storage.go:1-582](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L1-L582)
-- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L1-L154)
-- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/keyfile.go#L1-L48)
-- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/userapi.go#L1-L110)
-- [config.go:1-278](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/config/config.go#L1-L278)
-- [main.go:1-1191](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L1-L1191)
+- [provider.go:1-544](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L1-L544)
+- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/client.go#L1-L101)
+- [backend.go:1-152](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/backend.go#L1-L152)
+- [storage.go:1-582](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L1-L582)
+- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L1-L154)
+- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/keyfile.go#L1-L48)
+- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/userapi.go#L1-L110)
+- [config.go:1-278](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/config/config.go#L1-L278)
+- [main.go:1-1191](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L1-L1191)
 
 ## 核心组件
 - **Provider**：持有 zitadel 引擎、Storage、Backend、SessionResolver 与 Audit 回调；负责挂载 OIDC 路由、发现文档、设备表单 API。
@@ -82,13 +82,13 @@ graph TB
 - **授权应用 API**：用户登录后列出当前活跃 OIDC 授权，并按 jti 或全部吊销。
 
 **章节来源**
-- [provider.go:23-148](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L23-L148)
-- [storage.go:41-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L41-L120)
-- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/client.go#L1-L101)
-- [backend.go:18-152](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/backend.go#L18-L152)
-- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L1-L154)
-- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/keyfile.go#L1-L48)
-- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/userapi.go#L1-L110)
+- [provider.go:23-148](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L23-L148)
+- [storage.go:41-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L41-L120)
+- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/client.go#L1-L101)
+- [backend.go:18-152](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/backend.go#L18-L152)
+- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L1-L154)
+- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/keyfile.go#L1-L48)
+- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/userapi.go#L1-L110)
 
 ## 架构总览
 
@@ -126,12 +126,12 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [provider.go:120-148](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L120-L148)
-- [provider.go:150-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L150-L200)
-- [storage.go:483-582](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L483-L582)
-- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L273-L360)
-- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L1-L154)
-- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L344-L393)
+- [provider.go:120-148](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L120-L148)
+- [provider.go:150-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L150-L200)
+- [storage.go:483-582](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L483-L582)
+- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L273-L360)
+- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L1-L154)
+- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L344-L393)
 
 ## 详细组件分析
 
@@ -165,11 +165,11 @@ classDiagram
 ```
 
 **图示来源**
-- [provider.go:23-148](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L23-L148)
+- [provider.go:23-148](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L23-L148)
 
 **章节来源**
-- [provider.go:55-148](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L55-L148)
-- [provider.go:150-200](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L150-L200)
+- [provider.go:55-148](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L55-L148)
+- [provider.go:150-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L150-L200)
 
 ### Client 适配器：Public Client 与 Secret 桥接
 `client` 类型把数据库中的 `ClientRecord` 转换为 Zitadel 的 `op.Client`：
@@ -209,11 +209,11 @@ classDiagram
 ```
 
 **图示来源**
-- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/client.go#L1-L101)
-- [backend.go:25-43](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/backend.go#L25-L43)
+- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/client.go#L1-L101)
+- [backend.go:25-43](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/backend.go#L25-L43)
 
 **章节来源**
-- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/client.go#L1-L101)
+- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/client.go#L1-L101)
 
 ### Storage：令牌、声明与设备状态
 Storage 承担三类职责：
@@ -239,13 +239,13 @@ flowchart TD
 ```
 
 **图示来源**
-- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L273-L360)
-- [storage.go:41-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L41-L120)
+- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L273-L360)
+- [storage.go:41-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L41-L120)
 
 **章节来源**
-- [storage.go:41-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L41-L120)
-- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L273-L360)
-- [storage.go:483-582](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L483-L582)
+- [storage.go:41-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L41-L120)
+- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L273-L360)
+- [storage.go:483-582](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L483-L582)
 
 ### Backend 接口：统一持久化契约
 Backend 定义所有 OIDC 实体表的操作契约，包括：
@@ -259,7 +259,7 @@ Backend 定义所有 OIDC 实体表的操作契约，包括：
 该接口使测试可使用内存 double，生产使用 MySQL/SQLite/Postgres 实现。
 
 **章节来源**
-- [backend.go:18-152](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/backend.go#L18-L152)
+- [backend.go:18-152](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/backend.go#L18-L152)
 
 ### JWT 与 Opaque Token 双态解析
 System 需要两套解析逻辑：
@@ -296,10 +296,10 @@ flowchart TD
 ```
 
 **图示来源**
-- [jwt.go:40-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L40-L154)
+- [jwt.go:40-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L40-L154)
 
 **章节来源**
-- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L1-L154)
+- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L1-L154)
 
 ### Shared Client 种子与 client secret 验证桥接
 Shared Client 是 launcher 使用的公开 OAuth client：
@@ -324,16 +324,16 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [provider.go:110-118](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L110-L118)
-- [storage.go:120-140](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L120-L140)
-- [storage.go:568-578](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L568-L578)
-- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L344-L393)
+- [provider.go:110-118](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L110-L118)
+- [storage.go:120-140](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L120-L140)
+- [storage.go:568-578](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L568-L578)
+- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L344-L393)
 
 **章节来源**
-- [provider.go:110-118](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L110-L118)
-- [storage.go:120-140](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L120-L140)
-- [storage.go:568-578](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L568-L578)
-- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L344-L393)
+- [provider.go:110-118](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L110-L118)
+- [storage.go:120-140](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L120-L140)
+- [storage.go:568-578](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L568-L578)
+- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L344-L393)
 
 ### ProfileSource 注入 PlayerBrief
 `ProfileSource` 通过函数字段解耦 oidc 包与 store 的具体类型：
@@ -373,12 +373,12 @@ classDiagram
 ```
 
 **图示来源**
-- [storage.go:41-70](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L41-L70)
-- [storage.go:360-470](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L360-L470)
+- [storage.go:41-70](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L41-L70)
+- [storage.go:360-470](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L360-L470)
 
 **章节来源**
-- [storage.go:41-70](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L41-L70)
-- [storage.go:360-470](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L360-L470)
+- [storage.go:41-70](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L41-L70)
+- [storage.go:360-470](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L360-L470)
 
 ### 审计回调
 Provider 提供 nil-safe 的 `auditEvent`：
@@ -397,14 +397,14 @@ flowchart TD
 ```
 
 **图示来源**
-- [provider.go:33-44](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L33-L44)
-- [provider.go:380-400](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L380-L400)
-- [userapi.go:80-110](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/userapi.go#L80-L110)
+- [provider.go:33-44](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L33-L44)
+- [provider.go:380-400](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L380-L400)
+- [userapi.go:80-110](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/userapi.go#L80-L110)
 
 **章节来源**
-- [provider.go:33-44](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L33-L44)
-- [provider.go:380-400](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L380-L400)
-- [userapi.go:80-110](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/userapi.go#L80-L110)
+- [provider.go:33-44](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L33-L44)
+- [provider.go:380-400](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L380-L400)
+- [userapi.go:80-110](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/userapi.go#L80-L110)
 
 ## 依赖关系分析
 
@@ -421,18 +421,18 @@ graph LR
 ```
 
 **图示来源**
-- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/config/config.go#L157-L164)
-- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L344-L393)
-- [provider.go:55-148](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L55-L148)
-- [storage.go:41-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L41-L120)
-- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/client.go#L1-L101)
-- [backend.go:18-152](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/backend.go#L18-L152)
-- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L1-L154)
-- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/userapi.go#L1-L110)
+- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/config/config.go#L157-L164)
+- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L344-L393)
+- [provider.go:55-148](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L55-L148)
+- [storage.go:41-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L41-L120)
+- [client.go:1-101](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/client.go#L1-L101)
+- [backend.go:18-152](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/backend.go#L18-L152)
+- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L1-L154)
+- [userapi.go:1-110](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/userapi.go#L1-L110)
 
 **章节来源**
-- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L344-L393)
-- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/config/config.go#L157-L164)
+- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L344-L393)
+- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/config/config.go#L157-L164)
 
 ## 性能与复杂度
 - **jti 查找**：每次 Yggdrasil 验证都执行一次 `GetAccessToken`，时间复杂度取决于后端索引；建议按 jti 建立唯一索引。
@@ -464,10 +464,10 @@ graph LR
 - 共享客户端 ID 一般保持默认值，除非另有 launcher 侧约定。
 
 **章节来源**
-- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/config/config.go#L157-L164)
-- [config.go:1-278](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/config/config.go#L1-L278)
-- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/keyfile.go#L1-L48)
-- [provider.go:55-118](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L55-L118)
+- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/config/config.go#L157-L164)
+- [config.go:1-278](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/config/config.go#L1-L278)
+- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/keyfile.go#L1-L48)
+- [provider.go:55-118](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L55-L118)
 
 ## 典型流程
 
@@ -503,15 +503,15 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L344-L393)
-- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/config/config.go#L157-L164)
-- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/keyfile.go#L1-L48)
-- [provider.go:55-148](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L55-L148)
+- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L344-L393)
+- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/config/config.go#L157-L164)
+- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/keyfile.go#L1-L48)
+- [provider.go:55-148](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L55-L148)
 
 **章节来源**
-- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L344-L393)
-- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/config/config.go#L157-L164)
-- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/keyfile.go#L1-L48)
+- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L344-L393)
+- [config.go:157-164](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/config/config.go#L157-L164)
+- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/keyfile.go#L1-L48)
 
 ### 设备码登录流程
 1. 启动器向 `/device_authorization` 发送 `client_id=shared_client_id` 与 scope。
@@ -549,15 +549,15 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [provider.go:120-148](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L120-L148)
-- [provider.go:285-392](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L285-L392)
-- [storage.go:483-582](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L483-L582)
-- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L1-L154)
+- [provider.go:120-148](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L120-L148)
+- [provider.go:285-392](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L285-L392)
+- [storage.go:483-582](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L483-L582)
+- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L1-L154)
 
 **章节来源**
-- [provider.go:285-392](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L285-L392)
-- [storage.go:483-582](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L483-L582)
-- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L1-L154)
+- [provider.go:285-392](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L285-L392)
+- [storage.go:483-582](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L483-L582)
+- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L1-L154)
 
 ### Refresh 轮换流程
 1. 启动器携带 refresh_token 调用 `/oauth/token`。
@@ -577,12 +577,12 @@ flowchart TD
 ```
 
 **图示来源**
-- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L273-L360)
-- [storage.go:360-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L360-L420)
+- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L273-L360)
+- [storage.go:360-420](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L360-L420)
 
 **章节来源**
-- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L273-L360)
-- [storage.go:360-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L360-L420)
+- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L273-L360)
+- [storage.go:360-420](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L360-L420)
 
 ### Yggdrasil 外置登录桥接
 Yggdrasil 不需要知道 OIDC：它只看到 access_token 字符串。SkinNexus 通过 `NewYggTokenResolver` 将其解释为 OIDC JWT：
@@ -593,8 +593,8 @@ Yggdrasil 不需要知道 OIDC：它只看到 access_token 字符串。SkinNexus
 - 成功后返回 `ygg.Token`，其中 `AccessToken` 规范化为 `jti:<jti>`，便于 join session 表短键化。
 
 **章节来源**
-- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L1-L154)
-- [main.go:380-393](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L380-L393)
+- [jwt.go:1-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L1-L154)
+- [main.go:380-393](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L380-L393)
 
 ## 故障排查
 
@@ -608,8 +608,8 @@ Yggdrasil 不需要知道 OIDC：它只看到 access_token 字符串。SkinNexus
 - 处理：重新发起 `/device_authorization`。
 
 **章节来源**
-- [provider.go:60-70](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L60-L70)
-- [storage.go:483-540](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L483-L540)
+- [provider.go:60-70](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L60-L70)
+- [storage.go:483-540](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L483-L540)
 
 ### refresh 轮换失败
 - 现象：刷新 access_token 时报无效 refresh token。
@@ -624,8 +624,8 @@ Yggdrasil 不需要知道 OIDC：它只看到 access_token 字符串。SkinNexus
 - 处理：让客户端重新走设备码流程获取新 pair。
 
 **章节来源**
-- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L273-L360)
-- [storage.go:360-420](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L360-L420)
+- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L273-L360)
+- [storage.go:360-420](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L360-L420)
 
 ### JTI 重复或重复使用
 - 现象：Yggdrasil 拒绝 token，或吊销后仍能登录。
@@ -641,9 +641,9 @@ Yggdrasil 不需要知道 OIDC：它只看到 access_token 字符串。SkinNexus
 - 处理：重新登录；必要时检查后端事务一致性。
 
 **章节来源**
-- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L273-L360)
-- [storage.go:515-540](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/storage.go#L515-L540)
-- [jwt.go:60-154](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L60-L154)
+- [storage.go:273-360](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L273-L360)
+- [storage.go:515-540](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/storage.go#L515-L540)
+- [jwt.go:60-154](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L60-L154)
 
 ### OIDC 客户端未注册
 - 现象：launcher 无法从 discovery 获取 `shared_client_id`，或认证失败。
@@ -659,8 +659,8 @@ Yggdrasil 不需要知道 OIDC：它只看到 access_token 字符串。SkinNexus
 - 处理：启用 OIDC 并确保 seed 成功；必要时通过管理接口注册客户端。
 
 **章节来源**
-- [provider.go:110-118](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L110-L118)
-- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/cmd/skin-nexus/main.go#L344-L393)
+- [provider.go:110-118](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L110-L118)
+- [main.go:344-393](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/main.go#L344-L393)
 
 ### 密钥问题
 - 现象：JWT 验签失败、Yggdrasil 拒绝 token。
@@ -675,8 +675,8 @@ Yggdrasil 不需要知道 OIDC：它只看到 access_token 字符串。SkinNexus
 - 处理：恢复备份密钥；不要混用纹理签名密钥。
 
 **章节来源**
-- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/keyfile.go#L1-L48)
-- [jwt.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/jwt.go#L60-L120)
+- [keyfile.go:1-48](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/keyfile.go#L1-L48)
+- [jwt.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/jwt.go#L60-L120)
 
 ### 审计日志缺失
 - 现象：设备审批、令牌吊销无审计记录。
@@ -685,8 +685,8 @@ Yggdrasil 不需要知道 OIDC：它只看到 access_token 字符串。SkinNexus
 - 处理：在启动链路中绑定审计日志实现。
 
 **章节来源**
-- [provider.go:33-44](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/provider.go#L33-L44)
-- [userapi.go:80-110](https://github.com/YimingZhanshen/skin-nexus/blob/42eff15/server/internal/oidc/userapi.go#L80-L110)
+- [provider.go:33-44](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/provider.go#L33-L44)
+- [userapi.go:80-110](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/oidc/userapi.go#L80-L110)
 
 ## 结论
 SkinNexus 的 OIDC 设备码免密登录以 `zitadel/oidc/v3` 为核心，通过 `Provider`、`Storage`、`client` 适配器与 `Backend` 接口，把 OIDC 能力嵌入现有用户体系与 Yggdrasil 外置登录流程。其关键优势是：

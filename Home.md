@@ -2,7 +2,7 @@
 
 自托管 Minecraft 皮肤站：Yggdrasil 外置登录 + OIDC 设备码免密登录 + MUA Union 联盟 + goja 插件宿主 + 多引擎数据层（MySQL/MariaDB、PostgreSQL、SQLite）+ blessing-skin-server 无损迁移。Go 后端（`server/`）+ Vue 3 SPA（`web/`）。
 
-本 wiki 由仓库的 Repo Wiki 生成产物同步而来，基准 commit `42eff15`（源码链接均钉到该提交）。
+本 wiki 由仓库的 Repo Wiki 生成产物同步而来，基准 commit `e268fd0`（源码链接均钉到该提交）。
 
 ## 阅读路径
 
