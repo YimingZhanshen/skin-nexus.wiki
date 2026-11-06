@@ -1,592 +1,673 @@
 # Union 联盟模块
 
 **本文引用的文件**
-- [union_boot.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go)
-- [config.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go)
-- [inbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go)
-- [outbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go)
-- [oauth2grant.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go)
-- [signer.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go)
-- [verify.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go)
-- [adminapi_union.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go)
-- [webapi.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/webapi/webapi.go)
-- [store_union.go](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/store/union.go)
+- [config.go](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/config.go)
+- [inbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go)
+- [outbound.go](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go)
+- [signer.go](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go)
+- [verify.go](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go)
+- [oauth2grant.go](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go)
+- [union_boot.go](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go)
+- [union.go](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/adminapi/union.go)
+- [store_union.go](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/store/union.go)
 
 ## 目录
-1. [简介](#简介)
+
+1. [引言](#引言)
 2. [项目结构](#项目结构)
 3. [核心组件与职责边界](#核心组件与职责边界)
-4. [系统架构总览](#系统架构总览)
+4. [架构总览](#架构总览)
 5. [详细组件分析](#详细组件分析)
 6. [依赖关系分析](#依赖关系分析)
-7. [热开关机制与配置](#热开关机制与配置)
+7. [性能与安全特性](#性能与安全特性)
 8. [典型使用场景](#典型使用场景)
 9. [常见问题排查](#常见问题排查)
 10. [结论](#结论)
 
-## 简介
-SkinNexus Union 联盟模块用于连接 hub（主站）与 member（成员站），实现多站点共享纹理签名、玩家信息同步、OAuth2 grant 令牌以及黑名单等能力。模块默认关闭：未启用时所有 Union 路由返回 404，不暴露任何网络表面；启用后才装配 Outbound、Signer、API、Grantor 等组件。
+## 引言
 
-该模块的 wire 契约冻结：成员列表、同步消息、签名格式不得随意改名或重排字段。即使 hub 侧出现非标准编码，Outbound 也通过宽松解码兼容，但对外导出字段和协议名称保持冻结。
+SkinNexus Union 联盟模块实现 MUA Union 的“成员站”侧能力：它既能接收来自 hub（联盟中心）的签名入站请求，也能向 hub 发起出站调用；同时负责纹理签名的分布式轮换、OAuth2 grant token 构建，以及站点间的纹理与玩家信息同步。
+
+该模块遵循以下设计原则：
+
+- **角色清晰**：hub 是权威数据源和调度者，member 是被管理节点；两者通过固定协议交互。
+- **契约冻结**：成员列表、同步消息、签名格式不得随意变更。
+- **默认关闭**：Union 默认关闭，路由返回 404，启用后才装配 Stack。
+- **热开关**：`union_enabled` 控制是否处理 Union 请求；关闭时不主动连接 hub，也不信任 hub 密钥。
+- **配置分层**：options 表优先，环境变量兜底，关键凭据支持运行时旋转。
 
 ## 项目结构
-Union 相关代码集中在 server 子仓库中：
+
+Union 相关代码主要分布在 `server/internal/union`，由 `server/cmd/skin-nexus/union_boot.go` 装配到运行期 Stack，并由 `server/internal/adminapi/union.go` 暴露管理端操作。
 
 ```mermaid
 graph TB
-    subgraph "服务启动层"
-        Boot["union_boot.go<br/>装配 unionStack、热开关"]
-    end
-
-    subgraph "Union 核心"
-        Config["config.go<br/>配置、常量、错误"]
-        Inbound["inbound.go<br/>hub→member 受保护接口"]
-        Outbound["outbound.go<br/>member→hub HTTP 客户端"]
-        OAuth["oauth2grant.go<br/>OAuth2 grant 令牌构建器"]
-        Signer["signer.go<br/>分布式纹理签名密钥"]
-        Verify["verify.go<br/>Hub 消息验签中间件"]
-    end
-
-    subgraph "管理面与业务面"
-        Admin["adminapi/union.go<br/>运维操作、诊断、黑名单代理"]
-        Web["webapi/webapi.go<br/>玩家创建后异步广播"]
-        Store["store/union.go<br/>UUID 映射与角色查询"]
-    end
-
-    Boot --> Config
-    Boot --> Outbound
-    Boot --> Signer
-    Boot --> Inbound
-    Boot --> OAuth
-    Admin --> Inbound
-    Web --> Outbound
-    Inbound --> Store
+    Boot["union_boot.go<br/>装配 unionStack"] --> Out["Outbound<br/>出站客户端"]
+    Boot --> Signer["UnionSigner<br/>纹理签名轮换"]
+    Boot --> API["API<br/>入站处理器"]
+    Boot --> Grantor["Grantor<br/>OAuth2 grant 令牌"]
+    API --> Verify["Verifier<br/>消息验签"]
+    API --> StoreHooks["Store Hooks<br/>UUID 映射/玩家列表"]
+    Admin["adminapi/union.go<br/>管理端路由"] --> Out
+    Admin --> Signer
+    Admin --> API
 ```
 
 **图表来源**
-- [union_boot.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L1-L120)
-- [config.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L1-L120)
-- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L1-L120)
-- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L120)
-- [oauth2grant.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go#L1-L80)
-- [signer.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go#L1-L80)
-- [verify.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L1-L80)
-- [adminapi_union.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L1-L80)
-- [webapi.go:100-160](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/webapi/webapi.go#L100-L160)
-- [store_union.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/store/union.go#L1-L60)
+- [union_boot.go:201-360](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L201-L360)
+- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L1-L120)
+- [signer.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L1-L120)
+- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L1-L120)
+- [oauth2grant.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go#L1-L80)
+- [verify.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L1-L80)
+- [union.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/adminapi/union.go#L1-L60)
 
 **章节来源**
-- [union_boot.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L1-L120)
-- [config.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L1-L120)
+- [union_boot.go:201-360](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L201-L360)
+- [config.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/config.go#L1-L80)
 
 ## 核心组件与职责边界
 
-| 组件 | 主要职责 | 关键输入 | 关键输出 / 副作用 | 是否可禁用 |
+| 组件 | 职责 | 输入 | 输出/副作用 | 安全边界 |
 |---|---|---|---|---|
-| `Config` | 定义 Union 开关、hub 地址、member_key、签名公钥、邮箱查询模式、超时等配置 | 环境变量、options、配置文件 | `Validate()`、超时解析、hub origin 解析 | 是，`Enabled=false` 时整体失效 |
-| `Outbound` | member→hub 的 HTTP 客户端；发送 member_key、拉取服务器列表、私钥、OAuth2 backend key、黑名单等 | context、URL、请求体 | JSON 响应、`APIError`、访问日志 | 是，可通过 `SetEnabled` 快速失败 |
-| `UnionSigner` | 提供 ygg.Signer 接口，优先使用 hub 下发的纹理签名私钥，回退到本地 fallback | hub 私钥 PEM、版本号 | SHA1withRSA base64 值、活跃 key 指纹 | 是，`ModeDisabled` 拒绝一切签名 |
-| `Verifier` | 校验 hub→member 消息签名、时间窗口、nonce 防重放 | 原始 body、三个专用请求头 | 成功或 403 语义错误 | 是，禁用时直接返回 disabled |
-| `API` | 暴露 hub→member 受保护接口，并挂载 self-description、OAuth2 公钥文档 | Hooks、Verifier、Outbound、Signer、Grantor | HTTP handler 树 | 是，`Enabled()` 为 false 时返回 404 |
-| `Grantor` | 构建 Union OAuth2 grant token，并暴露本站签名公钥 | uid、昵称、邮箱、hub RSA 公钥 | 加密 userInfoToken、重定向 URL | 是，仅当 `Enabled && UnionOAuth2` 生效 |
-| `unionStack` | 启动期装配对象，并提供 `Enabled`、`gate`、`setMemberKey`、`setAPIRoot` 等热更新能力 | store、全局 config、fallback signer | 进程内活对象、审计入口 | 是，热开关控制全部 Union 行为 |
+| `Config` | Union 模块部署配置 | options、环境变量 | 校验结果、超时、Hub Origin | 默认关闭；非法值走 fail-closed |
+| `Outbound` | member → hub 出站 HTTP 客户端 | 上下文、路径、JSON 体 | Hub JSON 响应或错误 | 每次请求携带 `X-Union-Member-Key`；带超时、响应大小上限 |
+| `API` | hub → member 入站处理器 | HTTP 请求 | 业务回调、审计日志、200/403/404 | 除自描述和 OAuth2 key 外全部经签名验证 |
+| `Verifier` | hub 消息验签中间件 | raw body + 三个签名头 | 403 或放行 | RSA-SHA256 + 时间窗 + nonce 防重放 |
+| `UnionSigner` | 纹理签名密钥管理 | hub `/privatekey`、本地 fallback | SHA1withRSA 签名 | 可切换 hub/local；自动轮换 + 日预算熔断 |
+| `Grantor` | Union OAuth2 grant token 构建 | 用户信息、hub RSA 公钥 | 加密 userInfoToken | HMAC-SHA256 + RSA 签名 + hub RSA 分块加密 |
+| `unionStack` | 启动期装配与热开关门面 | options、store、fallback signer | Enabled / gate handler | 关闭时所有 Union 路由返回 404 |
+| adminapi Union | 管理员对 Union 的操作入口 | 管理请求 | 状态、轮换、同步、黑名单代理 | 受 `Enabled()` 门控，失败写审计行 |
 
 **章节来源**
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L1-L200)
-- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L120)
-- [signer.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go#L1-L120)
-- [verify.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L1-L120)
-- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L1-L120)
-- [oauth2grant.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go#L1-L120)
-- [union_boot.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L1-L120)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/config.go#L1-L200)
+- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L1-L120)
+- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L1-L120)
+- [verify.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L1-L80)
+- [signer.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L1-L120)
+- [oauth2grant.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go#L1-L80)
+- [union_boot.go:20-80](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L20-L80)
+- [union.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/adminapi/union.go#L1-L60)
 
-## 系统架构总览
+## 架构总览
+
+Union 的通信方向可以分成两条主线：
 
 ```mermaid
 sequenceDiagram
-    participant Player as "玩家"
-    participant Local as "本地 SkinNexus"
-    participant Hub as "Hub 主站"
-    participant Store as "本地数据库"
+    participant Hub as "Hub"
+    participant Member as "Member 站点"
+    participant Out as "Outbound"
+    participant In as "API"
+    participant V as "Verifier"
+    participant S as "UnionSigner"
+    participant G as "Grantor"
 
-    Player->>Local: 上传纹理或创建角色
-    Local->>Store: 写入 uuid_map、players
-    Local->>Local: UnionSigner.SignValue
-    alt Hub 已下发纹理签名密钥
-        Local-->>Player: 带 Union 签名的属性
-    else 使用本地 fallback
-        Local-->>Player: 带本地签名的属性
-    end
+    Note over Hub,Member: 入站：hub → member
+    Hub->>In: "POST /api/union/member/*"<br/>附带签名头
+    In->>V: "验签(rawBody, timestamp, nonce)"
+    V-->>In: "通过或 403"
+    In->>Out: "拉取 serverlist/privatekey"
+    Out-->>Hub: "GET /serverlist /privatekey"
+    Hub-->>Out: "JSON 文档"
+    Out-->>In: "ServerList/PrivateKeyDoc"
+    In->>S: "SetKey(纹理私钥)"
+    S-->>In: "指纹/版本"
 
-    Note over Local,Hub: 同步阶段
-    Local->>Hub: GET /serverlist + X-Union-Member-Key
-    Hub-->>Local: {servers, version}
-    Local->>Store: 缓存服务器列表
+    Note over Hub,Member: 出站：member → hub
+    Member->>Out: "SyncProfileCreate/Sync/Bind/Diagnose..."
+    Out->>Hub: "HTTP + X-Union-Member-Key"
+    Hub-->>Out: "JSON 或错误"
+    Out-->>Member: "结构化响应或 APIError"
 
-    Local->>Hub: GET /privatekey + X-Union-Member-Key
-    Hub-->>Local: {privateKey, privateKeyVersion}
-    Local->>Local: UnionSigner.SetKey
+    Note over Member,G: OAuth2 grant
+    Member->>G: "GrantToken(uid, nickname, email, hubPublicKey)"
+    G-->>Member: "userInfoToken"
 ```
 
 **图表来源**
-- [outbound.go:120-240](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L120-L240)
-- [signer.go:80-180](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go#L80-L180)
-- [inbound.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L120-L200)
-- [store_union.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/store/union.go#L1-L80)
+- [inbound.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L60-L120)
+- [outbound.go:250-420](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L250-L420)
+- [signer.go:250-444](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L250-L444)
+- [oauth2grant.go:120-240](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go#L120-L240)
+- [verify.go:201-260](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L201-L260)
 
 ## 详细组件分析
 
-### Hub 与 Member 的角色边界
+### hub/member 角色与 wire 契约冻结区
 
-- **Hub**：拥有权威成员列表、纹理签名私钥、OAuth2 backend 加密公钥、黑名单数据。它向 member 推送列表、轮换纹理密钥、要求轮换 member_key。
-- **Member**：运行 SkinNexus 实例，持有 `member_key`、本地纹理签名 fallback、用户与玩家映射，按 hub 指令同步列表、轮换密钥、处理 UUID remap，并向 hub 上报角色、绑定状态。
+Union 协议将 hub 视为成员列表、纹理签名密钥、玩家绑定等权威方，member 提供本地玩家数据并遵守 hub 的调度指令。
 
-二者之间不是简单 REST 调用，而是“入站签名通道 + 出站认证通道”的组合：
+冻结区包括：
 
-- 入站：hub → member，必须携带签名头，由 Verifier 校验。
-- 出站：member → hub，必须携带 `X-Union-Member-Key`，由 Outbound 统一附加。
+- **成员列表字段**：`code`、`name`、`bs_root`。
+- **服务器列表响应**：`{servers:[...], version}`。
+- **私有纹理密钥响应**：`{privateKey, privateKeyVersion}`。
+- **入站签名头**：`X-Message-Signature`、`X-Message-Timestamp`、`X-Message-Nonce`。
+- **出站认证头**：`X-Union-Member-Key`。
+- **同步消息**：`profileList:{uuid:name}`。
+- **签名格式**：消息体拼接时间戳与随机数后做 RSA-SHA256。
+
+这些名称、顺序和字节语义由包注释明确声明为互操作冻结；修改需要破坏性升级 hub 与所有 member。
+
+```mermaid
+flowchart TD
+    Start(["Wire 契约"]) --> List["成员列表<br/>code/name/bs_root"]
+    Start --> Sync["同步消息<br/>profileList"]
+    Start --> Headers["签名头<br/>Signature/Timestamp/Nonce"]
+    Start --> Auth["出站认证<br/>X-Union-Member-Key"]
+    Start --> KeyDoc["纹理密钥文档<br/>privateKey/privateKeyVersion"]
+    List --> Frozen["冻结：不得随意改名或重排"]
+    Sync --> Frozen
+    Headers --> Frozen
+    Auth --> Frozen
+    KeyDoc --> Frozen
+```
+
+**图表来源**
+- [config.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/config.go#L1-L80)
+- [outbound.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L120-L220)
 
 **章节来源**
-- [config.go:20-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L20-L80)
-- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L1-120)
-- [outbound.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L80)
+- [config.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/config.go#L1-L80)
+- [outbound.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L120-L220)
 
 ### 入站同步 inbound
 
-`API` 负责把 hub→member 的请求交给具体处理器。受保护路径包括：
+`API.Handler()` 注册 hub → member 的受保护路由：
 
-| 路径 | 方向 | 作用 | 安全要求 |
-|---|---|---|---|
-| `POST /api/union/member/updatelist` | hub→member | 拉取并缓存 hub 的成员站点列表 | 签名 + 时间窗口 + nonce |
-| `POST /api/union/member/updateprivatekey` | hub→member | 安装 hub 下发的纹理签名私钥及版本 | 签名 + 时间窗口 + nonce |
-| `POST /api/union/member/updatebackendkey` | hub→member | 轮换共享 member_key（默认禁用） | 签名 + 时间窗口 + nonce + 显式允许 |
-| `POST /api/union/member/sync` | hub→member | 同步角色信息 | 签名 + 时间窗口 + nonce |
-| `POST /api/union/member/remapuuid` | hub→member | 批量映射旧 UUID 到新 UUID | 签名 + 时间窗口 + nonce |
-| `POST /api/union/member/diagnose` | hub→member | 连通性探测 | 签名 + 时间窗口 + nonce |
-| `GET /api/union/member/queryemail` | hub→member | 按用户名查邮箱（可选 full/off） | 签名 + 时间窗口 + nonce |
-| `POST /api/union/member/updateplugin` | hub→member | 固定拒绝：本站不支持远程安装插件（安全决策），返回 403 并落一条 `union.updateplugin.denied` 审计 | 签名 + 时间窗口 + nonce |
-| `GET /api/union/member/$` | hub→member | 站点自描述，无需签名 | 无签名 |
-| `GET /api/union/member/oauth2/$` | hub→member | 公开签名公钥文档 | 无签名，仅在 Grantor 可用时挂载 |
+| 路径 | 方法 | 行为 |
+|---|---|---|
+| `/api/union/member/updatelist` | POST | 拉取 hub serverlist，回调 `OnServerList` |
+| `/api/union/member/updateprivatekey` | POST | 拉取 hub 私钥，更新 `UnionSigner` |
+| `/api/union/member/updatebackendkey` | POST | 可选地旋转共享 member key |
+| `/api/union/member/sync` | POST | 上传本地 `{uuid:name}` 列表 |
+| `/api/union/member/remapuuid` | POST | 批量旧 UUID → 新 UUID 映射 |
+| `/api/union/member/diagnose` | POST | 诊断通道 |
+| `/api/union/member/queryemail` | GET | 按用户名查邮箱（取决于 `QueryEmailMode`） |
+| `/api/union/member/updateplugin` | POST | 路由已注册但恒返回 403 并留审计（`remote_install_never_implemented`）：远程代码安装通道从未实现，这里是硬拦而不是空占位 |
+| `/api/union/member/` | GET | 自描述，无需签名 |
+| `/api/union/member/oauth2/` | GET | OAuth2 签名公钥文档，需启用 `UnionOAuth2` |
+
+所有受保护端点都经过 `Verifier.Middleware`。未启用模块时，`Handler()` 直接返回 404 处理器。
 
 ```mermaid
 flowchart TD
-    Start["收到 /api/union/member/*"] --> CheckEnabled{"API.Enabled()"}
-    CheckEnabled -->|否| NotFound["返回 404"]
-    CheckEnabled -->|是| IsProtected{"是否受保护路径"}
-    IsProtected -->|是| VerifySig["Verifier.Middleware 验签"]
-    VerifySig --> SigOk{"签名有效？"}
-    SigOk -->|否| Forbidden["返回 403"]
-    SigOk -->|是| Dispatch["分派到具体 handler"]
-    IsProtected -->|否| Public["self-description 或 oauth2 公钥文档"]
-    Dispatch --> End["写响应"]
-    Public --> End
+    Request["Hub 请求 /api/union/member/*"] --> Gate{"模块已启用？"}
+    Gate -->|否| NotFound["返回 404"]
+    Gate -->|是| Verify["Verifier 验签"]
+    Verify --> Valid{"签名有效？"}
+    Valid -->|否| Forbidden["返回 403 + 审计事件"]
+    Valid -->|是| Route["分发到具体 handler"]
+    Route --> UpdateList["updatelist → 拉取服务器列表"]
+    Route --> UpdateKey["updateprivatekey → 设置纹理密钥"]
+    Route --> UpdateKeyRot["updatebackendkey → 旋转成员密钥"]
+    Route --> Sync["sync → 写入本地玩家列表"]
+    Route --> Remap["remapuuid → 批量 UUID 重映射"]
 ```
 
 **图表来源**
-- [inbound.go:60-140](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L60-L140)
-- [verify.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L120-L220)
+- [inbound.go:60-200](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L60-L200)
+- [verify.go:201-260](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L201-L260)
 
 **章节来源**
-- [inbound.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L1-L200)
+- [inbound.go:60-200](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L60-L200)
 
 ### 出站广播 outbound
 
-`Outbound` 是所有 member→hub 调用的中心。它负责：
+`Outbound` 是 member → hub 的统一 HTTP 客户端。每个请求都会：
 
-- 在每次请求中添加 `X-Union-Member-Key`。
-- 设置每个 hub 调用的超时。
-- 解析 `/serverlist`、`/privatekey`、`/profile/bind`、`/profile/unmapped/byname/{name}`、`/oauth2/backend`、黑名单代理等响应。
-- 将非 2xx 响应包装为 `APIError`。
-- 记录 union_out 访问日志，供管理面板展示。
+1. 检查模块是否启用。
+2. 构造带超时的上下文。
+3. 附加 `X-Union-Member-Key`。
+4. 发送 JSON 请求。
+5. 限制响应最大体积。
+6. 记录访问日志。
+7. 将非 2xx 包装为 `APIError`。
 
-```mermaid
-classDiagram
-    class Outbound {
-        -root string
-        -client http.Client
-        -key string
-        -to time.Duration
-        -enable bool
-        -access accesslog.Logger
-        +SetAccess(logger)
-        +SetEnabled(on)
-        +SetAPIRoot(root) error
-        +SetMemberKey(key)
-        +ServerList(ctx) ServerList
-        +Privatekey(ctx) PrivateKeyDoc
-        +OAuth2BackendKey(ctx) OAuth2BackendKey
-        +Bind(ctx, uuid) BindToken
-        +BindTo(ctx, uuid, token)
-        +UnmappedByName(ctx, name) []UnmappedProfile
-        +BlacklistQuery(ctx, params) ProxyResult
-        +BlacklistCreate(ctx, body) ProxyResult
-        +BlacklistInvalidate(ctx, id) ProxyResult
-        +BlacklistDelete(ctx, id) ProxyResult
-    }
+主要能力包括：
 
-    class ServerEntry {
-        +string code
-        +string name
-        +string bs_root
-    }
-
-    class ServerList {
-        +[]ServerEntry servers
-        +string version
-    }
-
-    class PrivateKeyDoc {
-        +string privateKey
-        +string privateKeyVersion
-    }
-
-    Outbound --> ServerList : "解析"
-    Outbound --> PrivateKeyDoc : "解析"
-```
-
-**图表来源**
-- [outbound.go:1-240](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L240)
-
-**章节来源**
-- [outbound.go:1-240](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L240)
-
-### OAuth2 grant
-
-Union OAuth2 grant 令牌的构造顺序是协议冻结的：
-
-1. 构造 `userInfo`：uid、nickname、email、expires_at。
-2. 对 userInfo 的 base64 字符串计算 HMAC-SHA256，密钥是 `member_key`。
-3. 用本地 `union_oauth2_sig_private_key` 对 `userInfo + "." + mac` 做 RSA-SHA256 PKCS#1 v1.5 签名。
-4. 把 `{userInfo, mac, signature}` 序列化为 JSON。
-5. 用 hub 的 RSA 公钥分段加密整个 JSON，最终 base64 作为 `userInfoToken`。
-6. 重定向到 hub 的 continue 地址，且 `userInfoToken` 必须是第一个参数。
-
-```mermaid
-sequenceDiagram
-    participant Client as "客户端浏览器"
-    participant Member as "成员站"
-    participant Hub as "Hub"
-
-    Client->>Member: 登录并请求授权
-    Member->>Hub: GET /oauth2/backend
-    Hub-->>Member: {publicKey}
-    Member->>Member: Grantor.GrantToken(uid, nickname, email, publicKey)
-    Member-->>Client: 302 redirect?userInfoToken=...&original_query
-
-    Note over Member,Hub: userInfoToken 包含 userInfo、HMAC、签名、加密后的 JSON
-```
-
-**图表来源**
-- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go#L1-L200)
-- [outbound.go:240-360](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L240-L360)
-
-**章节来源**
-- [oauth2grant.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go#L1-L200)
-
-### 签名与验签 signer/verify
-
-`UnionSigner` 实现 ygg.Signer，因此纹理签名路径不需要关心密钥来自 hub 还是本地：
-
-- 如果当前有 hub 下发的私钥，则使用 hub 密钥签名。
-- 否则委托给注入的 fallback signer。
-- 如果既没有 hub 密钥也没有 fallback，返回 `ErrNoSigningKey`。
-- 通过 `SetHubMode` 支持热切换：关闭时不使用 hub 密钥，即使 hub 密钥存在也只走本地 fallback。
-
-`Verifier` 负责 hub→member 的消息验签：
-
-- 读取 `X-Message-Signature`、`X-Message-Timestamp`、`X-Message-Nonce`。
-- 先检查 nonce 是否重复。
-- 再检查时间戳是否在 `[now-10s, now+30s]`。
-- 然后拼接 `rawBody + timestamp + nonce`，用 hub 公钥做 RSA-SHA256 PKCS#1 v1.5 验证。
-- 验签成功后才缓存 nonce。
-- 支持两种 hub 公钥来源：固定 pinned PEM，或通过 `SetHostKeySource` 动态获取并短期缓存。
+- 同步玩家创建、改名、删除。
+- 全量同步 `profileList`。
+- 拉取 hub serverlist 与 privatekey。
+- 诊断连通性。
+- 获取 OAuth2 backend public key。
+- 绑定、解绑、UUID remap。
+- 黑名单查询与代理。
 
 ```mermaid
 flowchart TD
-    Start["Verifier.Verify(body, sig, ts, nonce)"] --> Headers{"三头是否存在"}
-    Headers -->|否| HeaderErr["返回 header 缺失错误"]
-    Headers -->|是| Replay{"nonce 是否已使用"}
-    Replay -->|是| ReplayErr["返回重放攻击错误"]
-    Replay -->|否| ParseTS["解析 Unix 秒时间戳"]
-    ParseTS --> TSOK{"时间戳是否在窗口内"}
-    TSOK -->|否| TimeErr["返回时间偏移错误"]
-    TSOK -->|是| DecodeSig["base64 解码签名"]
-    DecodeSig --> Key["解析 active hub 公钥"]
-    Key --> Digest["SHA256(rawBody + ts + nonce)"]
-    Digest --> RSA["RSA-SHA256 验签"]
-    RSA --> Ok{"验签成功？"}
-    Ok -->|否| SigErr["返回签名无效错误"]
-    Ok -->|是| CacheNonce["缓存 nonce"]
-    CacheNonce --> Success["返回成功"]
+    Call["调用 Sync/Bind/ServerList/..."] --> Enabled{"Enabled()？"}
+    Enabled -->|否| Disabled["返回 ErrDisabled"]
+    Enabled -->|是| Build["构造请求<br/>apiRoot + path"]
+    Build --> Timeout["context.WithTimeout"]
+    Timeout --> Header["设置 X-Union-Member-Key"]
+    Header --> Send["http.Client.Do"]
+    Send --> Read["readCapped(maxResponseBytes)"]
+    Read --> Status{"2xx？"}
+    Status -->|否| APIError["封装 APIError"]
+    Status -->|是| Decode["json.Unmarshal(out)"]
+    APIError --> Log["logOut"]
+    Decode --> Log
+    Log --> Return["返回状态/原始体/错误"]
 ```
 
 **图表来源**
-- [verify.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L1-L220)
+- [outbound.go:420-625](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L420-L625)
 
 **章节来源**
-- [signer.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go#L1-L200)
-- [verify.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L1-L220)
+- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L1-L120)
+- [outbound.go:250-625](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L250-L625)
+
+### OAuth2 grant
+
+Union OAuth2 grant token 的构建流程严格遵循冻结顺序：
+
+1. 构造 `userInfo`：`uid`、`nickname`、`email`、`expires_at = now + 600`。
+2. 将 userInfo 序列化为 JSON 并 base64 编码。
+3. 计算 MAC：`hex(HMAC-SHA256(member_key, userInfoBase64))`。
+4. 对本机签名密钥做 RSA-SHA256：对 `userInfoBase64 + '.' + mac` 签名。
+5. 生成明文 token 文档 `{userInfo, mac, signature}`。
+6. 用 hub RSA 公钥做 PKCS#1 v1.5 分块加密，再整体 base64 编码。
+7. 返回 `userInfoToken`，由 `GrantRedirectURL` 拼入继续 URL。
+
+```mermaid
+sequenceDiagram
+    participant Local as "本地站点"
+    participant Grantor as "Grantor"
+    participant Hub as "Hub"
+
+    Local->>Hub: "GET /oauth2/backend"
+    Hub-->>Local: "{publicKey}"
+    Local->>Grantor: "GrantToken(uid, nickname, email, publicKey)"
+    Grantor->>Grantor: "编码 userInfoBase64"
+    Grantor->>Grantor: "HMAC-SHA256(member_key, userInfoBase64)"
+    Grantor->>Grantor: "RSA-SHA256(userInfoBase64 + '.' + mac)"
+    Grantor->>Grantor: "Hub RSA 分块加密"
+    Grantor-->>Local: "userInfoToken"
+```
+
+**图表来源**
+- [oauth2grant.go:120-240](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go#L120-L240)
+- [oauth2grant.go:240-304](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go#L240-L304)
+- [outbound.go:380-420](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L380-L420)
+
+**章节来源**
+- [oauth2grant.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go#L1-L120)
+- [oauth2grant.go:120-304](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go#L120-L304)
+
+### 签名验签 signer/verify
+
+#### Verifier：入站消息验签
+
+Verifier 验证 hub → member 的请求：
+
+- 要求三个签名头都存在。
+- 先检查 nonce 是否重复。
+- 解析 Unix 秒时间戳。
+- 检查时间窗口：允许过去 10 秒、未来 30 秒。
+- 拼接 `rawBody + timestamp + nonce`。
+- 使用 hub RSA 公钥做 RSA-SHA256 验签。
+- 验签成功后缓存 nonce，TTL 60 秒。
+
+密钥来源支持两种模式：
+
+- 固定 pinned PEM：构造函数传入，作为 fetch 失败的兜底。
+- 动态 keySource：从 hub 根路径拉取签名公钥，短期缓存。
+
+```mermaid
+flowchart TD
+    Input["rawBody + Signature + Timestamp + Nonce"] --> Headers{"三头齐全？"}
+    Headers -->|否| HeaderErr["missing_header"]
+    Headers -->|是| Replay{"nonce 已出现？"}
+    Replay -->|是| ReplayErr["replayed_nonce"]
+    Replay -->|否| Time["解析时间戳"]
+    Time --> Window{"在 [-10s, +30s]？"}
+    Window -->|否| Skew["timestamp_out_of_window"]
+    Window -->|Valid| Payload["拼接 rawBody + timestamp + nonce"]
+    Payload --> Base64["base64 解码签名"]
+    Base64 --> Key["解析 activeKey"]
+    Key --> RSA["RSA-SHA256 验签"]
+    RSA --> Success["成功 → 缓存 nonce"]
+    HeaderErr --> Fail["403 + 审计"]
+    ReplayErr --> Fail
+    Skew --> Fail
+    Fail
+```
+
+**图表来源**
+- [verify.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L1-L120)
+- [verify.go:201-381](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L201-L381)
+
+#### UnionSigner：纹理签名轮换
+
+`UnionSigner` 是 yggdrasil 纹理签名接口实现，支持双密钥源：
+
+- `local`：本地 fallback signer。
+- `union-managed`：hub 下发的纹理私钥。
+- `disabled`：模块关闭。
+
+轮换策略：
+
+- 每 10~15 分钟加抖动轮询 `/privatekey`。
+- 仅当指纹变化时切换。
+- 同一天超过 3 次变更则暂停自动轮换。
+- 可通过管理端恢复轮换或强制一次轮换。
+- 每次落地密钥会持久化，重启后先恢复 hub 密钥，避免重启期间退回本地密钥。
+
+```mermaid
+stateDiagram-v2
+    [*] --> 禁用
+    禁用 --> 本地 : "Enabled=true 且无 hub 密钥"
+    本地 --> 联盟托管 : "指纹变化"
+    联盟托管 --> 本地 : "SetHubMode(false)"
+    联盟托管 --> 联盟托管 : "指纹不变"
+    本地 --> 本地 : "fallback 签名"
+    联盟托管 --> 联盟托管 : "hub 密钥签名"
+    联盟托管 --> 暂停 : "当日变更超过 3 次"
+    暂停 --> 联盟托管 : "ResumeRotation"
+```
+
+**图表来源**
+- [signer.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L1-L120)
+- [signer.go:250-444](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L250-L444)
+
+**章节来源**
+- [verify.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L1-L120)
+- [verify.go:201-381](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L201-L381)
+- [signer.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L1-L120)
+- [signer.go:250-444](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L250-L444)
+
+### 热开关机制
+
+Union 的热开关由 `unionStack` 和多个组件的 `Enabled()`/`SetEnabled()` 共同实现：
+
+- `union_enabled` 为 false 时：
+  - 公共路由常驻，但被 `gate` 拦截返回 404。
+  - `Outbound` 所有调用返回 `ErrDisabled`。
+  - `UnionSigner` 不再使用 hub 密钥，只走本地 fallback。
+  - `Verifier` 中间件返回 404。
+  - OAuth2 key 端点在模块关闭时返回 404，仅在功能关闭时返回 403。
+- 开启后：
+  - 启动 `StartRotation`。
+  - 出站请求真正发往 hub。
+  - 纹理签名可使用 hub 密钥。
+
+```mermaid
+flowchart TD
+    Toggle["设置 union_enabled"] --> On{"on == true？"}
+    On -->|否| Off["out.SetEnabled(false)<br/>signer.SetHubMode(false)"]
+    On -->|是| StartLoop["signer.StartRotation(ctx, 12min)"]
+    Off --> Disabled["模块零表面：404/ErrDisabled"]
+    StartLoop --> Live["Hub 密钥轮换生效"]
+```
+
+**图表来源**
+- [union_boot.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L60-L120)
+- [outbound.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L120-L200)
+- [signer.go:80-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L80-L120)
+- [verify.go:201-240](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L201-L240)
+- [oauth2grant.go:260-304](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go#L260-L304)
+
+**章节来源**
+- [union_boot.go:20-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L20-L120)
+
+### hub 配置项说明
+
+| 配置项 | 含义 | 默认值/约束 |
+|---|---|---|
+| `union_enabled` | 是否启用 Union 模块 | false；关闭时路由 404 |
+| `union_api_root` | hub API 根地址 | 回退到 blessed 默认值 |
+| `union_member_key` | hub-member 共享密钥 | 启动时可缺省，可由 hub 旋转 |
+| `union_enable_update` | 是否允许 hub 远端旋转 member key | false |
+| `union_enable_oauth2` | 是否启用 Union OAuth2 | true |
+| `union_queryemail_mode` | 邮箱查询模式 | 默认 `full` |
+| `union_host_public_key_path` | hub 签名公钥 pinned PEM 文件 | 可选，仅作为 keySource 失败兜底 |
+| `union_oauth2_sig_private_key/public_key` | 本站 OAuth2 用户信息签名密钥对 | 首次自动生成 RSA-4096 |
+
+**章节来源**
+- [config.go:80-200](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/config.go#L80-L200)
+- [union_boot.go:201-360](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L201-L360)
 
 ## 依赖关系分析
 
 ```mermaid
 graph LR
-    Boot["union_boot.go"] --> Stack["unionStack"]
-    Stack --> Outbound["Outbound"]
-    Stack --> Signer["UnionSigner"]
-    Stack --> API["API"]
-    Stack --> Grantor["Grantor"]
-
-    API --> Verify["Verifier"]
+    Config["union.Config"] --> Outbound["union.Outbound"]
+    Config --> API["union.API"]
+    Config --> Signer["union.UnionSigner"]
+    Config --> Grantor["union.Grantor"]
+    API --> Verifier["union.Verifier"]
     API --> Outbound
     API --> Signer
     API --> Grantor
-
-    Admin["adminapi/union.go"] --> API
+    Boot["cmd/union_boot"] --> Config
+    Boot --> Outbound
+    Boot --> Signer
+    Boot --> API
+    Boot --> Grantor
+    Admin["adminapi/union"] --> Outbound
     Admin --> Signer
-    Admin --> Outbound
-
-    Web["webapi/webapi.go"] --> Outbound
-    Web --> Store["store/union.go"]
-
-    Inbound["inbound.go"] --> Store
+    Admin --> API
+    Store["store.union"] --> API
 ```
 
 **图表来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [adminapi_union.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L1-L120)
-- [webapi.go:100-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/webapi/webapi.go#L100-L200)
-- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L1-L120)
+- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/config.go#L1-L200)
+- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L1-L120)
+- [inbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L1-L120)
+- [signer.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L1-L120)
+- [oauth2grant.go:1-80](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go#L1-L80)
+- [union_boot.go:201-360](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L201-L360)
+- [union.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/adminapi/union.go#L1-L60)
+- [store_union.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/store/union.go#L1-L60)
+
+耦合关系要点：
+
+- `union` 包内部保持低耦合：`API` 通过 `Hooks` 访问 store，避免直接引入 `internal/store`。
+- `unionStack` 是唯一承担装配逻辑的地方，便于测试和热切换。
+- adminapi 不实现 Union 协议，只做现有能力的编排。
+- store 层专注 SQL 查询和 UUID 一致性保护。
 
 **章节来源**
-- [union_boot.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L1-L200)
-- [adminapi_union.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L1-L120)
-- [webapi.go:100-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/webapi/webapi.go#L100-L200)
+- [union_boot.go:201-360](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L201-L360)
+- [inbound.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L1-L60)
+- [store_union.go:1-60](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/store/union.go#L1-L60)
 
-## 热开关机制与配置
+## 性能与安全特性
 
-### 热开关原理
+### 性能
 
-`unionStack` 是 Union 模块的运行时容器：
+- 出站请求默认 5 秒超时，诊断通道使用 10 秒。
+- 响应体最多缓冲 8MB，防止 hub 持续流式传输耗尽内存。
+- `Outbound` 对每次 hub 调用记录 outcome、method、path、status、耗时。
+- `Verifier` 的 nonce 缓存采用懒清理，超过一半 TTL 或条目超过 256 时扫描。
+- `UnionSigner` 轮换间隔落在 10~15 分钟，并加入最多 90 秒抖动。
+- hub 签名公钥动态来源有 5 分钟缓存，避免频繁读取 hub 根路径。
 
-- `on` 是原子布尔，表示模块是否启用。
-- `gate(next)` 拦截所有 Union 路由，未启用时直接返回 404。
-- `setEnabled` 同时更新：
-  - `unionStack.on`
-  - `Outbound.SetEnabled`
-  - `UnionSigner.SetHubMode`
-  - 开启时启动密钥轮换协程。
-- `setAPIRoot`、`setMemberKey` 允许在不重启进程的情况下修改出站目标与共享密钥。
+### 安全
 
-这意味着：**路由可以常驻，但每请求都会检查热开关**。关闭 Union 不等于卸载路由，而是让所有 Union 请求快速 404。
-
-```mermaid
-stateDiagram-v2
-    [*] --> 关闭
-    关闭 --> 启用 : setEnabled(true)
-    启用 --> 关闭 : setEnabled(false)
-    关闭 --> 关闭 : setMemberKey
-    启用 --> 启用 : setAPIRoot
-    启用 --> 启用 : setMemberKey
-```
-
-**图表来源**
-- [union_boot.go:40-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L40-L120)
-
-### 关键配置项
-
-| 配置项 | 含义 | 默认行为 | 注意事项 |
-|---|---|---|---|
-| `Enabled` | 整个 Union 模块开关 | false | 关闭时构造函数仍返回 inert 对象 |
-| `ApiRoot` | hub API 根地址 | 必填，启用时必须合法绝对 URL | 尾部斜杠会被裁剪 |
-| `MemberKey` | 共享 member_key，用作出站认证和 OAuth2 HMAC 密钥 | 引导时可缺省，hub 可轮换 | 轮换后需持久化 |
-| `HostPublicKeyPEM` | hub 消息签名公钥，固定 pin | 可为空，配合动态 key source | 解析失败会阻止启用 |
-| `AllowUpdateBackendKey` | 是否允许 hub 通过 updatebackendkey 轮换 member_key | false | 安全设计：防止任意 signed 消息改写密钥 |
-| `QueryEmailMode` | queryemail 行为 | `full`（`SKIN_UNION_QUERYEMAIL_MODE` 默认 full，空值也回退 full） | 只接受 full 或 off，其他视为关闭 |
-| `HubOrigin` | CORS 允许的 hub origin | 从 ApiRoot 推导 | 显式配置优先 |
-| `SigPrivateKeyPEM / SigPublicKeyPEM` | OAuth2 userinfo 签名密钥对 | 首次启动自动生成 RSA-4096 | 私有密钥不应泄露 |
-| `YggdrasilApiVersion` | 成员站自描述中的 API 版本 | 由启动参数传入 | 用于兼容性报告 |
-| `RequestTimeout` | 单个 hub 调用超时 | 5 秒 | 诊断逻辑可能用 10 秒 |
+- 入站消息使用 RSA-SHA256 签名，禁止重放，严格时间窗。
+- hub 签名公钥支持 pinned PEM 与动态 keySource 双轨。
+- member key 旋转默认关闭远端能力，必须显式开启 `AllowUpdateBackendKey`。
+- OAuth2 grant token 使用 HMAC + RSA 签名 + hub RSA 分块加密。
+- UUID 重映射对目标 uuid 冲突进行硬保护，拒绝盲覆盖。
+- 所有安全事件通过 `AuditFunc` 输出，并落审计库。
 
 **章节来源**
-- [config.go:1-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L1-L200)
-- [union_boot.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/cmd/skin-nexus/union_boot.go#L120-L220)
+- [outbound.go:420-625](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L420-L625)
+- [verify.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L1-L120)
+- [signer.go:250-444](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L250-L444)
+- [oauth2grant.go:120-240](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/oauth2grant.go#L120-L240)
+- [store_union.go:60-161](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/store/union.go#L60-L161)
 
 ## 典型使用场景
 
 ### 多站点共享纹理与玩家信息
 
-1. member 启动后，UnionSigner 初始为本地 fallback。
-2. hub 通过 `updateprivatekey` 下发纹理签名私钥及版本。
-3. member 安装新密钥后，后续纹理签名使用 hub 密钥。
-4. 管理员可通过管理面板查看当前签名模式：`disabled`、`local`、`union-managed`。
-5. 新玩家注册或纹理上传后，webapi 异步调用 `SyncProfileCreate` 通知 hub。
+多站点组成 Union 后：
+
+1. member 启动后通过 `updatelist` 获取其他站点列表。
+2. hub 推送 `/privatekey`，member 使用 `UnionSigner` 签发纹理属性。
+3. member 通过 `/sync` 上报本地 `{uuid:name}` 列表。
+4. 纹理域名从 hub serverlist 的 `bs_root` 提取并写入皮肤白名单。
 
 ```mermaid
 sequenceDiagram
     participant Hub as "Hub"
-    participant Member as "成员站"
-    participant Admin as "管理员面板"
+    participant A as "站点 A"
+    participant B as "站点 B"
 
-    Hub->>Member: POST updateprivatekey
-    Member->>Member: UnionSigner.SetKey
-    Admin->>Member: 查看签名模式
-    Member-->>Admin: union-managed 或 local
-    Member->>Hub: 异步同步新角色
+    Hub->>A: "updatelist"
+    Hub->>B: "updatelist"
+    Hub->>A: "updateprivatekey"
+    Hub->>B: "updateprivatekey"
+    A->>Hub: "sync {uuid:name}"
+    B->>Hub: "sync {uuid:name}"
+    Hub-->>A: "接受"
+    Hub-->>B: "接受"
 ```
 
 **图表来源**
-- [inbound.go:140-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L140-L200)
-- [signer.go:120-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/signer.go#L120-L220)
-- [webapi.go:160-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/webapi/webapi.go#L160-L220)
+- [inbound.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L120-L200)
+- [outbound.go:300-360](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L300-L360)
+- [union_boot.go:260-320](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L260-L320)
+
+**章节来源**
+- [inbound.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L120-L200)
+- [outbound.go:300-360](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L300-L360)
+- [union_boot.go:260-320](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L260-L320)
 
 ### 新成员加入
 
-1. hub 维护成员站点列表。
-2. member 通过 `updatelist` 拉取最新 `servers` 数组，并缓存版本。
-3. admin 面板提供“更新服务器列表”按钮，触发 `RefreshServerList`。
-4. 列表变更会影响黑名单、成员可见性等上层逻辑。
+典型流程：
+
+1. hub 向 member 发送 `updatelist`，member 写入本地 server list 版本。
+2. hub 向 member 发送 `updateprivatekey`，member 更新纹理签名密钥。
+3. member 通过 `updatebackendkey` 同步新的共享 member key（需显式允许）。
+4. member 启动 `StartRotation`，后续定期轮询 hub 私钥。
 
 **章节来源**
-- [inbound.go:120-160](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L120-L160)
-- [adminapi_union.go:80-160](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L80-L160)
+- [inbound.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L120-L200)
+- [signer.go:250-444](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L250-L444)
+- [union_boot.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L60-L120)
 
 ### 同步失败重试
 
-- `SyncProfileCreate` 是异步 best-effort 调用，失败会写入 audit 并打印日志。
-- 管理面板的 diagnose 接口可探测 hub 连通性。
-- 黑名单、角色同步等操作均记录审计行，便于定位失败原因。
-- 对于 UUID remap，store 层采用排序遍历、逐条跳过冲突、提交前预检目标 UUID 占用，避免整批回滚导致部分正确映射丢失。
+member 应基于以下信号判断是否重试：
 
-```mermaid
-flowchart TD
-    Start["Hub 下发 remap 批次"] --> Normalize["标准化 UUID"]
-    Normalize --> Validate{"old/new 都是合法 UUID？"}
-    Validate -->|否| Skip["跳过并计数"]
-    Validate -->|是| CheckTarget["检查目标 UUID 是否已被占用"]
-    CheckTarget --> Taken{"目标已占用？"}
-    Taken -->|是| Skip
-    Taken -->|否| Update["更新 uuid_map"]
-    Update --> Applied["记录成功"]
-    Skip --> Next["继续下一对"]
-    Applied --> Next
-    Next --> Commit{"事务提交成功？"}
-    Commit -->|是| Done["返回 applied/skipped 计数"]
-    Commit -->|否| Rollback["事务回滚并返回错误"]
-```
+- `Outbound` 返回 `ErrDisabled`：不是网络问题，而是模块关闭。
+- `APIError.StatusCode >= 400`：hub 已应答，但业务失败。
+- 上下文超时：可能是网络延迟或 hub 不可达。
+- 诊断通道返回 `status:error`：可直接展示 hub 的非 2xx 响应。
 
-**图表来源**
-- [store_union.go:40-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/store/union.go#L40-L120)
+建议重试策略：
+
+- 临时网络错误：指数退避重试。
+- 403/401：检查 member key 或签名配置，不应无限重试。
+- 429：按 Retry-After 或固定间隔重试。
+- 5xx：短暂重试后告警。
 
 **章节来源**
-- [store_union.go:1-161](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/store/union.go#L1-L161)
+- [outbound.go:420-625](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L420-L625)
 
 ## 常见问题排查
 
 ### member_key 不一致
 
-**现象**
-- hub 无法识别 member。
-- outbound 调用返回 401/403。
-- updatebackendkey 被拒绝。
-- OAuth2 grant HMAC 校验失败。
+**现象**：出站请求被 hub 拒绝，或 `updatebackendkey` 无法生效。
 
-**原因**
-- 成员站配置的 `member_key` 与 hub 不同。
-- hub 已通过 updatebackendkey 轮换密钥，但成员站未持久化。
-- `AllowUpdateBackendKey` 未启用，禁止远程轮换。
+**可能原因**：
 
-**处理建议**
-1. 确认 hub 上的 member_key 与成员站一致。
-2. 若 hub 已轮换，确认成员站 `OnMemberKeyRotated` 回调已将新 key 写入 options。
-3. 如需允许 hub 远程轮换，显式启用 `AllowUpdateBackendKey`，并评估安全风险。
-4. 通过 admin 面板的“更新密钥对”或“自助诊断”观察 hub 连通状态。
+- 本端 `union_member_key` 与 hub 记录不一致。
+- hub 通过 `updatebackendkey` 更新了 member key，但本地未持久化。
+- 启用了 `AllowUpdateBackendKey`，但实际配置未同步。
+
+**处理步骤**：
+
+1. 确认 hub 当前 member key 与本端选项一致。
+2. 如果允许远端旋转，确保 `union_enable_update` 正确。
+3. 检查 `OnMemberKeyRotated` 回调是否成功写入 options。
+4. 通过 admin 诊断接口观察出站状态。
 
 **章节来源**
-- [config.go:60-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L60-L120)
-- [inbound.go:160-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/inbound.go#L160-L200)
-- [oauth2grant.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/oauth2grant.go#L120-L200)
+- [inbound.go:160-200](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/inbound.go#L160-L200)
+- [union_boot.go:260-320](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L260-L320)
 
 ### 签名验签失败
 
-**现象**
-- hub→member 请求返回 403。
-- 审计日志中出现签名无效、header 缺失、重放、时间偏移等错误。
-- 纹理签名模式停留在 local 或 disabled。
+**现象**：hub 入站请求收到 403，审计中出现 `invalid_signature`、`missing_header`、`replayed_nonce` 或 `timestamp_out_of_window`。
 
-**原因**
-- `X-Message-Signature`、`X-Message-Timestamp`、`X-Message-Nonce` 缺失。
-- 时间戳超出 `[now-10s, now+30s]`。
-- nonce 被重复使用。
-- hub 公钥未配置或动态获取失败。
-- 签名算法或拼接顺序与协议不一致。
+**可能原因**：
 
-**处理建议**
-1. 检查 hub 与成员站的系统时钟。
-2. 确认 Verifier 已配置 pinned 公钥或动态 key source。
-3. 检查 audit 日志中的具体失败原因。
-4. 不要手动修改消息体、header 名称或拼接顺序。
+- 缺少 `X-Message-Signature`、`X-Message-Timestamp`、`X-Message-Nonce`。
+- hub 与 member 系统时钟偏差超出 ±10s/+30s。
+- hub 签名公钥无法从 keySource 获取，且没有 pinned PEM。
+- hub 密钥已轮换，但 member 尚未拉取 `/privatekey`。
+
+**处理步骤**：
+
+1. 检查请求是否携带三个签名头。
+2. 校准服务器时钟。
+3. 确认 `HostPublicKeyPEM` 或 keySource 可用。
+4. 触发一次 `updateprivatekey` 或 `ForceRotation`。
 
 **章节来源**
-- [verify.go:1-220](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/verify.go#L1-L220)
-- [config.go:20-80](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L20-L80)
+- [verify.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L1-L120)
+- [verify.go:201-381](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/verify.go#L201-L381)
+- [signer.go:250-444](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/signer.go#L250-L444)
 
 ### 网络超时
 
-**现象**
-- hub 不可达或响应慢。
-- outbound 调用失败。
-- diagnose 返回 upstream 错误。
+**现象**：`Diagnose` 返回 exception，或出站调用报 context deadline exceeded。
 
-**原因**
-- hub 地址不可达。
-- 防火墙阻断出站连接。
-- 单请求超时默认 5 秒，长时间同步或 hub 负载高时容易超时。
-- network timeout 属于 transport failure，不是业务错误码。
+**可能原因**：
 
-**处理建议**
-1. 通过 admin 面板“自助诊断”测试 hub 连通性。
-2. 检查出站网络策略、DNS、TLS。
-3. 适当调整 `RequestTimeout`，但不要掩盖上游故障。
-4. 关注 access log 中的 union_out outcome：ok、error、fail。
+- hub 不可达。
+- DNS 解析缓慢。
+- TLS 握手超时。
+- 自定义 `RequestTimeout` 过短。
+
+**处理步骤**：
+
+1. 使用 admin 诊断端点查看 hub 连通性。
+2. 检查 hub API root 是否为绝对 URL。
+3. 确认出站访问日志中 latency 与 status。
+4. 如需诊断，可适当增大超时，但不要长期放宽。
 
 **章节来源**
-- [outbound.go:1-120](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/outbound.go#L1-L120)
-- [adminapi_union.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L120-L200)
+- [outbound.go:360-420](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L360-L420)
+- [outbound.go:420-625](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/union/outbound.go#L420-L625)
 
 ### hub 不可达
 
-**现象**
-- updatelist 失败。
-- updateprivatekey 失败。
-- 成员列表不更新。
-- 管理面板显示 upstream request failed。
+**现象**：serverlist、privatekey、diagnose 均失败；纹理签名回落到本地 fallback。
 
-**原因**
-- hub 地址配置错误。
-- hub 宕机或维护。
-- TLS 证书或域名解析异常。
-- Union 模块本身处于关闭状态，所有路由 404。
+**可能原因**：
 
-**处理建议**
-1. 确认 `ApiRoot` 是合法的绝对 URL。
-2. 确认 `Enabled` 已打开。
-3. 使用 admin 面板的 diagnose 接口获取结构化诊断结果。
-4. 检查 audit 与访问日志，区分“网络错误”和“hub 非 2xx”。
+- hub 下线或防火墙阻断。
+- `union_api_root` 配置错误。
+- 模块处于 disabled 状态，根本不会发起出站请求。
+
+**处理步骤**：
+
+1. 确认 `union_enabled` 为 true。
+2. 检查 `union_api_root` 是否为合法绝对 URL。
+3. 通过 admin 面板执行“更新服务器列表”和“更新密钥对”。
+4. 查看审计事件中的上游错误。
 
 **章节来源**
-- [config.go:120-200](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/union/config.go#L120-L200)
-- [adminapi_union.go:100-180](https://github.com/YimingZhanshen/skin-nexus/blob/e268fd0/server/internal/adminapi/union.go#L100-L180)
+- [union_boot.go:201-360](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/cmd/skin-nexus/union_boot.go#L201-L360)
+- [union.go:60-160](https://github.com/YimingZhanshen/skin-nexus/blob/84e610d/server/internal/adminapi/union.go#L60-L160)
 
 ## 结论
 
-Union 联盟模块以“热开关 + 冻结契约 + 分层安全”为核心设计：
+Union 联盟模块是一个以 hub 为中心、member 为执行端的跨站点协作子系统。它通过冻结的 wire 契约保证多站点互通，通过热开关保证默认零攻击面，通过签名、nonce、时间窗、member key 轮换和 UUID 重映射保护提升安全性。
 
-- 默认关闭，零网络暴露；启用后才装配 Outbound、Verifier、Signer、Grantor。
-- hub→member 走签名通道，member→hub 走 member_key 认证通道。
-- 纹理签名密钥可动态轮换，但签名算法、字段名、拼接顺序不得更改。
-- OAuth2 grant 使用 member_key 做 HMAC、本地 RSA 私钥做签名、hub RSA 公钥做加密。
-- UUID remap 和角色同步通过 store 层强约束，避免身份错乱。
-- 运维层面通过 admin 面板提供密钥轮换、服务器列表刷新、角色同步和自助诊断。
+部署时应重点关注：
 
-部署时最关键的三件事是：确保 hub 与 member 的 member_key 一致、正确配置 hub 签名公钥或动态 key source、并在启用 Union 后验证 diagnose 和签名模式。
+- 初始阶段保持 `union_enabled=false`，确认 hub 可达后再开启。
+- 不要随意修改成员列表、同步消息和签名格式。
+- 妥善维护 `member_key`、hub 签名公钥和本地 OAuth2 签名密钥对。
+- 将诊断和审计纳入监控，以便快速区分网络问题、配置问题和 hub 侧异常。
+- 在大规模联盟中，把 hub 密钥轮换、serverlist 版本和纹理域名白名单纳入发布流程。
